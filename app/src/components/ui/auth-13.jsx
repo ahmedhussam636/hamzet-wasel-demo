@@ -104,7 +104,7 @@ export default function Auth13() {
           />
           {/* Logo overlay */}
           <div className="absolute top-8 start-8 flex items-center gap-2.5 rounded-2xl bg-white/95 px-4 py-2.5 shadow-sm">
-            <img src="/logo-icon.png" alt="همزة وصل" className="h-8 w-auto object-contain" />
+            <img src={`${import.meta.env.BASE_URL}logo-icon.png`} alt="همزة وصل" className="h-8 w-auto object-contain" />
             <span className="text-[18px] font-semibold text-[#174B4E]">همزة وصل</span>
           </div>
         </div>

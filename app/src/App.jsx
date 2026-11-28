@@ -1,4 +1,4 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { HashRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { AccessibilityProvider } from '@/lib/accessibility'
 import { StoreProvider, useStore } from '@/lib/store'
 import { ToastProvider } from '@/components/toast'
@@ -37,7 +37,7 @@ export default function App() {
     <AccessibilityProvider>
       <ToastProvider>
         <StoreProvider>
-          <BrowserRouter>
+          <HashRouter>
             <Routes>
               <Route path='/login' element={<Auth13 />} />
               <Route path='/register' element={<Register />} />
@@ -58,7 +58,7 @@ export default function App() {
               </Route>
               <Route path='*' element={<Home />} />
             </Routes>
-          </BrowserRouter>
+          </HashRouter>
         </StoreProvider>
       </ToastProvider>
     </AccessibilityProvider>

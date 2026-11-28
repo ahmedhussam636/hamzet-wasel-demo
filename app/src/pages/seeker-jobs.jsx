@@ -22,7 +22,7 @@ function JobPostBanner({ job, org }) {
   return (
     <div className='overflow-hidden rounded-xl border border-[#172B2C]/14 bg-white'>
       <img
-        src='/1920x1080_Placeholder.png'
+        src={`${import.meta.env.BASE_URL}1920x1080_Placeholder.png`}
         alt={`صورة إعلان وظيفة ${job.title} في ${org.name} (${WORK_ARRANGEMENTS[job.work_arrangement]} · ${EMPLOYMENT_TYPES[job.employment_type]})`}
         className='aspect-video w-full object-cover'
       />
@@ -243,7 +243,7 @@ function UserPostCard({ post }) {
 
       {post.kind === 'photo' && (
         <div className='overflow-hidden rounded-xl border border-[#172B2C]/14 bg-white'>
-          <img src='/1920x1080_Placeholder.png' alt={post.mediaAlt || 'صورة مرفقة مع المنشور'} className='aspect-video w-full object-cover' />
+          <img src={`${import.meta.env.BASE_URL}1920x1080_Placeholder.png`} alt={post.mediaAlt || 'صورة مرفقة مع المنشور'} className='aspect-video w-full object-cover' />
         </div>
       )}
       {post.kind === 'video' && (
