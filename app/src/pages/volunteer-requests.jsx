@@ -1,0 +1,183 @@
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import { BadgeCheck, Clock } from 'lucide-react'
+import { HELP_MODES, SKILLS, TRAINING_QUESTIONS, VOLUNTEER_MODES } from '@/lib/data'
+import { matchVolunteer } from '@/lib/match'
+import { useStore } from '@/lib/store'
+import { Alert, Empty, MatchScore, PageHeader, ProgressBar, Radio, Reasons, Tag, cardClass, fieldClass } from '@/components/kit'
+import { useToast } from '@/components/toast'
+import { Button } from '@/components/ui/button'
+
+const skillName = id => SKILLS.find(s => s.skill_id === id).name
+const firstName = name => name.split(' ')[0]
+
+export default function VolunteerRequests() {
+  const { db, me, respondToSelection, passTraining } = useStore()
+  const { toast } = useToast()
+  const profile = db.volunteers[me.user_id]
+  const [answers, setAnswers] = useState({})
+  const [trainingErr, setTrainingErr] = useState('')
+  const requester = r => db.users.find(u => u.user_id === r.requester_id)
+
+  const myOffers = db.offers.filter(o => o.volunteer_id === me.user_id)
+  const awaiting = Object.values(db.assignments).filter(a => a.status === 'awaiting_volunteer' && myOffers.some(o => o.offer_id === a.offer_id))
+  const active = Object.values(db.assignments).filter(a => a.status === 'mutually_accepted' && myOffers.some(o => o.offer_id === a.offer_id))
+    .map(a => db.helpRequests.find(r => r.request_id === a.request_id)).filter(r => r.status === 'in_progress')
+
+  const ranked = db.helpRequests
+    .filter(r => r.status === 'open')
+    .map(r => ({ r, match: matchVolunteer(r, profile), offered: myOffers.some(o => o.request_id === r.request_id) }))
+    .sort((a, b) => b.match.score - a.match.score)
+
+  const answeredCount = Object.keys(answers).length
+
+  return (
+    <div className='grid gap-8 lg:grid-cols-[280px_1fr]'>
+      <aside className={`${cardClass} h-fit p-5 lg:sticky lg:top-22`} aria-label='ملفك التطوعي'>
+        <h2 className='text-[17px] font-semibold text-[#172B2C]'>ملفك التطوعي</h2>
+        <p className='mt-2 flex items-center gap-2 text-[14px] font-medium text-[#174B4E]'>
+          <BadgeCheck className='size-4' strokeWidth={1.7} />
+          {profile.verification_status === 'verified' ? 'هوية موثقة' : 'التوثيق قيد المراجعة'}
+        </p>
+        <dl className='mt-4 grid gap-3 text-[14px]'>
+          <div><dt className='text-[#595959]'>طريقة المساعدة</dt><dd className='font-medium'>{VOLUNTEER_MODES[profile.help_mode]}</dd></div>
+          <div><dt className='text-[#595959]'>منطقة الخدمة</dt><dd className='font-medium'>{profile.service_area}</dd></div>
+          <div><dt className='text-[#595959]'>أيام التوفر</dt><dd className='font-medium'>{profile.days.join('، ')}</dd></div>
+          <div><dt className='text-[#595959]'>ساعات أسبوعياً</dt><dd className='font-semibold tabular-nums'>{profile.weekly_hours}</dd></div>
+        </dl>
+        <p className='mb-2 mt-4 text-[14px] text-[#595959]'>المهارات</p>
+        <div className='flex flex-wrap gap-2'>{profile.skills.map(s => <Tag key={s}>{skillName(s)}</Tag>)}</div>
+      </aside>
+
+      <section className='grid min-w-0 content-start gap-8'>
+        {!profile.training_passed && (
+          <form
+            className={`${cardClass} grid gap-4 p-6`}
+            onSubmit={e => {
+              e.preventDefault()
+              const ok = TRAINING_QUESTIONS.every(q => Number(answers[q.id]) === q.correct)
+              if (!ok) return setTrainingErr('تأكد من الإجابة الصحيحة عن جميع الأسئلة لاجتياز الاختبار التوعوي')
+              passTraining(me.user_id)
+              toast('أحسنت! اجتزت الاختبار التوعوي بنجاح')
+            }}
+          >
+            <div className='grid gap-2'>
+              <h2 className='text-[18px] font-semibold text-[#172B2C]'>الاختبار التوعوي للتعامل المحترم</h2>
+              <ProgressBar label='تقدم الأسئلة' value={(answeredCount / TRAINING_QUESTIONS.length) * 100} />
+            </div>
+            {TRAINING_QUESTIONS.map(q => (
+              <fieldset key={q.id} className='grid gap-2 rounded-xl border border-[#172B2C]/12 bg-white p-4'>
+                <legend className='text-[14px] font-semibold text-[#172B2C]'>{q.question}</legend>
+                {q.options.map((opt, idx) => (
+                  <Radio
+                    key={opt}
+                    id={`${q.id}-${idx}`}
+                    name={q.id}
+                    checked={Number(answers[q.id]) === idx}
+                    onChange={() => { setAnswers(a => ({ ...a, [q.id]: idx })); setTrainingErr('') }}
+                    label={opt}
+                  />
+                ))}
+              </fieldset>
+            ))}
+            {trainingErr && <Alert tone='error'>{trainingErr}</Alert>}
+            <div><Button type='submit' size='lg'>إرسال الاختبار</Button></div>
+          </form>
+        )}
+
+        {awaiting.length > 0 && (
+          <div className='grid gap-3'>
+            <h2 className='text-[17px] font-semibold text-[#172B2C]'>بانتظار تأكيدك</h2>
+            {awaiting.map(a => {
+              const r = db.helpRequests.find(x => x.request_id === a.request_id)
+              return (
+                <Alert
+                  key={a.request_id}
+                  tone='success'
+                  title={`اختارت ${firstName(requester(r).display_name)} عرضك: ${skillName(r.skill_id)}`}
+                  action={
+                    <div className='flex gap-2'>
+                      <Button size='sm' onClick={() => { respondToSelection(r.request_id, true); toast('تم تأكيد المشاركة وفتح المحادثة') }}>تأكيد المشاركة</Button>
+                      <Button size='sm' variant='outline' onClick={() => { respondToSelection(r.request_id, false); toast('تم الاعتذار عن الطلب', 'info') }}>اعتذار</Button>
+                    </div>
+                  }
+                >
+                  {r.description}
+                </Alert>
+              )
+            })}
+          </div>
+        )}
+
+        {active.length > 0 && (
+          <div className='grid gap-3'>
+            <h2 className='text-[17px] font-semibold text-[#172B2C]'>مساعدات جارية</h2>
+            {active.map(r => (
+              <div key={r.request_id} className={`${cardClass} flex flex-wrap items-center justify-between gap-4 p-5`}>
+                <p className='text-[15px] font-medium text-[#172B2C]'>{skillName(r.skill_id)} مع {firstName(requester(r).display_name)}</p>
+                <Link to={`/chat/${r.request_id}`} className='inline-flex h-9 items-center rounded-lg bg-[#174B4E] px-4 text-[14px] font-medium text-white hover:bg-[#237272] transition-colors'>فتح المحادثة</Link>
+              </div>
+            ))}
+          </div>
+        )}
+
+        <div className='grid gap-4'>
+          <PageHeader title='طلبات تناسب مهاراتك' description='مرتبة حسب مهاراتك ومنطقتك وأيام توفرك، وتظهر المنطقة التقريبية فقط' />
+          {ranked.length === 0 && <Empty>لا توجد طلبات مفتوحة الآن</Empty>}
+          <ol className='grid gap-4'>
+            {ranked.map(({ r, match, offered }, i) => (
+              <li key={r.request_id} className={`${cardClass} enter p-6`} style={{ animationDelay: `${i * 30}ms` }}>
+                <div className='flex items-start justify-between gap-6'>
+                  <div className='min-w-0'>
+                    <div className='flex flex-wrap items-center gap-2'>
+                      <h3 className='text-[18px] font-semibold text-[#172B2C]'>{skillName(r.skill_id)}</h3>
+                      {r.urgency === 'urgent' && <Tag tone='warn'>عاجل</Tag>}
+                    </div>
+                    <p className='text-[14px] text-[#595959]'>
+                      {firstName(requester(r).display_name)} · {HELP_MODES[r.help_mode]} · {r.approximate_area} · يوم {r.preferred_day}
+                    </p>
+                    <p className='mt-3 text-[15px] text-[#172B2C]'>{r.description}</p>
+                  </div>
+                  <MatchScore score={match.score} />
+                </div>
+                <div className='mt-4 border-t border-[#172B2C]/12 pt-4'><Reasons reasons={match.reasons} /></div>
+                <OfferBox request={r} eligible={match.eligible} offered={offered} />
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+    </div>
+  )
+}
+
+function OfferBox({ request, eligible, offered }) {
+  const { me, submitOffer } = useStore()
+  const { toast } = useToast()
+  const [open, setOpen] = useState(false)
+  const [msg, setMsg] = useState('')
+
+  if (offered) return <p className='mt-4 flex items-center gap-2 text-[14px] text-[#595959]'><Clock className='size-4' strokeWidth={1.6} />أرسلت عرضك، وتنتظر اختيار صاحب الطلب</p>
+  if (!eligible) return <Alert tone='warning' className='mt-4'>المساعدة الميدانية تتطلب هوية موثقة وتغطية لنفس المنطقة.</Alert>
+  if (!open) return <div className='mt-4'><Button onClick={() => setOpen(true)}>تقديم عرض</Button></div>
+
+  return (
+    <form
+      className='enter mt-4 grid gap-3 rounded-xl border border-[#172B2C]/14 bg-white p-4'
+      onSubmit={e => {
+        e.preventDefault()
+        if (msg.trim()) {
+          submitOffer(request.request_id, me.user_id, msg.trim())
+          toast('تم إرسال عرضك لصاحب الطلب')
+        }
+      }}
+    >
+      <label htmlFor={`m-${request.request_id}`} className='text-[14px] font-semibold text-[#172B2C]'>رسالة قصيرة لصاحب الطلب</label>
+      <textarea id={`m-${request.request_id}`} rows={2} required value={msg} onChange={e => setMsg(e.target.value)} className={fieldClass} />
+      <div className='flex gap-2'>
+        <Button type='submit'>إرسال العرض</Button>
+        <Button type='button' variant='ghost' onClick={() => setOpen(false)}>إلغاء</Button>
+      </div>
+    </form>
+  )
+}

@@ -1,0 +1,145 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource/ibm-plex-sans-arabic/400.css";
+@import "@fontsource/ibm-plex-sans-arabic/500.css";
+@import "@fontsource/ibm-plex-sans-arabic/600.css";
+
+:root {
+  --color-primary: #174B4E;
+  --color-primary-hover: #237272;
+  --color-secondary: #8A3F24;
+  --color-accent-warm: #B6734A;
+  --color-bg-page: #FFFFFF;
+  --color-bg-card: #F5E8DF4D;
+  --color-bg-warm: #F5E8DF4D;
+  --color-border: #172B2C24;
+  --color-text-main: #172B2C;
+  --color-text-muted: #595959;
+  --color-error: #D93E39;
+  --color-mint-soft: #E3EFEF;
+  --color-peach-soft: #F9EAE5;
+  --color-sky-soft: #E5F2F2;
+}
+
+@theme {
+  --color-terracotta: #8A3F24;
+  --color-terracotta-ink: #8A3F24;
+  --color-copper: #B6734A;
+  --color-teal-mid: #237272;
+  --color-warm: #F5E8DF4D;
+  --color-mint: #E3EFEF;
+  --color-peach: #F9EAE5;
+  --color-sky: #E5F2F2;
+  --color-line: #172B2C24;
+  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@theme inline {
+  --font-heading: var(--font-sans);
+  --font-sans: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+:root {
+  --background: #FFFFFF;
+  --foreground: #172B2C;
+  --card: #F5E8DF4D;
+  --card-foreground: #172B2C;
+  --popover: #FFFFFF;
+  --popover-foreground: #172B2C;
+  --primary: #174B4E;
+  --primary-foreground: #FFFFFF;
+  --secondary: #8A3F24;
+  --secondary-foreground: #FFFFFF;
+  --muted: #F5E8DF4D;
+  --muted-foreground: #595959;
+  --accent: #F5E8DF4D;
+  --accent-foreground: #172B2C;
+  --destructive: #D93E39;
+  --border: #172B2C24;
+  --input: #172B2C2E;
+  --ring: #174B4E;
+  --radius: 0.625rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    letter-spacing: 0;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    line-height: 1.65;
+    caret-color: #174B4E;
+  }
+  ::selection {
+    background-color: #E3EFEF;
+    color: #174B4E;
+  }
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #FFFFFF;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #B6734A80;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #174B4E;
+  }
+  h1, h2, h3 {
+    line-height: 1.35;
+    color: #172B2C;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid #174B4E;
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+}
+
+html.rm * { animation: none !important; transition: none !important; }
+html.hc { --background: #FFFFFF; --foreground: #000000; --border: #172B2C; --line: #172B2C; --muted-foreground: #172B2C; --warm: #F5F5F5; }
+html.lt button, html.lt a, html.lt input, html.lt select { min-height: 44px; }
+
+.enter {
+  animation: enter 240ms var(--ease-out-soft) both;
+}
+@keyframes enter {
+  from { opacity: 0; transform: translateY(6px); }
+}
