@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
   Check, CheckCircle2, ChevronLeft, ChevronRight, Eye, EyeOff,
@@ -66,6 +66,13 @@ export default function VolunteerOnboarding({ onBackToRole }) {
   const [otpChannel, setOtpChannel] = useState('')
   const [otpSent, setOtpSent] = useState(false)
   const [otpCode, setOtpCode] = useState('')
+  const [resendSec, setResendSec] = useState(0)
+
+  useEffect(() => {
+    if (resendSec <= 0) return
+    const timer = setInterval(() => setResendSec(s => Math.max(0, s - 1)), 1000)
+    return () => clearInterval(timer)
+  }, [resendSec])
 
   // Step 6: ID Docs
   const [idFront, setIdFront] = useState(null)
@@ -102,7 +109,7 @@ export default function VolunteerOnboarding({ onBackToRole }) {
     if (s === 2) {
       if (!helpMode) return setError('اختر نوع المساعدة للمتابعة') || false
     }
-    if (s === 3) {
+    if (s === 3 && helpMode === 'online_and_field') {
       if (!gov) return setError('اختر المحافظة') || false
       if (!city) return setError('اختر المدينة') || false
     }
@@ -136,14 +143,14 @@ export default function VolunteerOnboarding({ onBackToRole }) {
         role: 'volunteer',
         email,
         display_name: fullName,
-        city,
+        city: city || 'عن بُعد',
         phone,
         volunteer: {
           help_mode: helpMode,
-          service_area: city,
-          governorate: gov,
-          distance_km: distanceKm,
-          pin,
+          service_area: city || 'عن بُعد',
+          governorate: gov || '',
+          distance_km: helpMode === 'online_only' && !city ? 0 : distanceKm,
+          pin: city ? pin : null,
           skill_level: 'beginner',
           weekly_hours: 4,
           skills: [1, 4],
@@ -307,9 +314,22 @@ export default function VolunteerOnboarding({ onBackToRole }) {
         {/* STEP 3: Geographic Location & Interactive Map */}
         {step === 3 && (
           <div className='grid gap-4'>
-            <div>
-              <h1 className='text-[22px] font-semibold text-[#172B2C]'>تحديد الموقع الجغرافي</h1>
-              <p className='mt-1 text-[14px] text-[#595959]'>حدد المحافظة والمدينة ونطاق الحركة لتلقي الطلبات الأقرب لك.</p>
+            <div className='flex flex-wrap items-start justify-between gap-2'>
+              <div>
+                <h1 className='text-[22px] font-semibold text-[#172B2C]'>
+                  تحديد الموقع الجغرافي {helpMode === 'online_only' && <span className='text-[14px] font-normal text-[#595959]'>(اختياري)</span>}
+                </h1>
+                <p className='mt-1 text-[14px] text-[#595959]'>
+                  {helpMode === 'online_only'
+                    ? 'اخترت المساعدة أونلاين فقط؛ يمكنك تحديد موقعك الآن أو تخطي هذه الخطوة وتفعيله لاحقاً من إعدادات الحساب.'
+                    : 'حدد المحافظة والمدينة ونطاق الحركة لتلقي الطلبات الأقرب لك.'}
+                </p>
+              </div>
+              {helpMode === 'online_only' && (
+                <Button type='button' variant='ghost' size='sm' onClick={() => { setError(''); setStep(4) }}>
+                  تخطي هذه الخطوة
+                </Button>
+              )}
             </div>
 
             <div className='grid gap-4 sm:grid-cols-2'>
@@ -417,6 +437,7 @@ export default function VolunteerOnboarding({ onBackToRole }) {
                     if (!otpChannel) return setError('اختر وسيلة إرسال رمز التحقق أولاً')
                     setError('')
                     setOtpSent(true)
+                    setResendSec(30)
                     toast('تم إرسال رمز التحقق (الرمز التجريبي: 123456)', 'info')
                   }}
                 >
@@ -425,7 +446,20 @@ export default function VolunteerOnboarding({ onBackToRole }) {
               </div>
             ) : (
               <div className='grid gap-3 rounded-xl border border-[#172B2C]/14 bg-white p-5'>
-                <p className='text-[14px] font-medium text-[#172B2C]'>أدخل رمز التحقق المرسل إليك</p>
+                <div className='flex flex-wrap items-center justify-between gap-2'>
+                  <p className='text-[14px] font-medium text-[#172B2C]'>أدخل رمز التحقق المرسل إليك</p>
+                  <button
+                    type='button'
+                    disabled={resendSec > 0}
+                    onClick={() => {
+                      setResendSec(30)
+                      toast('تمت إعادة إرسال رمز التحقق (الرمز التجريبي: 123456)', 'info')
+                    }}
+                    className='text-[13px] font-medium text-[#174B4E] underline underline-offset-4 disabled:cursor-not-allowed disabled:text-[#595959] disabled:no-underline'
+                  >
+                    {resendSec > 0 ? `إعادة الإرسال بعد ${resendSec} ث` : 'إعادة إرسال الرمز'}
+                  </button>
+                </div>
                 <div dir='ltr'>
                   <InputOTP maxLength={6} value={otpCode} onChange={v => { setOtpCode(v); setError('') }}>
                     <InputOTPGroup className='w-full justify-center gap-2.5 *:data-[slot=input-otp-slot]:rounded-lg *:data-[slot=input-otp-slot]:border'>

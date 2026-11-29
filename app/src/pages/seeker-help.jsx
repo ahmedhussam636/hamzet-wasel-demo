@@ -6,6 +6,7 @@ import { useStore } from '@/lib/store'
 import { Alert, Checkbox, Chip, Empty, MatchScore, PageHeader, PopUp, Reasons, Tag, cardClass, fieldClass } from '@/components/kit'
 import { useToast } from '@/components/toast'
 import { Button } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
 
 const skillName = id => SKILLS.find(s => s.skill_id === id).name
 
@@ -186,10 +187,10 @@ function RequestCard({ request: r }) {
             >
               <p className='text-[14px] font-semibold text-[#172B2C]'>تقييم المساعدة</p>
               <div className='flex flex-wrap items-center gap-3'>
-                <select aria-label='التقييم' value={rating} onChange={e => setRating(e.target.value)} className={`${fieldClass} w-28`}>
+                <select aria-label='التقييم' value={rating} onChange={e => setRating(e.target.value)} className={cn(fieldClass, 'w-28 shrink-0')}>
                   {[5, 4, 3, 2, 1].map(n => <option key={n} value={n}>{n} / 5</option>)}
                 </select>
-                <input placeholder='تعليق اختياري' value={comment} onChange={e => setComment(e.target.value)} className={`${fieldClass} flex-1`} />
+                <input placeholder='تعليق اختياري' value={comment} onChange={e => setComment(e.target.value)} className={cn(fieldClass, 'w-auto min-w-[180px] flex-1')} />
                 <Button type='submit'>إرسال التقييم</Button>
               </div>
             </form>

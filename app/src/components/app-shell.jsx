@@ -1,8 +1,8 @@
 import { useState } from 'react'
-import { NavLink, Outlet } from 'react-router-dom'
+import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import {
   Briefcase, Building2, FileText, HandHelping, Home, LogOut, MapPin,
-  RotateCcw, Search, Settings, Shield, Sparkles, Volume2, VolumeX,
+  MoreHorizontal, RotateCcw, Search, Settings, Shield, Sparkles, Volume2, VolumeX,
 } from 'lucide-react'
 import Logo from '@/components/shadcn-studio/logo'
 import { PopUp, ProgressBar } from '@/components/kit'
@@ -47,7 +47,13 @@ export default function AppShell() {
   const { prefs, toggleScreenReader } = useA11y()
   const { toast } = useToast()
   const [confirmReset, setConfirmReset] = useState(false)
+  const [moreOpen, setMoreOpen] = useState(false)
+  const location = useLocation()
   const items = NAV[me.role] || []
+  const hasMore = items.length > 5
+  const primaryMobile = hasMore ? items.slice(0, 4) : items
+  const extraMobile = hasMore ? items.slice(4) : []
+  const extraActive = extraMobile.some(i => location.pathname === i.to)
 
   const profile = db.seekerProfiles[me.user_id]
   const profilePct = profile
@@ -188,14 +194,45 @@ export default function AppShell() {
         </main>
       </div>
 
+      {/* Mobile More Menu Popover */}
+      {moreOpen && hasMore && (
+        <div className='fixed inset-0 z-30 md:hidden'>
+          <div className='fixed inset-0 bg-[#172B2C]/25' onClick={() => setMoreOpen(false)} aria-hidden='true' />
+          <div
+            role='menu'
+            aria-label='المزيد من الصفحات'
+            className='enter fixed bottom-20 end-3 z-10 min-w-[180px] rounded-2xl border border-[#172B2C]/14 bg-white p-2 shadow-xl'
+          >
+            {extraMobile.map(item => {
+              const Icon = item.icon
+              return (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  onClick={() => setMoreOpen(false)}
+                  className={({ isActive }) => cn(
+                    'flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-[14px] transition-colors',
+                    isActive ? 'bg-[#E3EFEF] font-semibold text-[#174B4E]' : 'text-[#172B2C] hover:bg-[#F5E8DF4D]',
+                  )}
+                >
+                  <Icon className='size-4' strokeWidth={1.7} />
+                  <span>{item.label}</span>
+                </NavLink>
+              )
+            })}
+          </div>
+        </div>
+      )}
+
       {/* Mobile Sticky Bottom Tab Bar */}
       <nav className='fixed inset-x-0 bottom-0 z-30 flex h-16 items-stretch justify-around border-t border-[#172B2C]/14 bg-white px-1 md:hidden' aria-label='شريط التنقل السفلي'>
-        {items.slice(0, 5).map(item => {
+        {primaryMobile.map(item => {
           const Icon = item.icon
           return (
             <NavLink
               key={item.to}
               to={item.to}
+              onClick={() => setMoreOpen(false)}
               className={({ isActive }) => cn(
                 'flex flex-1 flex-col items-center justify-center gap-0.5 text-[11px] transition-colors',
                 isActive ? 'font-semibold text-[#174B4E]' : 'text-[#595959]',
@@ -206,6 +243,21 @@ export default function AppShell() {
             </NavLink>
           )
         })}
+        {hasMore && (
+          <button
+            type='button'
+            aria-expanded={moreOpen}
+            aria-label='المزيد من الصفحات'
+            onClick={() => setMoreOpen(o => !o)}
+            className={cn(
+              'flex flex-1 flex-col items-center justify-center gap-0.5 text-[11px] transition-colors',
+              moreOpen || extraActive ? 'font-semibold text-[#174B4E]' : 'text-[#595959]',
+            )}
+          >
+            <MoreHorizontal className='size-[18px]' strokeWidth={1.7} />
+            <span className='truncate'>المزيد</span>
+          </button>
+        )}
       </nav>
 
       {/* PopUp confirmation for resetting demo data */}

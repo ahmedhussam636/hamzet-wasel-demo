@@ -37,7 +37,7 @@ export function Alert({ tone = 'info', variant = 'soft', title, children, action
   return (
     <div
       role={tone === 'error' ? 'alert' : 'status'}
-      className={cn('flex items-start justify-between gap-3 rounded-xl border px-4 py-3 text-[14px]', cfg.box, className)}
+      className={cn('flex flex-wrap items-start justify-between gap-3 rounded-xl border px-4 py-3 text-[14px]', cfg.box, className)}
     >
       <div className='flex min-w-0 items-start gap-2.5'>
         <Icon className={cn('mt-0.5 size-4 shrink-0', cfg.iconColor)} strokeWidth={1.8} />
@@ -196,10 +196,12 @@ export function ProgressBar({ value = 0, label, tone = 'primary', className }) {
   const bar = tone === 'copper' ? 'bg-[#B6734A]' : tone === 'error' ? 'bg-[#D93E39]' : 'bg-[#174B4E]'
   return (
     <div className={cn('grid gap-1.5', className)}>
-      <div className='flex items-center justify-between text-[12px]'>
-        <span className='text-[#595959]'>{label || ''}</span>
-        <span className='font-semibold tabular-nums text-[#172B2C]'>{pct}٪</span>
-      </div>
+      {label && (
+        <div className='flex items-center justify-between text-[12px]'>
+          <span className='text-[#595959]'>{label}</span>
+          <span className='font-semibold tabular-nums text-[#172B2C]'>{pct}٪</span>
+        </div>
+      )}
       <div
         role='progressbar'
         aria-valuenow={pct}

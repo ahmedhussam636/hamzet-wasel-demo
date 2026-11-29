@@ -73,6 +73,14 @@ export function StoreProvider({ children }) {
 
     updateProfile: (userId, patch) => update(d => { Object.assign(d.seekerProfiles[userId], patch); return d }),
 
+    updateVolunteerLocation: (userId, patch) => update(d => {
+      if (!d.volunteers[userId]) return d
+      Object.assign(d.volunteers[userId], patch)
+      const u = d.users.find(x => x.user_id === userId)
+      if (u && patch.service_area) u.city = patch.service_area
+      return d
+    }),
+
     // Updates USER_PROFILE.bio, USER_INTEREST, and user skills (synced with job matching profile).
     updateAccountSettings: (userId, { bio, interests, skills }) => update(d => {
       const u = d.users.find(x => x.user_id === userId)

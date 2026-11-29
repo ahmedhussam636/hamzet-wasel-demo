@@ -1,8 +1,8 @@
 import { useState } from 'react'
-import { AlertTriangle, MapPin } from 'lucide-react'
+import { MapPin } from 'lucide-react'
 import { FACILITY_TYPES } from '@/lib/data'
 import { useStore } from '@/lib/store'
-import { PageHeader, Tag, cardClass, fieldClass } from '@/components/kit'
+import { Alert, PageHeader, Tag, cardClass, fieldClass } from '@/components/kit'
 import { Button } from '@/components/ui/button'
 
 const facLabel = id => FACILITY_TYPES.find(f => f.facility_type_id === id).label
@@ -32,9 +32,9 @@ export default function Places() {
                 {p.facilities.map(f => <Tag key={f} tone='ok'>{facLabel(f)}</Tag>)}
               </div>
               {obs.map(o => (
-                <p key={o.obstacle_id} className='flex items-center gap-2 rounded-lg bg-peach px-3 py-2 text-[14px] text-terracotta-ink'>
-                  <AlertTriangle className='size-4 shrink-0' /> تنبيه عائق ({o.reported_at}): {o.description}
-                </p>
+                <Alert key={o.obstacle_id} tone='warning'>
+                  تنبيه عائق (<bdi className='tabular-nums'>{o.reported_at}</bdi>): {o.description}
+                </Alert>
               ))}
             </article>
           )
@@ -59,7 +59,7 @@ export default function Places() {
           </select>
           <textarea rows={3} placeholder='وصف العائق ومكانه التقريبي' value={desc} onChange={e => { setDesc(e.target.value); setSent(false) }} className={fieldClass} required />
           <Button type='submit'>إرسال البلاغ</Button>
-          {sent && <p className='text-[13px] text-primary'>تم تسجيل العائق وإظهاره للمستخدمين</p>}
+          {sent && <Alert tone='success'>تم تسجيل العائق وإظهاره للمستخدمين</Alert>}
         </form>
       </aside>
     </div>

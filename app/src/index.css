@@ -135,7 +135,7 @@
 
 html.rm * { animation: none !important; transition: none !important; }
 html.hc { --background: #FFFFFF; --foreground: #000000; --border: #172B2C; --line: #172B2C; --muted-foreground: #172B2C; --warm: #F5F5F5; }
-html.lt button, html.lt a, html.lt input, html.lt select { min-height: 44px; }
+html.lt button:not([role="switch"]), html.lt a, html.lt input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), html.lt select { min-height: 44px; }
 
 .enter {
   animation: enter 240ms var(--ease-out-soft) both;

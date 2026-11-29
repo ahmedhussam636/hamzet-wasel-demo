@@ -2,7 +2,8 @@ import { useState } from 'react'
 import { BadgeCheck, Plus } from 'lucide-react'
 import { ACCOMMODATIONS, APPLICATION_STATUS, CITIES, EMPLOYMENT_TYPES, WORK_ARRANGEMENTS } from '@/lib/data'
 import { useStore } from '@/lib/store'
-import { Empty, PageHeader, Tag, cardClass, fieldClass } from '@/components/kit'
+import { Alert, Checkbox, Empty, PageHeader, Tag, cardClass, fieldClass } from '@/components/kit'
+import { useToast } from '@/components/toast'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 
@@ -40,7 +41,10 @@ export default function CompanyJobs() {
                 type='button'
                 onClick={() => setSelected(j.job_id)}
                 aria-current={selected === j.job_id}
-                className={cn('flex w-full items-center justify-between gap-3 rounded-xl px-4 py-3 text-start transition-colors', selected === j.job_id ? 'bg-mint/50' : 'hover:bg-warm')}
+                className={cn(
+                  'flex w-full items-center justify-between gap-3 rounded-xl border px-4 py-3 text-start transition-colors',
+                  selected === j.job_id ? 'border-[#174B4E]/30 bg-white shadow-2xs' : 'border-transparent hover:bg-white/75',
+                )}
               >
                 <span>
                   <span className='block text-[15px] font-medium'>{j.title}</span>
@@ -60,6 +64,7 @@ export default function CompanyJobs() {
 
 function Applicants({ job }) {
   const { db, me, setApplicationStatus } = useStore()
+  const { toast } = useToast()
   const apps = db.applications.filter(a => a.job_id === job.job_id)
 
   return (
@@ -68,9 +73,9 @@ function Applicants({ job }) {
       <div className='mt-2 flex flex-wrap gap-2'>
         {job.accommodations.map(id => <Tag key={id} tone='ok'>{ACCOMMODATIONS.find(a => a.accommodation_id === id).name}</Tag>)}
       </div>
-      <p className='mt-4 rounded-xl bg-sky px-4 py-3 text-[14px]'>
+      <Alert tone='info' className='mt-4'>
         ترى فقط ما اختار المتقدم مشاركته من احتياجات. بيانات الإعاقة المسجلة في ملفه لا تظهر للشركات
-      </p>
+      </Alert>
 
       <h3 className='mb-3 mt-6 text-[15px] font-medium'>المتقدمون <span className='font-normal tabular-nums text-muted-foreground'>({apps.length})</span></h3>
       {apps.length === 0 && <Empty>لا يوجد متقدمون بعد</Empty>}
@@ -78,7 +83,7 @@ function Applicants({ job }) {
         {apps.map(a => {
           const user = db.users.find(u => u.user_id === a.applicant_id)
           return (
-            <li key={a.application_id} className='grid gap-3 rounded-xl border border-line p-4 sm:grid-cols-[1fr_auto] sm:items-start'>
+            <li key={a.application_id} className='grid gap-3 rounded-xl border border-[#172B2C]/14 bg-white p-4 sm:grid-cols-[1fr_auto] sm:items-start'>
               <div className='min-w-0'>
                 <p className='text-[15px] font-medium'>{user.display_name} <span className='text-[13px] font-normal text-muted-foreground'>· {user.city} · <bdi className='tabular-nums'>{a.submitted_at}</bdi></span></p>
                 <p className='mt-1 text-[15px]'>{a.application_text}</p>
@@ -88,7 +93,16 @@ function Applicants({ job }) {
               </div>
               <div className='grid gap-1'>
                 <label htmlFor={`st-${a.application_id}`} className='text-[13px] text-muted-foreground'>الحالة</label>
-                <select id={`st-${a.application_id}`} value={a.status} onChange={e => setApplicationStatus(a.application_id, e.target.value, me.user_id)} className={`${fieldClass} w-40`}>
+                <select
+                  id={`st-${a.application_id}`}
+                  value={a.status}
+                  onChange={e => {
+                    const nextStatus = e.target.value
+                    setApplicationStatus(a.application_id, nextStatus, me.user_id)
+                    toast(`تم تحديث حالة ${user.display_name} إلى «${APPLICATION_STATUS[nextStatus]}»`, 'info')
+                  }}
+                  className={cn(fieldClass, 'w-40')}
+                >
                   {Object.entries(APPLICATION_STATUS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
                 </select>
               </div>
@@ -102,6 +116,7 @@ function Applicants({ job }) {
 
 function JobForm({ org, onDone }) {
   const { db, publishJob } = useStore()
+  const { toast } = useToast()
   const [f, setF] = useState({ title: '', description: '', employment_type: 'full_time', work_arrangement: 'remote', location: org.city, accommodations: [], skills: '', accessibility_information: '' })
   const [error, setError] = useState('')
   const set = patch => setF(prev => ({ ...prev, ...patch }))
@@ -111,6 +126,7 @@ function JobForm({ org, onDone }) {
     if (!f.title.trim() || f.description.trim().length < 10) return setError('أدخل المسمى الوظيفي ووصفا لا يقل عن 10 أحرف')
     if (f.accommodations.length === 0) return setError('اختر تسهيلا واحدا على الأقل حتى تظهر الوظيفة في المطابقة')
     publishJob({ ...f, organization_id: org.organization_id, title: f.title.trim(), description: f.description.trim(), skills: f.skills.split(/[،,]/).map(s => s.trim()).filter(Boolean) })
+    toast('تم نشر الوظيفة الدامجة بنجاح')
     onDone(null)
   }
 
@@ -153,16 +169,15 @@ function JobForm({ org, onDone }) {
       </div>
       <fieldset>
         <legend className='mb-2 text-[14px] font-medium'>التسهيلات المتوفرة</legend>
-        <div className='grid gap-1 sm:grid-cols-2'>
+        <div className='grid gap-2 rounded-xl border border-[#172B2C]/14 bg-white p-4 sm:grid-cols-2'>
           {ACCOMMODATIONS.map(a => (
-            <label key={a.accommodation_id} className='flex items-center gap-2 text-[14px]'>
-              <input
-                type='checkbox' className='size-4 accent-[#1F4E4B]'
-                checked={f.accommodations.includes(a.accommodation_id)}
-                onChange={() => set({ accommodations: f.accommodations.includes(a.accommodation_id) ? f.accommodations.filter(x => x !== a.accommodation_id) : [...f.accommodations, a.accommodation_id] })}
-              />
-              {a.name}
-            </label>
+            <Checkbox
+              key={a.accommodation_id}
+              id={`jacc-${a.accommodation_id}`}
+              checked={f.accommodations.includes(a.accommodation_id)}
+              onChange={() => set({ accommodations: f.accommodations.includes(a.accommodation_id) ? f.accommodations.filter(x => x !== a.accommodation_id) : [...f.accommodations, a.accommodation_id] })}
+              label={a.name}
+            />
           ))}
         </div>
       </fieldset>
@@ -170,7 +185,7 @@ function JobForm({ org, onDone }) {
         <label htmlFor='ja' className='text-[14px] font-medium'>معلومات إتاحة إضافية</label>
         <input id='ja' placeholder='مثال: المقر مزود بمصعد ومنحدر، والمقابلات متاحة أونلاين' value={f.accessibility_information} onChange={e => set({ accessibility_information: e.target.value })} className={fieldClass} />
       </div>
-      {error && <p role='alert' className='text-[14px] text-destructive'>{error}</p>}
+      {error && <Alert tone='error'>{error}</Alert>}
       <div className='flex gap-2'>
         <Button type='submit' size='lg' className='h-10 px-4 text-[15px]'>نشر</Button>
         <Button type='button' variant='ghost' size='lg' className='h-10 px-4 text-[15px]' onClick={() => onDone(null)}>إلغاء</Button>

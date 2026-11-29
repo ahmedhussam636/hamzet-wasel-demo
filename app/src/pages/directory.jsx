@@ -3,10 +3,13 @@ import { BadgeCheck, Plus } from 'lucide-react'
 import { DIRECTORY_ITEM_TYPES } from '@/lib/data'
 import { useStore } from '@/lib/store'
 import { Empty, PageHeader, Tag, cardClass, fieldClass } from '@/components/kit'
+import { useToast } from '@/components/toast'
 import { Button } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
 
 export function Directory() {
   const { db, me, sendInquiry } = useStore()
+  const { toast } = useToast()
   const [query, setQuery] = useState('')
   const [openItem, setOpenItem] = useState(null)
   const [subject, setSubject] = useState('')
@@ -24,7 +27,7 @@ export function Directory() {
     <div className='grid gap-8'>
       <PageHeader title='دليل الجمعيات والخدمات' description='الجمعيات المعتمدة وخدماتها وبرامجها وفعالياتها، مع إمكانية إرسال استفسار مباشر' />
 
-      <input type='search' placeholder='بحث في الخدمات والبرامج' value={query} onChange={e => setQuery(e.target.value)} className={`${fieldClass} max-w-md`} />
+      <input type='search' placeholder='بحث في الخدمات والبرامج' value={query} onChange={e => setQuery(e.target.value)} className={cn(fieldClass, 'max-w-md')} />
 
       <div className='grid gap-4 md:grid-cols-2'>
         {items.length === 0 && <Empty>لا توجد خدمات تطابق البحث</Empty>}
@@ -48,11 +51,12 @@ export function Directory() {
               </div>
               {isOpen && (
                 <form
-                  className='grid gap-2 rounded-xl bg-warm p-4'
+                  className='grid gap-2.5 rounded-xl border border-[#172B2C]/14 bg-white p-4'
                   onSubmit={e => {
                     e.preventDefault()
                     if (!subject.trim() || !body.trim()) return
                     sendInquiry(org.organization_id, it.item_id, me.user_id, subject.trim(), body.trim())
+                    toast('تم إرسال استفسارك إلى الجمعية بنجاح')
                     setSubject(''); setBody(''); setOpenItem(null)
                   }}
                 >
@@ -88,6 +92,7 @@ export function Directory() {
 
 export function AssociationDashboard() {
   const { db, me, publishDirectoryItem, replyInquiry } = useStore()
+  const { toast } = useToast()
   const org = db.organizations.find(o => o.owner_user_id === me.user_id)
   const items = db.directoryItems.filter(i => i.organization_id === org.organization_id)
   const inquiries = db.inquiries.filter(i => i.organization_id === org.organization_id)
@@ -115,6 +120,7 @@ export function AssociationDashboard() {
             e.preventDefault()
             if (!form.title.trim()) return
             publishDirectoryItem({ ...form, organization_id: org.organization_id, starts_at: new Date().toISOString().slice(0, 10) })
+            toast('تم النشر في دليل الجمعيات بنجاح')
             setForm({ item_type: 'service', title: '', description: '' }); setCreating(false)
           }}
         >
@@ -161,10 +167,11 @@ export function AssociationDashboard() {
                   const txt = (reply[inq.inquiry_id] || '').trim()
                   if (!txt) return
                   replyInquiry(inq.inquiry_id, me.user_id, txt)
+                  toast('تم إرسال الرد على الاستفسار بنجاح')
                   setReply(r => ({ ...r, [inq.inquiry_id]: '' }))
                 }}
               >
-                <input placeholder='اكتب رداً' value={reply[inq.inquiry_id] || ''} onChange={e => setReply(r => ({ ...r, [inq.inquiry_id]: e.target.value }))} className={fieldClass} />
+                <input placeholder='اكتب رداً' value={reply[inq.inquiry_id] || ''} onChange={e => setReply(r => ({ ...r, [inq.inquiry_id]: e.target.value }))} className={cn(fieldClass, 'min-w-0 flex-1')} />
                 <Button type='submit' size='sm'>رد</Button>
               </form>
             </div>

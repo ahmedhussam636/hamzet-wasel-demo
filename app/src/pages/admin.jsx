@@ -136,7 +136,7 @@ export default function AdminDashboard() {
                   placeholder='قرار المعالجة'
                   value={resText[r.report_id] || ''}
                   onChange={e => setResText(s => ({ ...s, [r.report_id]: e.target.value }))}
-                  className={`${fieldClass} flex-1`}
+                  className={cn(fieldClass, 'w-auto min-w-[200px] flex-1')}
                 />
                 <Button
                   size='sm'
@@ -177,7 +177,7 @@ export default function AdminDashboard() {
                     <li key={a.audit_id} className='relative'>
                       <span
                         className={cn(
-                          'absolute -start-[29px] top-1.5 size-2.5 rounded-full ring-4 ring-white',
+                          'absolute -start-[29px] top-1.5 size-2.5 rounded-full ring-4 ring-[#FBF6F2]',
                           isWarn ? 'bg-[#D93E39]' : 'bg-[#174B4E]',
                         )}
                         aria-hidden='true'

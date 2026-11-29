@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Check, FileText, Image, MessageSquare, Plus, Repeat2, Share2, ThumbsUp, Video } from 'lucide-react'
-import { ACCOMMODATIONS, APPLICATION_STATUS, EMPLOYMENT_TYPES, WORK_ARRANGEMENTS } from '@/lib/data'
+import { ACCOMMODATIONS, APPLICATION_STATUS, CITIES, EMPLOYMENT_TYPES, WORK_ARRANGEMENTS } from '@/lib/data'
 import { matchJob, neededAccommodations } from '@/lib/match'
 import { useStore } from '@/lib/store'
 import { Alert, Checkbox, Empty, MatchScore, Pagination, Reasons, Tag, cardClass, fieldClass } from '@/components/kit'
@@ -36,6 +36,8 @@ export default function SeekerJobs() {
   const profile = db.seekerProfiles[me.user_id]
   const [openJob, setOpenJob] = useState(null)
   const [page, setPage] = useState(1)
+  const [workFilter, setWorkFilter] = useState('all')
+  const [cityFilter, setCityFilter] = useState('all')
 
   // Start a post state (Text / Photo / Video)
   const [kind, setKind] = useState('text')
@@ -46,13 +48,18 @@ export default function SeekerJobs() {
   const following = db.following?.[me.user_id] ?? []
 
   const ranked = useMemo(() => db.jobs
-    .filter(j => j.status === 'published' && (j.title + j.description).includes(searchQuery.trim()))
+    .filter(j =>
+      j.status === 'published'
+      && (j.title + j.description).includes(searchQuery.trim())
+      && (workFilter === 'all' || j.work_arrangement === workFilter)
+      && (cityFilter === 'all' || j.location === cityFilter),
+    )
     .map(j => {
       const org = db.organizations.find(o => o.organization_id === j.organization_id)
       const owner = db.users.find(u => u.user_id === org.owner_user_id)
       return { job: j, org, owner, match: matchJob(j, profile, me.city) }
     })
-    .sort((a, b) => b.match.score - a.match.score), [db.jobs, db.organizations, db.users, profile, me.city, searchQuery])
+    .sort((a, b) => b.match.score - a.match.score), [db.jobs, db.organizations, db.users, profile, me.city, searchQuery, workFilter, cityFilter])
 
   const totalPages = Math.max(1, Math.ceil(ranked.length / PER_PAGE))
   const safePage = Math.min(page, totalPages)
@@ -136,6 +143,52 @@ export default function SeekerJobs() {
             <Button type='submit' size='sm' disabled={!postBody.trim()}>نشر</Button>
           </div>
         </form>
+
+        {/* Quick Job Filters */}
+        <div className={`${cardClass} flex flex-wrap items-center justify-between gap-2.5 p-3.5`} role='region' aria-label='تصفية الوظائف'>
+          <div className='flex flex-wrap items-center gap-1.5'>
+            {[
+              { id: 'all', label: 'الكل' },
+              ...Object.entries(WORK_ARRANGEMENTS).map(([id, label]) => ({ id, label })),
+            ].map(opt => (
+              <button
+                key={opt.id}
+                type='button'
+                aria-pressed={workFilter === opt.id}
+                onClick={() => { setWorkFilter(opt.id); setPage(1) }}
+                className={cn(
+                  'rounded-lg border px-3 py-1.5 text-[13px] font-medium transition-colors',
+                  workFilter === opt.id
+                    ? 'border-[#174B4E] bg-[#174B4E] text-white'
+                    : 'border-[#172B2C]/16 bg-white text-[#172B2C] hover:border-[#174B4E]/45',
+                )}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+
+          <div className='flex items-center gap-2'>
+            <select
+              aria-label='تصفية حسب المدينة'
+              value={cityFilter}
+              onChange={e => { setCityFilter(e.target.value); setPage(1) }}
+              className={cn(fieldClass, 'w-36 py-1.5 text-[13px]')}
+            >
+              <option value='all'>كل المدن</option>
+              {CITIES.map(c => <option key={c} value={c}>{c}</option>)}
+            </select>
+            {(workFilter !== 'all' || cityFilter !== 'all') && (
+              <button
+                type='button'
+                onClick={() => { setWorkFilter('all'); setCityFilter('all'); setPage(1) }}
+                className='text-[12px] font-medium text-[#8A3F24] underline underline-offset-4 hover:text-[#174B4E]'
+              >
+                مسح
+              </button>
+            )}
+          </div>
+        </div>
 
         {/* User-created Posts */}
         {safePage === 1 && userPosts.map(p => <UserPostCard key={p.post_id} post={p} />)}
@@ -274,7 +327,7 @@ function UserPostCard({ post }) {
             </div>
           ))}
           <form className='flex gap-2' onSubmit={e => { e.preventDefault(); if (!text.trim()) return; addUserPostComment(post.post_id, me.user_id, text.trim()); setText('') }}>
-            <input aria-label='أضف تعليقاً' placeholder='أضف تعليقاً...' value={text} onChange={e => setText(e.target.value)} className={fieldClass} />
+            <input aria-label='أضف تعليقاً' placeholder='أضف تعليقاً...' value={text} onChange={e => setText(e.target.value)} className={cn(fieldClass, 'min-w-0 flex-1')} />
             <Button type='submit' size='sm'>إرسال</Button>
           </form>
         </div>
@@ -406,7 +459,7 @@ function JobPostCard({ job, org, publisherName, match, profile, open, onToggle }
               setCommentText('')
             }}
           >
-            <input aria-label='أضف تعليقاً على الوظيفة' placeholder='أضف تعليقاً...' value={commentText} onChange={e => setCommentText(e.target.value)} className={fieldClass} />
+            <input aria-label='أضف تعليقاً على الوظيفة' placeholder='أضف تعليقاً...' value={commentText} onChange={e => setCommentText(e.target.value)} className={cn(fieldClass, 'min-w-0 flex-1')} />
             <Button type='submit' size='sm'>إرسال</Button>
           </form>
         </div>

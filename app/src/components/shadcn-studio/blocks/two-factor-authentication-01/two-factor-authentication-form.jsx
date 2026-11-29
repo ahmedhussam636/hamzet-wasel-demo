@@ -1,9 +1,10 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
 import { Field, FieldGroup, FieldLabel } from '@/components/ui/field'
 import { InputOTP, InputOTPGroup, InputOTPSlot } from '@/components/ui/input-otp'
 import { Alert } from '@/components/kit'
+import { useToast } from '@/components/toast'
 import { useStore } from '@/lib/store'
 
 // shortcut: fixed demo code, replace with server-side TOTP verification
@@ -13,10 +14,23 @@ const HOME = { disabled_user: '/jobs', volunteer: '/volunteer', company: '/compa
 const TwoFactorAuthenticationForm = () => {
   const navigate = useNavigate()
   const { db, signIn } = useStore()
+  const { toast } = useToast()
   const [code, setCode] = useState('')
   const [error, setError] = useState('')
+  const [resendSec, setResendSec] = useState(30)
   const pendingId = sessionStorage.getItem('hw-pending')
   const user = db.users.find(u => u.user_id === pendingId)
+
+  useEffect(() => {
+    if (resendSec <= 0) return
+    const timer = setInterval(() => setResendSec(s => Math.max(0, s - 1)), 1000)
+    return () => clearInterval(timer)
+  }, [resendSec])
+
+  const resend = () => {
+    setResendSec(30)
+    toast('تمت إعادة إرسال رمز التحقق (الرمز التجريبي: 123456)', 'info')
+  }
 
   const submit = e => {
     e.preventDefault()
@@ -33,7 +47,14 @@ const TwoFactorAuthenticationForm = () => {
         <Field className='gap-4'>
           <div className='flex items-center justify-between gap-1'>
             <FieldLabel htmlFor='otp' className='text-[15px]'>رمز التحقق</FieldLabel>
-            <button type='button' className='text-[14px] text-primary underline underline-offset-4'>استخدام رمز استرداد</button>
+            <button
+              type='button'
+              disabled={resendSec > 0}
+              onClick={resend}
+              className='text-[13px] font-medium text-[#174B4E] underline underline-offset-4 disabled:cursor-not-allowed disabled:text-[#595959] disabled:no-underline'
+            >
+              {resendSec > 0 ? `إعادة الإرسال بعد ${resendSec} ث` : 'إعادة إرسال الرمز'}
+            </button>
           </div>
 
           <div dir='ltr'>

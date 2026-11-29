@@ -160,7 +160,6 @@ export default function Auth13() {
                   type={showPassword ? "text" : "password"}
                   dir="ltr"
                   value={password}
-                  placeholder="مثال: ••••••••"
                   onChange={(e) => {
                     setPassword(e.target.value);
                     setError("");

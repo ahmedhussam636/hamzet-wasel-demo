@@ -3,6 +3,7 @@ import { Mic, MicOff, Volume2 } from 'lucide-react'
 import { useA11y } from '@/lib/accessibility'
 import { PageHeader, cardClass, fieldClass } from '@/components/kit'
 import { Button } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
 
 const PHRASES = [
   'مرحباً، أتواصل معك عبر بطاقات همزة وصل',
@@ -63,7 +64,7 @@ export default function Tools() {
               <button
                 key={p} type='button'
                 onClick={() => { setCardText(p); speak(p) }}
-                className='rounded-lg border border-line bg-warm px-3 py-1.5 text-[14px] hover:border-primary/40 transition-colors'
+                className='rounded-lg border border-[#172B2C]/16 bg-white px-3 py-1.5 text-[14px] text-[#172B2C] hover:border-[#174B4E]/50 hover:bg-[#E3EFEF]/50 transition-colors'
               >
                 {p}
               </button>
@@ -71,7 +72,7 @@ export default function Tools() {
           </div>
 
           <div className='grid gap-2'>
-            <textarea rows={3} placeholder='اكتب ما تريد قوله هنا' value={cardText} onChange={e => setCardText(e.target.value)} className={`${fieldClass} text-lg`} />
+            <textarea rows={3} placeholder='اكتب ما تريد قوله هنا' value={cardText} onChange={e => setCardText(e.target.value)} className={cn(fieldClass, 'text-lg')} />
             <Button type='button' onClick={() => speak(cardText)} disabled={!cardText.trim()} className='gap-2'>
               <Volume2 className='size-4' /> نطق النص صوتياً
             </Button>
@@ -91,8 +92,8 @@ export default function Tools() {
           </div>
 
           {sttStatus && <p className='text-[13px] text-muted-foreground'>{sttStatus}</p>}
-          <div className='min-h-36 rounded-xl border border-line bg-warm p-4 text-lg leading-relaxed' aria-live='polite'>
-            {transcript || 'سيظهر النص المفرغ هنا فور بدء التحدث...'}
+          <div className='min-h-36 rounded-xl border border-[#172B2C]/14 bg-white p-4 text-lg leading-relaxed text-[#172B2C]' aria-live='polite'>
+            {transcript || <span className='text-[#595959]'>سيظهر النص المفرغ هنا فور بدء التحدث...</span>}
           </div>
         </section>
       </div>
