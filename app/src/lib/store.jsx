@@ -30,7 +30,7 @@ export function StoreProvider({ children }) {
     reset: () => { setDb(seed()) },
 
     // Public registration: admin role is strictly blocked per uc01 & seq01.
-    registerUser: ({ role, email, display_name, city, need_types = [], consent_needs = false, work_arrangements = ['remote', 'hybrid'], employment_types = ['full_time', 'part_time'], volunteer = null, organization = null }) => {
+    registerUser: ({ role, email, display_name, city, need_types = [], extra_accommodations = [], consent_needs = false, work_arrangements = ['remote', 'hybrid'], employment_types = ['full_time', 'part_time'], volunteer = null, organization = null }) => {
       if (role === 'admin') throw new Error('لا يمكن إنشاء حساب أدمن من التسجيل العام')
       const userId = id('u')
       update(d => {
@@ -45,7 +45,7 @@ export function StoreProvider({ children }) {
           d.seekerProfiles[userId] = {
             need_types: consent_needs ? need_types : [],
             consent_id: consentId,
-            extra_accommodations: [],
+            extra_accommodations,
             work_arrangements,
             employment_types,
             skills: [],
