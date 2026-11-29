@@ -76,7 +76,7 @@ function NewRequest() {
 
       <div className='grid gap-1.5'>
         <label htmlFor='desc' className='text-[14px] font-medium'>ماذا تحتاج</label>
-        <textarea id='desc' rows={3} value={form.description} onChange={e => { set({ description: e.target.value }); setError('') }} aria-invalid={!!error} className={fieldClass} />
+        <textarea id='desc' rows={3} placeholder='مثال: أحتاج مساعدة في قراءة وتلخيص محاضرة PDF مدتها 30 دقيقة...' value={form.description} onChange={e => { set({ description: e.target.value }); setError('') }} aria-invalid={!!error} className={fieldClass} />
         {error && <Alert tone='error'>{error}</Alert>}
       </div>
 

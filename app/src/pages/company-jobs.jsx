@@ -120,7 +120,7 @@ function JobForm({ org, onDone }) {
       <div className='grid gap-4 md:grid-cols-2'>
         <div className='grid gap-2'>
           <label htmlFor='jt' className='text-[14px] font-medium'>المسمى الوظيفي</label>
-          <input id='jt' value={f.title} onChange={e => set({ title: e.target.value })} className={fieldClass} />
+          <input id='jt' placeholder='مثال: أخصائي خدمة عملاء عن بُعد' value={f.title} onChange={e => set({ title: e.target.value })} className={fieldClass} />
         </div>
         <div className='grid gap-2'>
           <label htmlFor='js' className='text-[14px] font-medium'>المهارات المطلوبة</label>
@@ -129,7 +129,7 @@ function JobForm({ org, onDone }) {
       </div>
       <div className='grid gap-2'>
         <label htmlFor='jd' className='text-[14px] font-medium'>الوصف</label>
-        <textarea id='jd' rows={3} value={f.description} onChange={e => set({ description: e.target.value })} className={fieldClass} />
+        <textarea id='jd' rows={3} placeholder='مثال: الرد على استفسارات العملاء عبر البريد والمحادثة النصية...' value={f.description} onChange={e => set({ description: e.target.value })} className={fieldClass} />
       </div>
       <div className='grid gap-4 md:grid-cols-3'>
         <div className='grid gap-2'>
@@ -168,7 +168,7 @@ function JobForm({ org, onDone }) {
       </fieldset>
       <div className='grid gap-2'>
         <label htmlFor='ja' className='text-[14px] font-medium'>معلومات إتاحة إضافية</label>
-        <input id='ja' value={f.accessibility_information} onChange={e => set({ accessibility_information: e.target.value })} className={fieldClass} />
+        <input id='ja' placeholder='مثال: المقر مزود بمصعد ومنحدر، والمقابلات متاحة أونلاين' value={f.accessibility_information} onChange={e => set({ accessibility_information: e.target.value })} className={fieldClass} />
       </div>
       {error && <p role='alert' className='text-[14px] text-destructive'>{error}</p>}
       <div className='flex gap-2'>

@@ -49,7 +49,7 @@ export default function App() {
                 <Route path='/directory' element={<Guard role='disabled_user'><Directory /></Guard>} />
                 <Route path='/tools' element={<Guard role='disabled_user'><Tools /></Guard>} />
                 <Route path='/places' element={<Places />} />
-                <Route path='/settings' element={<Guard role='disabled_user'><Settings /></Guard>} />
+                <Route path='/settings' element={<Settings />} />
                 <Route path='/volunteer' element={<Guard role='volunteer'><VolunteerRequests /></Guard>} />
                 <Route path='/company' element={<Guard role='company'><CompanyJobs /></Guard>} />
                 <Route path='/association' element={<Guard role='association'><AssociationDashboard /></Guard>} />

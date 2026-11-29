@@ -30,12 +30,12 @@ export function StoreProvider({ children }) {
     reset: () => { setDb(seed()) },
 
     // Public registration: admin role is strictly blocked per uc01 & seq01.
-    registerUser: ({ role, email, display_name, city, need_types = [], extra_accommodations = [], consent_needs = false, work_arrangements = ['remote', 'hybrid'], employment_types = ['full_time', 'part_time'], volunteer = null, organization = null }) => {
+    registerUser: ({ role, email, display_name, city, phone = '', need_types = [], extra_accommodations = [], consent_needs = false, work_arrangements = ['remote', 'hybrid'], employment_types = ['full_time', 'part_time'], volunteer = null, organization = null }) => {
       if (role === 'admin') throw new Error('لا يمكن إنشاء حساب أدمن من التسجيل العام')
       const userId = id('u')
       update(d => {
         if (d.users.some(u => u.email.toLowerCase() === email.toLowerCase())) return d
-        d.users.push({ user_id: userId, role, email: email.trim(), display_name: display_name.trim(), city, account_status: 'active' })
+        d.users.push({ user_id: userId, role, email: email.trim(), display_name: display_name.trim(), city, phone, account_status: 'active', bio: '', interests: [], skills: [] })
         if (role === 'disabled_user') {
           let consentId = null
           if (consent_needs) {
@@ -72,6 +72,19 @@ export function StoreProvider({ children }) {
     }),
 
     updateProfile: (userId, patch) => update(d => { Object.assign(d.seekerProfiles[userId], patch); return d }),
+
+    // Updates USER_PROFILE.bio, USER_INTEREST, and user skills (synced with job matching profile).
+    updateAccountSettings: (userId, { bio, interests, skills }) => update(d => {
+      const u = d.users.find(x => x.user_id === userId)
+      if (!u) return d
+      u.bio = bio
+      u.interests = interests
+      u.skills = skills
+      if (d.seekerProfiles[userId]) {
+        d.seekerProfiles[userId].skills = skills
+      }
+      return d
+    }),
 
     // UK(job_id, applicant_id): one application per user per job.
     apply: (jobId, applicantId, text, sharedNeeds) => update(d => {

@@ -60,6 +60,30 @@ export const FACILITY_TYPES = [
 
 export const DIRECTORY_ITEM_TYPES = { service: 'خدمة', program: 'برنامج', event: 'فعالية' }
 
+export const INTEREST_FIELDS = [
+  'التكنولوجيا والبرمجة',
+  'خدمة العملاء والدعم',
+  'التصميم وصناعة المحتوى',
+  'تحليل وإدخال البيانات',
+  'التعليم والتدريب',
+  'الإدارة والمحاسبة',
+  'التطوع والعمل المجتمعي',
+  'إمكانية الوصول وتجربة المستخدم',
+]
+
+export const SUGGESTED_SKILLS = [
+  'خدمة عملاء',
+  'إدخال بيانات',
+  'Excel',
+  'اختبار برمجيات',
+  'تحليل بيانات',
+  'كتابة',
+  'تنظيم',
+  'تصميم',
+  'Canva',
+  'تواصل فعّال',
+]
+
 export const TRAINING_QUESTIONS = [
   {
     id: 'q1',
@@ -84,17 +108,17 @@ export const TRAINING_QUESTIONS = [
 export function seed() {
   return {
     users: [
-      { user_id: 'u1', role: 'disabled_user', email: 'sara@hamzetwasl.org', display_name: 'سارة محمود', city: 'القاهرة', account_status: 'active' },
-      { user_id: 'u2', role: 'volunteer', email: 'omar@hamzetwasl.org', display_name: 'عمر خالد', city: 'القاهرة', account_status: 'active' },
-      { user_id: 'u3', role: 'company', email: 'hr@nouran.tech', display_name: 'منى عادل', city: 'القاهرة', account_status: 'active' },
-      { user_id: 'u4', role: 'association', email: 'info@nour-assoc.org', display_name: 'أحمد شوقي', city: 'المنصورة', account_status: 'active' },
-      { user_id: 'u5', role: 'admin', email: 'admin@hamzetwasl.org', display_name: 'إدارة المنصة', city: 'المنصورة', account_status: 'active' },
-      { user_id: 'v3', role: 'volunteer', email: 'laila@example.com', display_name: 'ليلى حسن', city: 'الجيزة', account_status: 'active' },
-      { user_id: 'v4', role: 'volunteer', email: 'youssef@example.com', display_name: 'يوسف إبراهيم', city: 'القاهرة', account_status: 'active' },
-      { user_id: 'v5', role: 'volunteer', email: 'nada@example.com', display_name: 'ندى سمير', city: 'الإسكندرية', account_status: 'active' },
-      { user_id: 'v6', role: 'volunteer', email: 'karim@example.com', display_name: 'كريم فتحي', city: 'القاهرة', account_status: 'active' },
-      { user_id: 'u7', role: 'disabled_user', email: 'ahmed@example.com', display_name: 'أحمد رمضان', city: 'القاهرة', account_status: 'active' },
-      { user_id: 'u8', role: 'disabled_user', email: 'heba@example.com', display_name: 'هبة علي', city: 'الجيزة', account_status: 'active' },
+      { user_id: 'u1', role: 'disabled_user', email: 'sara@hamzetwasl.org', display_name: 'سارة محمود', city: 'القاهرة', account_status: 'active', bio: 'أبحث عن فرص عمل مرنة أو عن بعد في خدمة العملاء وإدخال البيانات.', interests: ['خدمة العملاء والدعم', 'تحليل وإدخال البيانات'], skills: ['خدمة عملاء', 'إدخال بيانات', 'Excel'] },
+      { user_id: 'u2', role: 'volunteer', email: 'omar@hamzetwasl.org', display_name: 'عمر خالد', city: 'القاهرة', account_status: 'active', bio: 'متطوع للمساعدة التقنية وتعبئة الاستمارات وقراءة المستندات.', interests: ['التطوع والعمل المجتمعي', 'التكنولوجيا والبرمجة'], skills: ['مساعدة تقنية', 'تواصل فعّال'] },
+      { user_id: 'u3', role: 'company', email: 'hr@nouran.tech', display_name: 'منى عادل', city: 'القاهرة', account_status: 'active', bio: 'مسؤولة التوظيف الدامج في نوران للبرمجيات.', interests: ['التكنولوجيا والبرمجة', 'إمكانية الوصول وتجربة المستخدم'], skills: ['توظيف دامج'] },
+      { user_id: 'u4', role: 'association', email: 'info@nour-assoc.org', display_name: 'أحمد شوقي', city: 'المنصورة', account_status: 'active', bio: 'منسق البرامج والتأهيل في جمعية النور بالمنصورة.', interests: ['التطوع والعمل المجتمعي', 'التعليم والتدريب'], skills: ['تنظيم'] },
+      { user_id: 'u5', role: 'admin', email: 'admin@hamzetwasl.org', display_name: 'إدارة المنصة', city: 'المنصورة', account_status: 'active', bio: '', interests: [], skills: [] },
+      { user_id: 'v3', role: 'volunteer', email: 'laila@example.com', display_name: 'ليلى حسن', city: 'الجيزة', account_status: 'active', bio: '', interests: [], skills: [] },
+      { user_id: 'v4', role: 'volunteer', email: 'youssef@example.com', display_name: 'يوسف إبراهيم', city: 'القاهرة', account_status: 'active', bio: '', interests: [], skills: [] },
+      { user_id: 'v5', role: 'volunteer', email: 'nada@example.com', display_name: 'ندى سمير', city: 'الإسكندرية', account_status: 'active', bio: '', interests: [], skills: [] },
+      { user_id: 'v6', role: 'volunteer', email: 'karim@example.com', display_name: 'كريم فتحي', city: 'القاهرة', account_status: 'active', bio: '', interests: [], skills: [] },
+      { user_id: 'u7', role: 'disabled_user', email: 'ahmed@example.com', display_name: 'أحمد رمضان', city: 'القاهرة', account_status: 'active', bio: '', interests: [], skills: [] },
+      { user_id: 'u8', role: 'disabled_user', email: 'heba@example.com', display_name: 'هبة علي', city: 'الجيزة', account_status: 'active', bio: '', interests: [], skills: [] },
     ],
 
     // CONSENT_RECORD & USER_NEED: stored only with explicit separate consent

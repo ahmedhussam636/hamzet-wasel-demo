@@ -42,9 +42,9 @@ export default function Auth13() {
   const navigate = useNavigate();
   const { db } = useStore();
   const [showPassword, setShowPassword] = useState(false);
-  const [email, setEmail] = useState("sara@hamzetwasl.org");
-  const [password, setPassword] = useState("password123");
-  const [remember, setRemember] = useState(true);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [remember, setRemember] = useState(false);
   const [error, setError] = useState("");
 
   const containerVariants = {
@@ -139,6 +139,7 @@ export default function Auth13() {
                 type="email"
                 dir="ltr"
                 value={email}
+                placeholder="مثال: sara@hamzetwasl.org"
                 onChange={(e) => {
                   setEmail(e.target.value);
                   setError("");
@@ -159,18 +160,19 @@ export default function Auth13() {
                   type={showPassword ? "text" : "password"}
                   dir="ltr"
                   value={password}
+                  placeholder="مثال: ••••••••"
                   onChange={(e) => {
                     setPassword(e.target.value);
                     setError("");
                   }}
                   aria-invalid={!!error}
-                  className="w-full rounded-md border border-line bg-white px-4 py-3 ps-10 text-end text-[14px] font-mono text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary transition-colors"
+                  className="w-full rounded-md border border-line bg-white px-4 py-3 pl-10 text-end text-[14px] font-mono text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary transition-colors"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
                   aria-label={showPassword ? "إخفاء كلمة المرور" : "إظهار كلمة المرور"}
-                  className="absolute inset-y-0 start-0 flex items-center ps-3 text-muted-foreground hover:text-foreground transition-colors"
+                  className="absolute inset-y-0 left-0 flex items-center pl-3 text-muted-foreground hover:text-foreground transition-colors"
                 >
                   <HugeiconsIcon icon={showPassword ? ViewIcon : ViewOffIcon} className="size-5" />
                 </button>

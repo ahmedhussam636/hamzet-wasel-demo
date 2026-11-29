@@ -422,8 +422,9 @@ function ApplyForm({ job, profile, onDone }) {
   const { toast } = useToast()
   const [text, setText] = useState('')
   const [share, setShare] = useState(false)
-  const [needs, setNeeds] = useState(() => `أحتاج: ${neededAccommodations(profile).map(accName).join('، ')}`)
+  const [needs, setNeeds] = useState('')
   const [error, setError] = useState('')
+  const needsHint = neededAccommodations(profile).map(accName).join('، ') || 'قارئ شاشة وساعات عمل مرنة'
 
   const submit = e => {
     e.preventDefault()
@@ -437,7 +438,7 @@ function ApplyForm({ job, profile, onDone }) {
     <form onSubmit={submit} className='enter grid gap-4 rounded-xl border border-[#172B2C]/14 bg-white p-5'>
       <div className='grid gap-2'>
         <label htmlFor={`txt-${job.job_id}`} className='text-[14px] font-semibold text-[#172B2C]'>نبذة عنك وعن خبرتك</label>
-        <textarea id={`txt-${job.job_id}`} rows={3} value={text} onChange={e => { setText(e.target.value); setError('') }} aria-invalid={!!error} className={fieldClass} />
+        <textarea id={`txt-${job.job_id}`} rows={3} placeholder='مثال: لدي خبرة سنتين في خدمة العملاء والعمل عن بُعد...' value={text} onChange={e => { setText(e.target.value); setError('') }} aria-invalid={!!error} className={fieldClass} />
         {error && <Alert tone='error'>{error}</Alert>}
       </div>
       <Checkbox
@@ -448,7 +449,7 @@ function ApplyForm({ job, profile, onDone }) {
       />
       {share && (
         <div className='grid gap-2'>
-          <textarea rows={2} aria-label='الاحتياجات التي تشاركها' value={needs} onChange={e => setNeeds(e.target.value)} className={fieldClass} />
+          <textarea rows={2} aria-label='الاحتياجات التي تشاركها' placeholder={`مثال: أحتاج ${needsHint}`} value={needs} onChange={e => setNeeds(e.target.value)} className={fieldClass} />
           <Alert tone='info'>الشركة ترى هذا النص فقط، ولا تظهر لها بيانات الإعاقة المسجلة في ملفك.</Alert>
         </div>
       )}

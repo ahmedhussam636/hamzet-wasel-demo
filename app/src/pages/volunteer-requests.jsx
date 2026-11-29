@@ -173,7 +173,7 @@ function OfferBox({ request, eligible, offered }) {
       }}
     >
       <label htmlFor={`m-${request.request_id}`} className='text-[14px] font-semibold text-[#172B2C]'>رسالة قصيرة لصاحب الطلب</label>
-      <textarea id={`m-${request.request_id}`} rows={2} required value={msg} onChange={e => setMsg(e.target.value)} className={fieldClass} />
+      <textarea id={`m-${request.request_id}`} rows={2} required placeholder='مثال: أهلاً، متاح يوم الأحد الساعة 4 عصراً ويمكنني المساعدة عن بُعد...' value={msg} onChange={e => setMsg(e.target.value)} className={fieldClass} />
       <div className='flex gap-2'>
         <Button type='submit'>إرسال العرض</Button>
         <Button type='button' variant='ghost' onClick={() => setOpen(false)}>إلغاء</Button>

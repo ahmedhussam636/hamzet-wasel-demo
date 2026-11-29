@@ -25,9 +25,16 @@ const NAV = {
   volunteer: [
     { to: '/volunteer', label: 'الرئيسية', icon: Home },
     { to: '/places', label: 'الأماكن', icon: MapPin },
+    { to: '/settings', label: 'الإعدادات', icon: Settings },
   ],
-  company: [{ to: '/company', label: 'الرئيسية', icon: Briefcase }],
-  association: [{ to: '/association', label: 'الرئيسية', icon: Building2 }],
+  company: [
+    { to: '/company', label: 'الرئيسية', icon: Briefcase },
+    { to: '/settings', label: 'الإعدادات', icon: Settings },
+  ],
+  association: [
+    { to: '/association', label: 'الرئيسية', icon: Building2 },
+    { to: '/settings', label: 'الإعدادات', icon: Settings },
+  ],
   admin: [
     { to: '/admin', label: 'الرئيسية', icon: Shield },
     { to: '/places', label: 'الأماكن', icon: MapPin },
