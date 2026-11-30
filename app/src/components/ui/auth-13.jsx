@@ -74,7 +74,8 @@ export default function Auth13() {
   const submit = (e) => {
     e.preventDefault();
     const user = db.users.find((u) => u.email.toLowerCase() === email.trim().toLowerCase());
-    if (!user || password.length < 6) {
+    // Accounts made through sign-up keep their password; seed accounts accept any 6+ characters
+    if (!user || password.length < 6 || (user.password && user.password !== password)) {
       setError("البريد الإلكتروني أو كلمة المرور غير صحيحة. تحقق منهما ثم حاول مرة أخرى");
       return;
     }

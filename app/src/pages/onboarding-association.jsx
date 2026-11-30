@@ -8,6 +8,7 @@ import { FileUploadField, WizardFrame } from '@/components/onboarding-widgets'
 import { useToast } from '@/components/toast'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
+import { DEMO_PASSWORD, demoEmail, demoFile } from '@/lib/demo'
 
 const bigField = cn(fieldClass, 'min-h-12 text-[16px]')
 
@@ -38,23 +39,23 @@ export default function AssociationOnboarding({ onBackToRole }) {
   const [createdId, setCreatedId] = useState(null)
 
   // Step 1: Basic Account Info
-  const [assocName, setAssocName] = useState('')
-  const [email, setEmail] = useState('')
+  const [assocName, setAssocName] = useState('جمعية الأمل لذوي الإعاقة')
+  const [email, setEmail] = useState(() => demoEmail('info.alamal'))
   const [countryCode, setCountryCode] = useState('+20')
-  const [phone, setPhone] = useState('')
-  const [password, setPassword] = useState('')
-  const [confirmPassword, setConfirmPassword] = useState('')
+  const [phone, setPhone] = useState('1098765432')
+  const [password, setPassword] = useState(DEMO_PASSWORD)
+  const [confirmPassword, setConfirmPassword] = useState(DEMO_PASSWORD)
   const [showPass, setShowPass] = useState(false)
 
   // Step 2: Association Profile
-  const [field, setField] = useState('')
-  const [city, setCity] = useState('')
-  const [about, setAbout] = useState('')
+  const [field, setField] = useState(ASSOC_FIELDS[0])
+  const [city, setCity] = useState('المنصورة')
+  const [about, setAbout] = useState('نقدم برامج تأهيل مهني ودورات حاسب آلي لذوي الإعاقة في الدقهلية، ونساعد في استخراج بطاقة الخدمات المتكاملة.')
 
   // Step 3: Verification & Terms
-  const [logoFile, setLogoFile] = useState(null)
-  const [licenseDoc, setLicenseDoc] = useState(null)
-  const [agreedTerms, setAgreedTerms] = useState(false)
+  const [logoFile, setLogoFile] = useState(() => demoFile('شعار-الأمل.png'))
+  const [licenseDoc, setLicenseDoc] = useState(() => demoFile('مستند-الإشهار.pdf'))
+  const [agreedTerms, setAgreedTerms] = useState(true)
 
   const validate = s => {
     setError('')
@@ -84,6 +85,7 @@ export default function AssociationOnboarding({ onBackToRole }) {
     if (!validate(step)) return
     if (step === 3) {
       const uid = registerUser({
+        password,
         role: 'association',
         email,
         display_name: assocName,

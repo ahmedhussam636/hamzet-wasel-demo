@@ -12,6 +12,7 @@ import { useToast } from '@/components/toast'
 import { Button } from '@/components/ui/button'
 import { InputOTP, InputOTPGroup, InputOTPSlot } from '@/components/ui/input-otp'
 import { cn } from '@/lib/utils'
+import { DEMO_PASSWORD, demoEmail, demoFile } from '@/lib/demo'
 
 const bigField = cn(fieldClass, 'min-h-12 text-[16px]')
 
@@ -48,26 +49,26 @@ export default function VolunteerOnboarding({ onBackToRole }) {
   const [error, setError] = useState('')
 
   // Step 1
-  const [fullName, setFullName] = useState('')
-  const [email, setEmail] = useState('')
-  const [phone, setPhone] = useState('')
-  const [password, setPassword] = useState('')
-  const [confirmPassword, setConfirmPassword] = useState('')
+  const [fullName, setFullName] = useState('يوسف عبد الرحمن')
+  const [email, setEmail] = useState(() => demoEmail('youssef.abdelrahman'))
+  const [phone, setPhone] = useState('+201012345678')
+  const [password, setPassword] = useState(DEMO_PASSWORD)
+  const [confirmPassword, setConfirmPassword] = useState(DEMO_PASSWORD)
   const [showPass, setShowPass] = useState(false)
 
   // Step 2: Help Mode
-  const [helpMode, setHelpMode] = useState('')
+  const [helpMode, setHelpMode] = useState('online_and_field')
 
   // Step 3: Location
-  const [gov, setGov] = useState('')
-  const [city, setCity] = useState('')
+  const [gov, setGov] = useState('الدقهلية')
+  const [city, setCity] = useState('المنصورة')
   const [distanceKm, setDistanceKm] = useState(5)
   const [pin, setPin] = useState({ x: 50, y: 50, lat: 31.0409, lng: 31.3785 })
 
   // Step 5: OTP Verification
-  const [otpChannel, setOtpChannel] = useState('')
-  const [otpSent, setOtpSent] = useState(false)
-  const [otpCode, setOtpCode] = useState('')
+  const [otpChannel, setOtpChannel] = useState('phone')
+  const [otpSent, setOtpSent] = useState(true)
+  const [otpCode, setOtpCode] = useState(DEMO_OTP)
   const [resendSec, setResendSec] = useState(0)
 
   useEffect(() => {
@@ -77,20 +78,20 @@ export default function VolunteerOnboarding({ onBackToRole }) {
   }, [resendSec])
 
   // Step 6: ID Docs
-  const [idFront, setIdFront] = useState(null)
-  const [idBack, setIdBack] = useState(null)
+  const [idFront, setIdFront] = useState(() => demoFile('بطاقة-الوجه-الأمامي.jpg'))
+  const [idBack, setIdBack] = useState(() => demoFile('بطاقة-الوجه-الخلفي.jpg'))
 
   // Step 7: Social Links
   const [instagram, setInstagram] = useState('')
-  const [linkedin, setLinkedin] = useState('')
+  const [linkedin, setLinkedin] = useState('https://linkedin.com/in/youssef-abdelrahman')
   const [facebook, setFacebook] = useState('')
 
   // Step 8: Selfie
-  const [selfie, setSelfie] = useState(null)
+  const [selfie, setSelfie] = useState(`${import.meta.env.BASE_URL}1920x1080_Placeholder.png`)
 
   // Step 9: Interview Schedule
-  const [interviewDay, setInterviewDay] = useState('')
-  const [interviewTime, setInterviewTime] = useState('')
+  const [interviewDay, setInterviewDay] = useState('الاثنين')
+  const [interviewTime, setInterviewTime] = useState(INTERVIEW_TIMES[0])
 
   const changeGov = nextGov => {
     setGov(nextGov)
@@ -142,6 +143,7 @@ export default function VolunteerOnboarding({ onBackToRole }) {
     if (!validate(step)) return
     if (step === 9) {
       const uid = registerUser({
+        password,
         role: 'volunteer',
         email,
         display_name: fullName,

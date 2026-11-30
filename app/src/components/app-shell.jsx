@@ -5,7 +5,7 @@ import {
   MoreHorizontal, RotateCcw, Search, Settings, Shield, Volume2, Wrench, VolumeX,
 } from 'lucide-react'
 import Logo from '@/components/shadcn-studio/logo'
-import { PopUp, ProgressBar } from '@/components/kit'
+import { PopUp, ProgressBar, UserAvatar } from '@/components/kit'
 import { useToast } from '@/components/toast'
 import { Button } from '@/components/ui/button'
 import { useA11y } from '@/lib/accessibility'
@@ -38,9 +38,9 @@ const NAV = {
   admin: [
     { to: '/admin', label: 'الرئيسية', icon: Shield },
     { to: '/places', label: 'الأماكن', icon: MapPin },
+    { to: '/settings', label: 'الإعدادات', icon: Settings },
   ],
 }
-const ROLE = { disabled_user: 'صاحب إعاقة', volunteer: 'متطوع', company: 'شركة', association: 'جمعية', admin: 'أدمن' }
 
 export default function AppShell() {
   const { db, me, searchQuery, setSearchQuery, signOut, reset } = useStore()
@@ -59,6 +59,39 @@ export default function AppShell() {
   const profilePct = profile
     ? [profile.need_types.length > 0, profile.work_arrangements.length > 0, profile.employment_types.length > 0, profile.skills.length > 0].filter(Boolean).length * 25
     : 100
+
+  const myOrg = db.organizations.find(o => o.owner_user_id === me.user_id)
+  const orgJobIds = myOrg ? db.jobs.filter(j => j.organization_id === myOrg.organization_id).map(j => j.job_id) : []
+  const SHORTCUTS = {
+    disabled_user: [
+      { to: '/applications', label: 'طلبات التوظيف', count: db.applications.filter(a => a.applicant_id === me.user_id).length },
+      { to: '/help', label: 'طلبات المساعدة', count: db.helpRequests.filter(r => r.requester_id === me.user_id).length },
+      { to: '/tools', label: 'أدوات التواصل' },
+    ],
+    volunteer: [
+      { to: '/volunteer', label: 'عروضك المرسلة', count: db.offers.filter(o => o.volunteer_id === me.user_id).length },
+      { to: '/places', label: 'الأماكن المهيأة' },
+    ],
+    company: [
+      { to: '/company', label: 'وظائفك المنشورة', count: orgJobIds.length },
+      { to: '/company', label: 'طلبات جديدة', count: db.applications.filter(a => orgJobIds.includes(a.job_id) && a.status === 'submitted').length, attention: true },
+    ],
+    association: [
+      { to: '/association', label: 'ما تعرضه في الدليل', count: myOrg ? db.directoryItems.filter(i => i.organization_id === myOrg.organization_id).length : 0 },
+      { to: '/association', label: 'استفسارات بانتظار ردك', count: myOrg ? db.inquiries.filter(i => i.organization_id === myOrg.organization_id && i.status !== 'replied').length : 0, attention: true },
+    ],
+    admin: [
+      {
+        to: '/admin',
+        label: 'بانتظار قرارك',
+        count: db.organizations.filter(o => o.approval_status === 'pending').length
+          + Object.values(db.volunteers).filter(v => v.verification_status === 'pending').length
+          + db.safetyReports.filter(r => r.status === 'open').length,
+        attention: true,
+      },
+    ],
+  }
+  const shortcuts = [...(SHORTCUTS[me.role] || []), { to: '/settings', label: 'إعدادات الحساب' }]
 
   return (
     <div className='min-h-screen bg-white'>
@@ -143,43 +176,34 @@ export default function AppShell() {
       {/* Shell Body: Profile Rail + Main Content */}
       <div className='mx-auto grid max-w-[1280px] gap-6 px-4 py-6 pb-24 sm:px-6 lg:grid-cols-[248px_minmax(0,1fr)]'>
         <aside className='hidden h-fit rounded-2xl bg-[#FAF6F2] p-5 lg:sticky lg:top-22 lg:block' aria-label='بطاقة الحساب'>
-          <div>
-            <div className='flex size-12 items-center justify-center rounded-full bg-[#E3EFEF] text-[18px] font-semibold text-[#174B4E]' aria-hidden='true'>
-              {me.display_name.slice(0, 1)}
-            </div>
-            <p className='mt-3 text-[17px] font-semibold leading-[1.4] text-[#172B2C]'>{me.display_name}</p>
-            {me.role === 'disabled_user' && (
-              <div className='mt-5 border-t border-[#172B2C]/10 pt-4'>
-                <ProgressBar label='اكتمال ملف المطابقة' value={profilePct} />
-              </div>
-            )}
+          <NavLink to='/settings' className='group flex items-center gap-3 rounded-xl focus-visible:ring-3 focus-visible:ring-[#174B4E]/30'>
+            <UserAvatar user={me} size={48} />
+            <span className='min-w-0'>
+              <span className='block truncate text-[17px] font-semibold leading-[1.4] text-[#172B2C]'>{me.display_name}</span>
+              <span className='block text-[13px] text-[#174B4E] group-hover:underline'>تعديل الحساب</span>
+            </span>
+          </NavLink>
 
-            {(me.role === 'disabled_user' || me.role === 'volunteer') && (
-            <div className='mt-4 grid gap-2.5 border-t border-[#172B2C]/10 pt-4 text-[14px]'>
-              {me.role === 'disabled_user' && (
-                <>
-                  <div className='flex justify-between'>
-                    <span className='text-[#595959]'>طلبات التوظيف</span>
-                    <span className='font-semibold tabular-nums text-[#172B2C]'>{db.applications.filter(a => a.applicant_id === me.user_id).length}</span>
-                  </div>
-                  <div className='flex justify-between'>
-                    <span className='text-[#595959]'>طلبات المساعدة</span>
-                    <span className='font-semibold tabular-nums text-[#172B2C]'>{db.helpRequests.filter(r => r.requester_id === me.user_id).length}</span>
-                  </div>
-                  <NavLink to='/settings' className='mt-2 flex min-h-10 items-center justify-center rounded-lg border border-[#172B2C]/16 bg-white text-[14px] font-medium text-[#174B4E] hover:border-[#174B4E] hover:bg-[#E3EFEF]/50 transition-colors'>
-                    تعديل ملف المطابقة
-                  </NavLink>
-                </>
-              )}
-              {me.role === 'volunteer' && (
-                <div className='flex justify-between'>
-                  <span className='text-[#595959]'>عروضك المرسلة</span>
-                  <span className='font-semibold tabular-nums text-[#172B2C]'>{db.offers.filter(o => o.volunteer_id === me.user_id).length}</span>
-                </div>
-              )}
-            </div>
-            )}
-          </div>
+          {profilePct < 100 && (
+            <NavLink to='/settings' className='mt-5 block border-t border-[#172B2C]/10 pt-4'>
+              <ProgressBar label='اكتمال ملف المطابقة' value={profilePct} />
+              <span className='mt-2 block text-[13px] font-medium text-[#174B4E]'>أكمل ملفك لترتيب أدق للوظائف</span>
+            </NavLink>
+          )}
+
+          <ul className='mt-4 grid gap-0.5 border-t border-[#172B2C]/10 pt-3'>
+            {shortcuts.map(l => (
+              <li key={l.label}>
+                <NavLink
+                  to={l.to}
+                  className='flex min-h-10 items-center justify-between gap-3 rounded-lg px-2 text-[14px] text-[#172B2C] transition-colors hover:bg-white focus-visible:ring-3 focus-visible:ring-[#174B4E]/30'
+                >
+                  <span>{l.label}</span>
+                  {l.count != null && <span className={cn('tabular-nums', l.attention && l.count > 0 ? 'font-semibold text-[#8A3F24]' : 'text-[#595959]')}>{l.count}</span>}
+                </NavLink>
+              </li>
+            ))}
+          </ul>
         </aside>
 
         <main className='min-w-0'>

@@ -12,6 +12,7 @@ import { InteractiveLocationMap } from '@/components/onboarding-widgets'
 import { useToast } from '@/components/toast'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
+import { AccountSection, OrganizationSection, PasswordSection, SessionSection } from '@/pages/settings-account'
 
 const GOV_CITIES = {
   الدقهلية: ['المنصورة', 'طلخا', 'ميت غمر', 'السنبلاوين'],
@@ -160,11 +161,24 @@ export default function Settings() {
     toast('تم حفظ اختيارك وإعادة ترتيب الوظائف', 'info')
   }
 
+  const org = db.organizations.find(o => o.owner_user_id === me.user_id)
+  const hasProfileSection = me.role === 'disabled_user' || me.role === 'volunteer'
   const sections = [
-    { id: 'profile', label: 'الملف الشخصي' },
+    { id: 'account', label: 'بيانات الحساب' },
+    ...(org ? [{ id: 'organization', label: org.organization_type === 'company' ? 'ملف الشركة' : 'ملف الجمعية' }] : []),
+    ...(hasProfileSection ? [{ id: 'profile', label: 'الملف الشخصي' }] : []),
     ...(profile ? [{ id: 'needs', label: 'احتياجاتك وطريقة العرض' }, { id: 'work', label: 'العمل الذي تبحث عنه' }] : []),
     ...(volunteer ? [{ id: 'volunteering', label: 'نطاق التطوع' }] : []),
+    { id: 'security', label: 'كلمة المرور' },
+    { id: 'session', label: 'الخروج وحذف الحساب' },
   ]
+  const description = {
+    disabled_user: 'بيانات حسابك، ونبذتك ومهاراتك، واحتياجاتك والعمل الذي تبحث عنه',
+    volunteer: 'بيانات حسابك، ونبذتك ومهاراتك، ونطاق التطوع',
+    company: 'بيانات حسابك وملف الشركة الذي يراه الباحثون عن عمل',
+    association: 'بيانات حسابك وملف الجمعية الذي يظهر في الدليل',
+    admin: 'بيانات حساب الإدارة وكلمة المرور',
+  }[me.role]
 
   const goTo = id => {
     const el = document.getElementById(id)
@@ -178,12 +192,16 @@ export default function Settings() {
     <div className='grid gap-8'>
       <PageHeader
         title='إعدادات الحساب'
-        description='أكمل نبذتك والمجالات التي تهمك ومهاراتك لتحصل على تجربة وترشيحات أدق'
+        description={description}
       />
 
       <div className={cn('grid items-start gap-8', sections.length > 1 && 'xl:grid-cols-[minmax(0,1fr)_184px] xl:gap-10')}>
         <div className='grid min-w-0 gap-8'>
-          {/* 1. Profile: bio, interests, skills */}
+          <AccountSection />
+          {org && <OrganizationSection org={org} />}
+
+          {/* Profile: bio, interests, skills (people, not organizations) */}
+          {hasProfileSection && (
           <Section
             as='form'
             id='profile'
@@ -282,6 +300,7 @@ export default function Settings() {
               </Button>
             </div>
           </Section>
+          )}
 
           {/* 2. Needs, display effect and privacy (job seeker only) */}
           {profile && (
@@ -456,6 +475,8 @@ export default function Settings() {
               </div>
             </Section>
           )}
+          <PasswordSection />
+          <SessionSection />
         </div>
 
         {sections.length > 1 && (

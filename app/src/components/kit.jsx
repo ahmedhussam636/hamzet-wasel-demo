@@ -92,3 +92,16 @@ export function PageHeader({ title, description, action }) {
 export function Empty({ children }) {
   return <p className='rounded-2xl border border-dashed border-[#172B2C]/22 bg-white px-5 py-10 text-center text-[15px] leading-[1.7] text-[#595959]'>{children}</p>
 }
+
+// The person's photo when they added one, otherwise their initial on a soft teal disc
+export function UserAvatar({ user, size = 48, className }) {
+  const style = { width: size, height: size }
+  if (user?.avatar) {
+    return <img src={user.avatar} alt='' aria-hidden='true' style={style} className={cn('shrink-0 rounded-full object-cover', className)} />
+  }
+  return (
+    <span aria-hidden='true' style={{ ...style, fontSize: Math.round(size * 0.38) }} className={cn('flex shrink-0 items-center justify-center rounded-full bg-[#E3EFEF] font-semibold text-[#174B4E]', className)}>
+      {user?.display_name?.slice(0, 1)}
+    </span>
+  )
+}

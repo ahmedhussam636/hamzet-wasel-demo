@@ -9,6 +9,7 @@ import { WizardFrame } from '@/components/onboarding-widgets'
 import { useToast } from '@/components/toast'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
+import { DEMO_PASSWORD, demoEmail } from '@/lib/demo'
 
 const STEPS = [
   { id: 1, label: 'بيانات الحساب', hint: 'الاسم والمدينة وبيانات الدخول' },
@@ -99,23 +100,23 @@ export default function DisabledUserOnboarding({ onBackToRole }) {
   const [createdId, setCreatedId] = useState(null)
 
   // Step 1: account
-  const [name, setName] = useState('')
-  const [city, setCity] = useState('')
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
-  const [confirmPassword, setConfirmPassword] = useState('')
+  const [name, setName] = useState('منة الله يوسف')
+  const [city, setCity] = useState('المنصورة')
+  const [email, setEmail] = useState(() => demoEmail('menna.youssef'))
+  const [password, setPassword] = useState(DEMO_PASSWORD)
+  const [confirmPassword, setConfirmPassword] = useState(DEMO_PASSWORD)
   const [showPass, setShowPass] = useState(false)
 
   // Step 2: needs
-  const [needTypes, setNeedTypes] = useState([])
+  const [needTypes, setNeedTypes] = useState(['motor'])
   const [manualMode, setManualMode] = useState(false)
 
   // Step 3: work and privacy
-  const [workArr, setWorkArr] = useState([])
-  const [empTypes, setEmpTypes] = useState([])
-  const [extraAcc, setExtraAcc] = useState([])
-  const [consentNeeds, setConsentNeeds] = useState(false)
-  const [agreedTerms, setAgreedTerms] = useState(false)
+  const [workArr, setWorkArr] = useState(['remote', 'hybrid'])
+  const [empTypes, setEmpTypes] = useState(['full_time'])
+  const [extraAcc, setExtraAcc] = useState([8])
+  const [consentNeeds, setConsentNeeds] = useState(true)
+  const [agreedTerms, setAgreedTerms] = useState(true)
 
   const preset = resolvePreset(needTypes, manualMode ? { fontSize: 16, highContrast: false } : {})
   const neededAcc = ACCOMMODATIONS.filter(a => needTypes.includes(a.category))
@@ -146,6 +147,7 @@ export default function DisabledUserOnboarding({ onBackToRole }) {
     if (!validate(step)) return
     if (step === 3) {
       const uid = registerUser({
+        password,
         role: 'disabled_user',
         email,
         display_name: name,

@@ -8,6 +8,7 @@ import { FileUploadField, WizardFrame } from '@/components/onboarding-widgets'
 import { useToast } from '@/components/toast'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
+import { DEMO_PASSWORD, demoEmail, demoFile } from '@/lib/demo'
 
 const bigField = cn(fieldClass, 'min-h-12 text-[16px]')
 
@@ -33,29 +34,29 @@ export default function CompanyOnboarding({ onBackToRole }) {
   const [createdId, setCreatedId] = useState(null)
 
   // Step 1: Basic Info
-  const [companyName, setCompanyName] = useState('')
-  const [email, setEmail] = useState('')
+  const [companyName, setCompanyName] = useState('دلتا للحلول الرقمية')
+  const [email, setEmail] = useState(() => demoEmail('hr.delta'))
   const [countryCode, setCountryCode] = useState('+20')
-  const [phone, setPhone] = useState('')
-  const [password, setPassword] = useState('')
-  const [confirmPassword, setConfirmPassword] = useState('')
+  const [phone, setPhone] = useState('1012345678')
+  const [password, setPassword] = useState(DEMO_PASSWORD)
+  const [confirmPassword, setConfirmPassword] = useState(DEMO_PASSWORD)
   const [showPass, setShowPass] = useState(false)
 
   // Step 2: Company Setup
-  const [field, setField] = useState('')
-  const [hqCity, setHqCity] = useState('')
-  const [empCount, setEmpCount] = useState('')
-  const [about, setAbout] = useState('')
+  const [field, setField] = useState(FIELDS[0])
+  const [hqCity, setHqCity] = useState('المنصورة')
+  const [empCount, setEmpCount] = useState(EMP_COUNTS[1])
+  const [about, setAbout] = useState('شركة برمجيات في المنصورة تطور تطبيقات للويب والجوال، ومكتبنا في الدور الأرضي بمدخل بدون درج.')
 
   // Step 3: Visual Identity
-  const [logoFile, setLogoFile] = useState(null)
-  const [coverFile, setCoverFile] = useState(null)
+  const [logoFile, setLogoFile] = useState(() => demoFile('شعار-دلتا.png'))
+  const [coverFile, setCoverFile] = useState(() => demoFile('غلاف-دلتا.jpg'))
 
   // Step 4: Company Verification
-  const [commercialReg, setCommercialReg] = useState(null)
-  const [taxCard, setTaxCard] = useState(null)
-  const [addressProof, setAddressProof] = useState(null)
-  const [agreedTerms, setAgreedTerms] = useState(false)
+  const [commercialReg, setCommercialReg] = useState(() => demoFile('السجل-التجاري.pdf'))
+  const [taxCard, setTaxCard] = useState(() => demoFile('البطاقة-الضريبية.pdf'))
+  const [addressProof, setAddressProof] = useState(() => demoFile('إثبات-العنوان.pdf'))
+  const [agreedTerms, setAgreedTerms] = useState(true)
 
   const validate = s => {
     setError('')
@@ -87,6 +88,7 @@ export default function CompanyOnboarding({ onBackToRole }) {
     if (!validate(step)) return
     if (step === 4) {
       const uid = registerUser({
+        password,
         role: 'company',
         email,
         display_name: companyName,

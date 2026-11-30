@@ -30,12 +30,12 @@ export function StoreProvider({ children }) {
     reset: () => { setDb(seed()) },
 
     // Public registration: admin role is strictly blocked per uc01 & seq01.
-    registerUser: ({ role, email, display_name, city, phone = '', need_types = [], extra_accommodations = [], consent_needs = false, work_arrangements = ['remote', 'hybrid'], employment_types = ['full_time', 'part_time'], volunteer = null, organization = null }) => {
+    registerUser: ({ role, email, password = '', display_name, city, phone = '', need_types = [], extra_accommodations = [], consent_needs = false, work_arrangements = ['remote', 'hybrid'], employment_types = ['full_time', 'part_time'], volunteer = null, organization = null }) => {
       if (role === 'admin') throw new Error('لا يمكن إنشاء حساب أدمن من التسجيل العام')
       const userId = id('u')
       update(d => {
         if (d.users.some(u => u.email.toLowerCase() === email.toLowerCase())) return d
-        d.users.push({ user_id: userId, role, email: email.trim(), display_name: display_name.trim(), city, phone, account_status: 'active', bio: '', interests: [], skills: [] })
+        d.users.push({ user_id: userId, role, email: email.trim(), password, display_name: display_name.trim(), city, phone, avatar: null, account_status: 'active', bio: '', interests: [], skills: [] })
         if (role === 'disabled_user') {
           let consentId = null
           if (consent_needs) {
@@ -70,6 +70,46 @@ export function StoreProvider({ children }) {
       }
       return d
     }),
+
+    // Account basics: name, email, phone, city, photo (data URL)
+    updateUser: (userId, patch) => update(d => {
+      const u = d.users.find(x => x.user_id === userId)
+      if (!u) return d
+      Object.assign(u, patch)
+      return d
+    }),
+
+    changePassword: (userId, password) => update(d => {
+      const u = d.users.find(x => x.user_id === userId)
+      if (u) u.password = password
+      return d
+    }),
+
+    updateOrganization: (orgId, patch) => update(d => {
+      const o = d.organizations.find(x => x.organization_id === orgId)
+      if (o) Object.assign(o, patch)
+      return d
+    }),
+
+    // Removes the account and everything that belongs to it, then ends the session
+    deleteAccount: userId => {
+      update(d => {
+        const orgIds = d.organizations.filter(o => o.owner_user_id === userId).map(o => o.organization_id)
+        const jobIds = d.jobs.filter(j => orgIds.includes(j.organization_id)).map(j => j.job_id)
+        d.users = d.users.filter(u => u.user_id !== userId)
+        delete d.seekerProfiles[userId]
+        delete d.volunteers[userId]
+        d.consents = d.consents.filter(c => c.user_id !== userId)
+        d.organizations = d.organizations.filter(o => !orgIds.includes(o.organization_id))
+        d.directoryItems = d.directoryItems.filter(i => !orgIds.includes(i.organization_id))
+        d.jobs = d.jobs.filter(j => !jobIds.includes(j.job_id))
+        d.applications = d.applications.filter(a => a.applicant_id !== userId && !jobIds.includes(a.job_id))
+        d.helpRequests = d.helpRequests.filter(r => r.requester_id !== userId)
+        d.offers = d.offers.filter(o => o.volunteer_id !== userId)
+        return d
+      })
+      setSession(null)
+    },
 
     updateProfile: (userId, patch) => update(d => { Object.assign(d.seekerProfiles[userId], patch); return d }),
 
