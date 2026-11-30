@@ -7,11 +7,13 @@ import {
 import { DAYS } from '@/lib/data'
 import { useStore } from '@/lib/store'
 import { Alert, fieldClass } from '@/components/kit'
-import { FileUploadField, InteractiveLocationMap, SelfieCameraCapture, WizardStepper } from '@/components/onboarding-widgets'
+import { FileUploadField, InteractiveLocationMap, SelfieCameraCapture, WizardFrame } from '@/components/onboarding-widgets'
 import { useToast } from '@/components/toast'
 import { Button } from '@/components/ui/button'
 import { InputOTP, InputOTPGroup, InputOTPSlot } from '@/components/ui/input-otp'
 import { cn } from '@/lib/utils'
+
+const bigField = cn(fieldClass, 'min-h-12 text-[16px]')
 
 const STEPS = [
   { id: 1, label: 'البيانات الأساسية' },
@@ -177,13 +179,14 @@ export default function VolunteerOnboarding({ onBackToRole }) {
 
   if (done) {
     return (
+      <WizardFrame steps={STEPS} current={STEPS.length + 1} title='حساب متطوع'>
       <div className='enter grid justify-items-center gap-4 py-6 text-center'>
         <div className='flex size-14 items-center justify-center rounded-full bg-[#E3EFEF] text-[#174B4E]'>
-          <CheckCircle2 className='size-8' strokeWidth={1.8} />
+          <CheckCircle2 className='size-8' strokeWidth={1.75} />
         </div>
         <div>
-          <h1 className='text-[22px] font-semibold text-[#172B2C]'>تم إنشاء حسابك بنجاح</h1>
-          <p className='mt-1 max-w-md text-[15px] text-[#595959]'>
+          <h1 className='text-[26px] font-semibold leading-[1.35] text-[#172B2C] sm:text-[30px]'>تم إنشاء حسابك</h1>
+          <p className='mt-2 max-w-md text-[16px] leading-[1.7] text-[#595959]'>
             أهلاً بك يا {fullName}، تم استلام بيانات التوثيق وحجز موعد المقابلة يوم <strong>{interviewDay}</strong> الساعة <strong>{interviewTime}</strong>.
           </p>
         </div>
@@ -200,51 +203,51 @@ export default function VolunteerOnboarding({ onBackToRole }) {
           </Button>
         </div>
       </div>
+      </WizardFrame>
     )
   }
 
   return (
-    <div>
-      <WizardStepper steps={STEPS} current={step} />
+    <WizardFrame steps={STEPS} current={step} title='حساب متطوع'>
 
       <div className='enter min-h-[290px]' key={step}>
         {/* STEP 1: Basic Volunteer Account Info */}
         {step === 1 && (
           <div className='grid gap-4'>
             <div>
-              <h1 className='text-[22px] font-semibold text-[#172B2C]'>بيانات الحساب الأساسية للمتطوع</h1>
-              <p className='mt-1 text-[14px] text-[#595959]'>أدخل بياناتك الشخصية لبدء رحلة التطوع في همزة وصل.</p>
+              <h1 className='text-[26px] font-semibold leading-[1.35] text-[#172B2C] sm:text-[30px]'>بيانات حسابك</h1>
+              <p className='mt-2 max-w-[52ch] text-[16px] leading-[1.7] text-[#595959]'>أدخل بياناتك الشخصية لإنشاء حساب التطوع.</p>
             </div>
 
             <div className='grid gap-4 sm:grid-cols-2'>
               <div className='grid gap-1.5'>
-                <label htmlFor='v-name' className='text-[14px] font-medium'>الاسم الكامل</label>
-                <input id='v-name' value={fullName} onChange={e => { setFullName(e.target.value); setError('') }} placeholder='مثال: عمر خالد' className={fieldClass} />
+                <label htmlFor='v-name' className='text-[15px] font-medium'>الاسم الكامل</label>
+                <input id='v-name' value={fullName} onChange={e => { setFullName(e.target.value); setError('') }} placeholder='عمر خالد' className={bigField} />
               </div>
               <div className='grid gap-1.5'>
-                <label htmlFor='v-phone' className='text-[14px] font-medium'>رقم الهاتف</label>
-                <input id='v-phone' type='tel' dir='ltr' value={phone} onChange={e => { setPhone(e.target.value.replace(/[^\d+]/g, '')); setError('') }} placeholder='مثال: +201012345678' className={cn(fieldClass, 'text-end')} />
+                <label htmlFor='v-phone' className='text-[15px] font-medium'>رقم الهاتف</label>
+                <input id='v-phone' type='tel' dir='ltr' value={phone} onChange={e => { setPhone(e.target.value.replace(/[^\d+]/g, '')); setError('') }} placeholder='+201012345678' className={cn(bigField, 'text-end')} />
               </div>
             </div>
 
             <div className='grid gap-1.5'>
-              <label htmlFor='v-email' className='text-[14px] font-medium'>البريد الإلكتروني</label>
-              <input id='v-email' type='email' dir='ltr' value={email} onChange={e => { setEmail(e.target.value); setError('') }} placeholder='مثال: name@example.com' className={cn(fieldClass, 'text-end')} />
+              <label htmlFor='v-email' className='text-[15px] font-medium'>البريد الإلكتروني</label>
+              <input id='v-email' type='email' dir='ltr' value={email} onChange={e => { setEmail(e.target.value); setError('') }} placeholder='name@example.com' className={cn(bigField, 'text-end')} />
             </div>
 
             <div className='grid gap-4 sm:grid-cols-2'>
               <div className='grid gap-1.5'>
-                <label htmlFor='v-pass' className='text-[14px] font-medium'>كلمة المرور</label>
+                <label htmlFor='v-pass' className='text-[15px] font-medium'>كلمة المرور</label>
                 <div className='relative'>
-                  <input id='v-pass' type={showPass ? 'text' : 'password'} dir='ltr' value={password} onChange={e => { setPassword(e.target.value); setError('') }} placeholder='مثال: 6 أحرف على الأقل' className={cn(fieldClass, 'pl-10 text-end')} />
+                  <input id='v-pass' type={showPass ? 'text' : 'password'} dir='ltr' value={password} onChange={e => { setPassword(e.target.value); setError('') }} placeholder='6 أحرف على الأقل' className={cn(bigField, 'pl-10 text-end')} />
                   <button type='button' onClick={() => setShowPass(s => !s)} aria-label='إظهار أو إخفاء كلمة المرور' className='absolute inset-y-0 left-0 flex items-center pl-3 text-[#595959] hover:text-[#172B2C]'>
                     {showPass ? <Eye className='size-4' /> : <EyeOff className='size-4' />}
                   </button>
                 </div>
               </div>
               <div className='grid gap-1.5'>
-                <label htmlFor='v-pass2' className='text-[14px] font-medium'>تأكيد كلمة المرور</label>
-                <input id='v-pass2' type={showPass ? 'text' : 'password'} dir='ltr' value={confirmPassword} onChange={e => { setConfirmPassword(e.target.value); setError('') }} placeholder='أعد إدخال كلمة المرور' className={cn(fieldClass, 'text-end')} />
+                <label htmlFor='v-pass2' className='text-[15px] font-medium'>تأكيد كلمة المرور</label>
+                <input id='v-pass2' type={showPass ? 'text' : 'password'} dir='ltr' value={confirmPassword} onChange={e => { setConfirmPassword(e.target.value); setError('') }} placeholder='أعد إدخال كلمة المرور' className={cn(bigField, 'text-end')} />
               </div>
             </div>
           </div>
@@ -254,8 +257,8 @@ export default function VolunteerOnboarding({ onBackToRole }) {
         {step === 2 && (
           <div className='grid gap-5'>
             <div>
-              <h1 className='text-[22px] font-semibold text-[#172B2C]'>تحديد نوع المساعدة</h1>
-              <p className='mt-1 text-[14px] text-[#595959]'>اختر الطريقة التي تفضل تقديم المساعدة بها للمستفيدين.</p>
+              <h1 className='text-[26px] font-semibold leading-[1.35] text-[#172B2C] sm:text-[30px]'>تحديد نوع المساعدة</h1>
+              <p className='mt-2 max-w-[52ch] text-[16px] leading-[1.7] text-[#595959]'>اختر الطريقة التي تفضل تقديم المساعدة بها للمستفيدين.</p>
             </div>
 
             <div className='grid gap-3.5'>
@@ -283,7 +286,7 @@ export default function VolunteerOnboarding({ onBackToRole }) {
                     onClick={() => setHelpMode(opt.id)}
                     className={cn(
                       'flex w-full items-center justify-between gap-4 rounded-2xl border bg-white px-5 py-4 text-start transition-colors',
-                      selected ? 'border-2 border-[#8A3F24] shadow-xs' : 'border-[#172B2C]/14 hover:border-[#174B4E]/45',
+                      selected ? 'border-[#174B4E] bg-[#F4F9F9] ring-1 ring-[#174B4E]' : 'border-[#172B2C]/14 hover:border-[#174B4E]/50',
                     )}
                   >
                     <div className='flex items-start gap-3.5'>
@@ -302,7 +305,7 @@ export default function VolunteerOnboarding({ onBackToRole }) {
                       </div>
                     </div>
                     <span className='flex size-12 shrink-0 items-center justify-center rounded-xl bg-[#E3EFEF] text-[#174B4E]'>
-                      <Icon className='size-6' strokeWidth={1.7} />
+                      <Icon className='size-6' strokeWidth={1.75} />
                     </span>
                   </button>
                 )
@@ -316,10 +319,10 @@ export default function VolunteerOnboarding({ onBackToRole }) {
           <div className='grid gap-4'>
             <div className='flex flex-wrap items-start justify-between gap-2'>
               <div>
-                <h1 className='text-[22px] font-semibold text-[#172B2C]'>
+                <h1 className='text-[26px] font-semibold leading-[1.35] text-[#172B2C] sm:text-[30px]'>
                   تحديد الموقع الجغرافي {helpMode === 'online_only' && <span className='text-[14px] font-normal text-[#595959]'>(اختياري)</span>}
                 </h1>
-                <p className='mt-1 text-[14px] text-[#595959]'>
+                <p className='mt-2 max-w-[52ch] text-[16px] leading-[1.7] text-[#595959]'>
                   {helpMode === 'online_only'
                     ? 'اخترت المساعدة أونلاين فقط؛ يمكنك تحديد موقعك الآن أو تخطي هذه الخطوة وتفعيله لاحقاً من إعدادات الحساب.'
                     : 'حدد المحافظة والمدينة ونطاق الحركة لتلقي الطلبات الأقرب لك.'}
@@ -334,15 +337,15 @@ export default function VolunteerOnboarding({ onBackToRole }) {
 
             <div className='grid gap-4 sm:grid-cols-2'>
               <div className='grid gap-1.5'>
-                <label htmlFor='v-gov' className='text-[14px] font-medium'>المحافظة</label>
-                <select id='v-gov' value={gov} onChange={e => changeGov(e.target.value)} className={fieldClass}>
+                <label htmlFor='v-gov' className='text-[15px] font-medium'>المحافظة</label>
+                <select id='v-gov' value={gov} onChange={e => changeGov(e.target.value)} className={bigField}>
                   <option value=''>اختر المحافظة</option>
                   {Object.keys(GOV_CITIES).map(g => <option key={g} value={g}>{g}</option>)}
                 </select>
               </div>
               <div className='grid gap-1.5'>
-                <label htmlFor='v-city' className='text-[14px] font-medium'>المدينة</label>
-                <select id='v-city' value={city} disabled={!gov} onChange={e => { setCity(e.target.value); setError('') }} className={fieldClass}>
+                <label htmlFor='v-city' className='text-[15px] font-medium'>المدينة</label>
+                <select id='v-city' value={city} disabled={!gov} onChange={e => { setCity(e.target.value); setError('') }} className={bigField}>
                   <option value=''>اختر المدينة</option>
                   {(GOV_CITIES[gov] || []).map(c => <option key={c} value={c}>{c}</option>)}
                 </select>
@@ -373,10 +376,10 @@ export default function VolunteerOnboarding({ onBackToRole }) {
         {step === 4 && (
           <div className='grid justify-items-center gap-5 py-6 text-center'>
             <div className='flex size-16 items-center justify-center rounded-2xl bg-[#E3EFEF] text-[#174B4E]'>
-              <ShieldCheck className='size-9' strokeWidth={1.7} />
+              <ShieldCheck className='size-9' strokeWidth={1.75} />
             </div>
             <div>
-              <h1 className='text-[22px] font-semibold text-[#172B2C]'>التحقق من الهوية</h1>
+              <h1 className='text-[26px] font-semibold leading-[1.35] text-[#172B2C] sm:text-[30px]'>التحقق من الهوية</h1>
               <p className='mx-auto mt-2 max-w-md text-[15px] leading-relaxed text-[#595959]'>
                 لضمان أمان وسلامة المجتمع، نحتاج إلى التحقق من هويتك قبل تفعيل الحساب.
               </p>
@@ -395,8 +398,8 @@ export default function VolunteerOnboarding({ onBackToRole }) {
         {step === 5 && (
           <div className='grid gap-5'>
             <div>
-              <h1 className='text-[22px] font-semibold text-[#172B2C]'>التحقق من وسيلة التواصل</h1>
-              <p className='mt-1 text-[14px] text-[#595959]'>اختر الوسيلة المفضلة لاستلام رمز التحقق المكون من 6 أرقام.</p>
+              <h1 className='text-[26px] font-semibold leading-[1.35] text-[#172B2C] sm:text-[30px]'>التحقق من وسيلة التواصل</h1>
+              <p className='mt-2 max-w-[52ch] text-[16px] leading-[1.7] text-[#595959]'>اختر الوسيلة المفضلة لاستلام رمز التحقق المكون من 6 أرقام.</p>
             </div>
 
             <div className='grid gap-3 sm:grid-cols-2'>
@@ -477,8 +480,8 @@ export default function VolunteerOnboarding({ onBackToRole }) {
         {step === 6 && (
           <div className='grid gap-4'>
             <div>
-              <h1 className='text-[22px] font-semibold text-[#172B2C]'>رفع مستندات الهوية</h1>
-              <p className='mt-1 text-[14px] text-[#595959]'>ارفع صورة واضحة للبطاقة الشخصية من الوجهين. تُحفظ المستندات مشفّرة للتحقق فقط.</p>
+              <h1 className='text-[26px] font-semibold leading-[1.35] text-[#172B2C] sm:text-[30px]'>رفع مستندات الهوية</h1>
+              <p className='mt-2 max-w-[52ch] text-[16px] leading-[1.7] text-[#595959]'>ارفع صورة واضحة للبطاقة الشخصية من الوجهين. تُحفظ المستندات مشفّرة للتحقق فقط.</p>
             </div>
             <div className='grid gap-4 sm:grid-cols-2'>
               <FileUploadField id='v-idf' label='البطاقة الشخصية (الوجه الأمامي)' hint='صورة واضحة ومقروءة' value={idFront} onChange={setIdFront} />
@@ -491,21 +494,21 @@ export default function VolunteerOnboarding({ onBackToRole }) {
         {step === 7 && (
           <div className='grid gap-4'>
             <div>
-              <h1 className='text-[22px] font-semibold text-[#172B2C]'>حسابات التواصل الاجتماعي</h1>
-              <p className='mt-1 text-[14px] text-[#595959]'>أدخل روابط حساباتك الشخصية لتعزيز الموثوقية أثناء المراجعة (حساب واحد على الأقل).</p>
+              <h1 className='text-[26px] font-semibold leading-[1.35] text-[#172B2C] sm:text-[30px]'>حسابات التواصل الاجتماعي</h1>
+              <p className='mt-2 max-w-[52ch] text-[16px] leading-[1.7] text-[#595959]'>أدخل روابط حساباتك الشخصية لتعزيز الموثوقية أثناء المراجعة (حساب واحد على الأقل).</p>
             </div>
             <div className='grid gap-3'>
               <div className='grid gap-1.5'>
-                <label htmlFor='v-ig' className='text-[14px] font-medium'>إنستغرام (Instagram)</label>
-                <input id='v-ig' type='url' dir='ltr' value={instagram} onChange={e => setInstagram(e.target.value)} placeholder='https://instagram.com/username' className={`${fieldClass} text-end`} />
+                <label htmlFor='v-ig' className='text-[15px] font-medium'>إنستغرام (Instagram)</label>
+                <input id='v-ig' type='url' dir='ltr' value={instagram} onChange={e => setInstagram(e.target.value)} placeholder='https://instagram.com/username' className={`${bigField} text-end`} />
               </div>
               <div className='grid gap-1.5'>
-                <label htmlFor='v-li' className='text-[14px] font-medium'>لينكد إن (LinkedIn)</label>
-                <input id='v-li' type='url' dir='ltr' value={linkedin} onChange={e => setLinkedin(e.target.value)} placeholder='https://linkedin.com/in/username' className={`${fieldClass} text-end`} />
+                <label htmlFor='v-li' className='text-[15px] font-medium'>لينكد إن (LinkedIn)</label>
+                <input id='v-li' type='url' dir='ltr' value={linkedin} onChange={e => setLinkedin(e.target.value)} placeholder='https://linkedin.com/in/username' className={`${bigField} text-end`} />
               </div>
               <div className='grid gap-1.5'>
-                <label htmlFor='v-fb' className='text-[14px] font-medium'>فيسبوك (Facebook)</label>
-                <input id='v-fb' type='url' dir='ltr' value={facebook} onChange={e => setFacebook(e.target.value)} placeholder='https://facebook.com/username' className={`${fieldClass} text-end`} />
+                <label htmlFor='v-fb' className='text-[15px] font-medium'>فيسبوك (Facebook)</label>
+                <input id='v-fb' type='url' dir='ltr' value={facebook} onChange={e => setFacebook(e.target.value)} placeholder='https://facebook.com/username' className={`${bigField} text-end`} />
               </div>
             </div>
           </div>
@@ -515,8 +518,8 @@ export default function VolunteerOnboarding({ onBackToRole }) {
         {step === 8 && (
           <div className='grid gap-4'>
             <div>
-              <h1 className='text-[22px] font-semibold text-[#172B2C]'>التحقق الحيوي (التقاط صورة للوجه)</h1>
-              <p className='mt-1 text-[14px] text-[#595959]'>
+              <h1 className='text-[26px] font-semibold leading-[1.35] text-[#172B2C] sm:text-[30px]'>صورة للتحقق من وجهك</h1>
+              <p className='mt-2 max-w-[52ch] text-[16px] leading-[1.7] text-[#595959]'>
                 نحتاج إلى صورة واضحة للتأكد من هويتك واستكمال إجراءات التحقق.
               </p>
             </div>
@@ -533,21 +536,21 @@ export default function VolunteerOnboarding({ onBackToRole }) {
         {step === 9 && (
           <div className='grid gap-5'>
             <div>
-              <h1 className='text-[22px] font-semibold text-[#172B2C]'>تحديد موعد المقابلة الشخصية</h1>
-              <p className='mt-1 text-[14px] text-[#595959]'>اختر اليوم والوقت المناسبين لإجراء مقابلة قصيرة عبر الإنترنت مع فريق همزة وصل.</p>
+              <h1 className='text-[26px] font-semibold leading-[1.35] text-[#172B2C] sm:text-[30px]'>تحديد موعد المقابلة الشخصية</h1>
+              <p className='mt-2 max-w-[52ch] text-[16px] leading-[1.7] text-[#595959]'>اختر اليوم والوقت المناسبين لإجراء مقابلة قصيرة عبر الإنترنت مع فريق همزة وصل.</p>
             </div>
 
             <div className='grid gap-4 sm:grid-cols-2'>
               <div className='grid gap-1.5'>
-                <label htmlFor='v-iday' className='text-[14px] font-medium'>اليوم المناسب</label>
-                <select id='v-iday' value={interviewDay} onChange={e => { setInterviewDay(e.target.value); setError('') }} className={fieldClass}>
+                <label htmlFor='v-iday' className='text-[15px] font-medium'>اليوم المناسب</label>
+                <select id='v-iday' value={interviewDay} onChange={e => { setInterviewDay(e.target.value); setError('') }} className={bigField}>
                   <option value=''>اختر اليوم المناسب</option>
                   {DAYS.map(d => <option key={d} value={d}>{d}</option>)}
                 </select>
               </div>
               <div className='grid gap-1.5'>
-                <label htmlFor='v-itime' className='text-[14px] font-medium'>الوقت المناسب</label>
-                <select id='v-itime' value={interviewTime} onChange={e => { setInterviewTime(e.target.value); setError('') }} className={fieldClass}>
+                <label htmlFor='v-itime' className='text-[15px] font-medium'>الوقت المناسب</label>
+                <select id='v-itime' value={interviewTime} onChange={e => { setInterviewTime(e.target.value); setError('') }} className={bigField}>
                   <option value=''>اختر الوقت المناسب</option>
                   {INTERVIEW_TIMES.map(t => <option key={t} value={t}>{t}</option>)}
                 </select>
@@ -579,6 +582,6 @@ export default function VolunteerOnboarding({ onBackToRole }) {
           </Button>
         )}
       </div>
-    </div>
+    </WizardFrame>
   )
 }

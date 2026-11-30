@@ -2,18 +2,23 @@
 
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { motion } from "motion/react";
-import { HugeiconsIcon } from "@hugeicons/react";
-import { ViewIcon, ViewOffIcon } from "@hugeicons/core-free-icons";
+import { MotionConfig, motion } from "motion/react";
+import { Eye, EyeOff } from "lucide-react";
 import { useStore } from "@/lib/store";
 import { Alert, Checkbox } from "@/components/kit";
+import Logo from "@/components/shadcn-studio/logo";
+import { cn } from "@/lib/utils";
+
+// Shared field look: 48px tall, hairline border, teal focus ring
+const inputClass =
+  "h-12 w-full rounded-lg border border-[#172B2C]/20 bg-white px-4 text-end text-[15px] text-[#172B2C] placeholder:text-[#595959] transition-colors focus:border-[#174B4E] focus:outline-none focus:ring-3 focus:ring-[#174B4E]/15 aria-invalid:border-[#D93E39]";
 
 const DEMO_ACCOUNTS = [
   { email: "sara@hamzetwasl.org", label: "باحثة عن عمل" },
   { email: "omar@hamzetwasl.org", label: "متطوع" },
   { email: "hr@nouran.tech", label: "شركة" },
   { email: "info@nour-assoc.org", label: "جمعية" },
-  { email: "admin@hamzetwasl.org", label: "أدمن" },
+  { email: "admin@hamzetwasl.org", label: "إدارة المنصة" },
 ];
 
 // Google SVG Icon
@@ -52,22 +57,17 @@ export default function Auth13() {
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.1,
-        delayChildren: 0.1,
+        staggerChildren: 0.05,
       },
     },
   };
 
   const itemVariants = {
-    hidden: { opacity: 0, y: 15 },
+    hidden: { opacity: 0, y: 8 },
     visible: {
       opacity: 1,
       y: 0,
-      transition: {
-        type: "spring",
-        stiffness: 300,
-        damping: 24,
-      },
+      transition: { duration: 0.32, ease: [0.22, 1, 0.36, 1] },
     },
   };
 
@@ -75,11 +75,11 @@ export default function Auth13() {
     e.preventDefault();
     const user = db.users.find((u) => u.email.toLowerCase() === email.trim().toLowerCase());
     if (!user || password.length < 6) {
-      setError("البريد الإلكتروني أو كلمة المرور غير صحيحة");
+      setError("البريد الإلكتروني أو كلمة المرور غير صحيحة. تحقق منهما ثم حاول مرة أخرى");
       return;
     }
     if (user.account_status === "suspended") {
-      setError("تم تعليق هذا الحساب من قِبل الإدارة بسبب بلاغ سلامة");
+      setError("علّقت إدارة المنصة هذا الحساب بعد بلاغ سلامة، ولا يمكن الدخول به حالياً");
       return;
     }
     sessionStorage.setItem("hw-pending", user.user_id);
@@ -92,107 +92,122 @@ export default function Auth13() {
     setError("");
   };
 
+  const errorId = error ? "login-error" : undefined;
+
   return (
-    <div className="flex min-h-screen w-full flex-col bg-white font-sans text-foreground antialiased selection:bg-primary/15 selection:text-primary lg:flex-row">
+    <MotionConfig>
+    <div className="flex min-h-screen w-full flex-col bg-white font-sans text-[#172B2C] antialiased selection:bg-primary/15 selection:text-primary lg:flex-row">
       {/* Image Panel */}
       <div className="relative hidden w-full flex-col p-4 lg:flex lg:min-h-screen lg:w-1/2">
-        <div className="relative h-full w-full overflow-hidden rounded-[24px] bg-warm shadow-xl">
+        <div className="relative h-full w-full overflow-hidden rounded-[24px] bg-warm">
           <img
             src="https://assets.watermelon.sh/auth-13.avif"
-            alt="خلفية همزة وصل"
+            alt=""
             className="absolute inset-0 h-full w-full object-cover"
           />
           {/* Logo overlay */}
-          <div className="absolute top-8 start-8 flex items-center gap-2.5 rounded-2xl bg-white/95 px-4 py-2.5 shadow-sm">
-            <img src={`${import.meta.env.BASE_URL}logo-icon.png`} alt="همزة وصل" className="h-8 w-auto object-contain" />
+          <div className="absolute top-8 start-8 flex items-center gap-2.5 rounded-2xl bg-white/95 px-4 py-2.5">
+            <img src={`${import.meta.env.BASE_URL}logo-icon.png`} alt="" aria-hidden="true" className="h-8 w-auto object-contain" />
             <span className="text-[18px] font-semibold text-[#174B4E]">همزة وصل</span>
           </div>
         </div>
       </div>
 
+      {/* Small screens: the photo panel is hidden, so the logo sits above the form */}
+      <header className="flex items-center border-b border-[#172B2C]/10 px-4 py-3 sm:px-8 lg:hidden">
+        <Logo />
+      </header>
+
       {/* Form Panel */}
-      <div className="flex w-full flex-col items-center justify-center p-6 sm:p-12 lg:w-1/2">
+      <div className="flex w-full flex-col items-center justify-center px-4 pb-28 pt-10 sm:px-12 sm:py-12 lg:w-1/2">
         <motion.div
           variants={containerVariants}
           initial="hidden"
           animate="visible"
-          className="w-full max-w-[400px]"
+          className="w-full max-w-[420px]"
         >
           {/* Title */}
-          <motion.div variants={itemVariants} className="mb-10">
-            <h1 className="mb-4 text-[40px] font-semibold leading-[1.2] text-foreground">
-              أهلاً بعودتك
+          <motion.div variants={itemVariants} className="mb-8">
+            <h1 className="text-[32px] font-semibold leading-[1.25] text-[#172B2C] sm:text-[40px]">
+              الدخول إلى همزة وصل
             </h1>
-            <p className="text-[15px] text-muted-foreground text-balance">
-              سجّل الدخول للوصول إلى لوحة همزة وصل
+            <p className="mt-3 text-[16px] leading-[1.7] text-[#595959] text-balance">
+              الوظائف المهيأة والمتطوعون الموثقون في حساب واحد
             </p>
           </motion.div>
 
           <form className="flex flex-col gap-5" onSubmit={submit} noValidate>
             {/* Email */}
             <motion.div variants={itemVariants} className="flex flex-col gap-2">
-              <label htmlFor="email" className="text-[14px] font-medium text-foreground">
-                البريد الإلكتروني أو اسم المستخدم
+              <label htmlFor="email" className="text-[15px] font-medium text-[#172B2C]">
+                البريد الإلكتروني
               </label>
               <input
                 id="email"
                 type="email"
                 dir="ltr"
+                autoComplete="email"
                 value={email}
-                placeholder="مثال: sara@hamzetwasl.org"
+                placeholder="name@example.com"
                 onChange={(e) => {
                   setEmail(e.target.value);
                   setError("");
                 }}
                 aria-invalid={!!error}
-                className="w-full rounded-md border border-line bg-white px-4 py-3 text-end text-[14px] text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary transition-colors"
+                aria-describedby={errorId}
+                className={inputClass}
               />
             </motion.div>
 
             {/* Password */}
             <motion.div variants={itemVariants} className="flex flex-col gap-2">
-              <label htmlFor="password" className="text-[14px] font-medium text-foreground">
+              <label htmlFor="password" className="text-[15px] font-medium text-[#172B2C]">
                 كلمة المرور
               </label>
               <div className="relative">
+                {/* The field is LTR, so ps-* is its left padding, where the toggle sits */}
                 <input
                   id="password"
                   type={showPassword ? "text" : "password"}
                   dir="ltr"
+                  autoComplete="current-password"
                   value={password}
                   onChange={(e) => {
                     setPassword(e.target.value);
                     setError("");
                   }}
                   aria-invalid={!!error}
-                  className="w-full rounded-md border border-line bg-white px-4 py-3 pl-10 text-end text-[14px] font-mono text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary transition-colors"
+                  aria-describedby={errorId}
+                  className={cn(inputClass, "ps-24")}
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  aria-label={showPassword ? "إخفاء كلمة المرور" : "إظهار كلمة المرور"}
-                  className="absolute inset-y-0 left-0 flex items-center pl-3 text-muted-foreground hover:text-foreground transition-colors"
+                  aria-pressed={showPassword}
+                  aria-controls="password"
+                  className="absolute inset-y-1 end-1 flex min-w-20 items-center justify-center gap-1.5 rounded-md px-2.5 text-[14px] font-medium text-[#174B4E] transition-colors hover:bg-[#E3EFEF]/70 focus-visible:ring-3 focus-visible:ring-[#174B4E]/25"
                 >
-                  <HugeiconsIcon icon={showPassword ? ViewIcon : ViewOffIcon} className="size-5" />
+                  {showPassword ? <EyeOff className="size-4" aria-hidden="true" /> : <Eye className="size-4" aria-hidden="true" />}
+                  {showPassword ? "إخفاء" : "إظهار"}
                 </button>
               </div>
             </motion.div>
 
-            {error && <Alert tone="error">{error}</Alert>}
+            {error && <Alert tone="error"><span id="login-error">{error}</span></Alert>}
 
             {/* Checkbox & Forgot Password */}
-            <motion.div variants={itemVariants} className="mt-1 flex items-center justify-between">
-              <Checkbox id="remember" checked={remember} onChange={setRemember} label="إبقائي مسجلاً" />
-              <a href="#" className="text-[14px] font-medium text-[#174B4E] underline decoration-[#174B4E]/40 underline-offset-4 transition-colors hover:text-[#237272]">
+            <motion.div variants={itemVariants} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+              <Checkbox id="remember" checked={remember} onChange={setRemember} label="إبقائي مسجلاً" className="min-h-10 items-center py-2 text-[15px]" />
+              <a href="#" className="inline-flex min-h-10 items-center text-[15px] font-medium text-[#174B4E] underline decoration-[#174B4E]/40 underline-offset-4 transition-colors hover:text-[#237272]">
                 نسيت كلمة المرور؟
               </a>
             </motion.div>
 
             {/* Sign in Button */}
-            <motion.div variants={itemVariants} className="mt-2">
+            <motion.div variants={itemVariants}>
               <button
                 type="submit"
-                className="w-full rounded-md bg-primary py-3 text-[14px] font-medium text-white transition-transform active:scale-[0.98] hover:bg-primary/90"
+                className="h-12 w-full rounded-lg bg-[#174B4E] text-[16px] font-medium text-white transition-colors hover:bg-[#237272] active:bg-[#103537] focus-visible:ring-3 focus-visible:ring-[#174B4E]/30 focus-visible:ring-offset-2"
               >
                 تسجيل الدخول
               </button>
@@ -200,7 +215,7 @@ export default function Auth13() {
           </form>
 
           {/* Google Button */}
-          <motion.div variants={itemVariants} className="mt-4">
+          <motion.div variants={itemVariants} className="mt-3">
             <button
               type="button"
               onClick={() => {
@@ -208,39 +223,50 @@ export default function Auth13() {
                 sessionStorage.setItem("hw-pending", user.user_id);
                 navigate("/verify");
               }}
-              className="flex w-full items-center justify-center gap-2.5 rounded-md border border-line bg-white py-3 text-[14px] font-medium text-foreground transition-transform active:scale-[0.98] hover:bg-warm"
+              className="flex h-12 w-full items-center justify-center gap-2.5 rounded-lg border border-[#172B2C]/20 bg-white text-[15px] font-medium text-[#172B2C] transition-colors hover:border-[#172B2C]/35 hover:bg-[#FAF6F2] focus-visible:ring-3 focus-visible:ring-[#174B4E]/25"
             >
-              <GoogleIcon className="size-[18px]" />
+              <GoogleIcon className="size-[18px]" aria-hidden="true" />
               المتابعة باستخدام Google
             </button>
           </motion.div>
 
           {/* Quick Demo Accounts */}
-          <motion.div variants={itemVariants} className="mt-6 rounded-xl border border-[#172B2C]/14 bg-[#F5E8DF4D] p-3.5">
-            <p className="mb-2 text-[13px] text-[#595959]">حسابات تجريبية سريعة:</p>
-            <div className="flex flex-wrap gap-2">
-              {DEMO_ACCOUNTS.map((a) => (
-                <button
-                  key={a.email}
-                  type="button"
-                  onClick={() => pick(a.email)}
-                  className="rounded-lg border border-[#172B2C]/16 bg-white px-2.5 py-1 text-[13px] font-medium text-[#172B2C] transition-colors hover:border-[#174B4E]/50 hover:text-[#174B4E]"
-                >
-                  {a.label}
-                </button>
-              ))}
+          <motion.section variants={itemVariants} aria-labelledby="demo-title" className="mt-8 border-t border-[#172B2C]/10 pt-6">
+            <h2 id="demo-title" className="text-[15px] font-semibold text-[#172B2C]">حسابات تجريبية</h2>
+            <p className="mt-1 text-[14px] leading-[1.6] text-[#595959]">اختر دوراً لملء البريد وكلمة المرور، ثم اضغط «تسجيل الدخول».</p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {DEMO_ACCOUNTS.map((a) => {
+                const on = email.trim().toLowerCase() === a.email;
+                return (
+                  <button
+                    key={a.email}
+                    type="button"
+                    aria-pressed={on}
+                    onClick={() => pick(a.email)}
+                    className={cn(
+                      "min-h-10 rounded-lg border px-3.5 text-[14px] font-medium transition-colors focus-visible:ring-3 focus-visible:ring-[#174B4E]/25",
+                      on
+                        ? "border-[#174B4E] bg-[#E3EFEF] text-[#174B4E]"
+                        : "border-[#172B2C]/16 bg-white text-[#172B2C] hover:border-[#174B4E]/50 hover:text-[#174B4E]",
+                    )}
+                  >
+                    {a.label}
+                  </button>
+                );
+              })}
             </div>
-          </motion.div>
+          </motion.section>
 
           {/* Footer */}
-          <motion.div variants={itemVariants} className="mt-8 text-center text-[14px] text-muted-foreground">
+          <motion.p variants={itemVariants} className="mt-8 text-[15px] text-[#595959]">
             ليس لديك حساب بعد؟{" "}
-            <Link to="/register" className="font-semibold text-primary underline decoration-primary/50 underline-offset-4 transition-colors hover:text-primary/80">
+            <Link to="/register" className="font-semibold text-[#174B4E] underline decoration-[#174B4E]/40 underline-offset-4 transition-colors hover:text-[#237272]">
               إنشاء حساب
             </Link>
-          </motion.div>
+          </motion.p>
         </motion.div>
       </div>
     </div>
+    </MotionConfig>
   );
 }

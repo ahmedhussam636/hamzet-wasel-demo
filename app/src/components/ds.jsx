@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useId } from 'react'
 import { AlertTriangle, Check, CheckCircle2, ChevronLeft, ChevronRight, Info, Minus, Plus, X, XCircle } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
@@ -23,7 +23,7 @@ export function Alert({ tone = 'info', variant = 'soft', title, children, action
   const soft = {
     info: { box: 'bg-[#E5F2F2] border-[#237272]/35 text-[#172B2C]', icon: Info, iconColor: 'text-[#237272]' },
     success: { box: 'bg-[#E3EFEF] border-[#174B4E]/35 text-[#172B2C]', icon: CheckCircle2, iconColor: 'text-[#174B4E]' },
-    warning: { box: 'bg-[#F5E8DF] border-[#B6734A]/45 text-[#172B2C]', icon: AlertTriangle, iconColor: 'text-[#8A3F24]' },
+    warning: { box: 'bg-[#F9EAE5] border-[#8A3F24]/30 text-[#172B2C]', icon: AlertTriangle, iconColor: 'text-[#8A3F24]' },
     error: { box: 'bg-[#D93E39]/10 border-[#D93E39]/40 text-[#D93E39]', icon: XCircle, iconColor: 'text-[#D93E39]' },
   }
   const filled = {
@@ -40,7 +40,7 @@ export function Alert({ tone = 'info', variant = 'soft', title, children, action
       className={cn('flex flex-wrap items-start justify-between gap-3 rounded-xl border px-4 py-3 text-[14px]', cfg.box, className)}
     >
       <div className='flex min-w-0 items-start gap-2.5'>
-        <Icon className={cn('mt-0.5 size-4 shrink-0', cfg.iconColor)} strokeWidth={1.8} />
+        <Icon className={cn('mt-0.5 size-4 shrink-0', cfg.iconColor)} strokeWidth={1.75} />
         <div className='min-w-0'>
           {title && <p className='font-semibold leading-snug'>{title}</p>}
           <div className={cn(title && 'mt-0.5 opacity-95')}>{children}</div>
@@ -131,8 +131,8 @@ export function Radio({ id, name, checked, onChange, label, disabled = false, cl
 // 5. Toggle (Toggle.png) — pill switch with hover, focus halo, RTL knob translation
 export function Toggle({ checked, onChange, label, id, disabled = false }) {
   return (
-    <label htmlFor={id} className={cn('flex cursor-pointer items-center justify-between gap-3 select-none', disabled && 'cursor-not-allowed opacity-50')}>
-      <span className='text-[14px] text-[#172B2C]'>{label}</span>
+    <label htmlFor={id} className={cn('flex min-h-11 cursor-pointer items-center justify-between gap-3 select-none', disabled && 'cursor-not-allowed opacity-50')}>
+      <span className='text-[15px] text-[#172B2C]'>{label}</span>
       <button
         id={id}
         type='button'
@@ -141,15 +141,12 @@ export function Toggle({ checked, onChange, label, id, disabled = false }) {
         aria-checked={checked}
         onClick={() => onChange(!checked)}
         className={cn(
-          'relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors focus-visible:ring-3 focus-visible:ring-[#174B4E]/30',
-          checked ? 'bg-[#174B4E] hover:bg-[#237272]' : 'bg-[#172B2C]/22 hover:bg-[#172B2C]/32',
+          'relative inline-flex h-7 w-12 shrink-0 items-center rounded-full p-1 transition-colors focus-visible:ring-3 focus-visible:ring-[#174B4E]/30',
+          checked ? 'justify-end bg-[#174B4E] hover:bg-[#237272]' : 'justify-start bg-[#172B2C]/22 hover:bg-[#172B2C]/32',
         )}
       >
         <span
-          className={cn(
-            'inline-block size-4 rounded-full bg-white shadow-xs transition-transform',
-            checked ? '-translate-x-6' : '-translate-x-1',
-          )}
+          className='inline-block size-5 rounded-full bg-white shadow-xs'
         />
       </button>
     </label>
@@ -169,7 +166,7 @@ export function Stepper({ value, min = 0, max = 100, step = 1, onChange, label, 
           aria-label={`تقليل ${label || ''}`}
           disabled={!canDec}
           onClick={() => canDec && onChange(value - step)}
-          className='flex h-8 w-9 items-center justify-center text-[#174B4E] transition-colors hover:bg-[#E3EFEF] disabled:opacity-35'
+          className='flex size-10 items-center justify-center text-[#174B4E] transition-colors hover:bg-[#E3EFEF] disabled:opacity-35'
         >
           <Minus className='size-4' />
         </button>
@@ -181,7 +178,7 @@ export function Stepper({ value, min = 0, max = 100, step = 1, onChange, label, 
           aria-label={`زيادة ${label || ''}`}
           disabled={!canInc}
           onClick={() => canInc && onChange(value + step)}
-          className='flex h-8 w-9 items-center justify-center text-[#174B4E] transition-colors hover:bg-[#E3EFEF] disabled:opacity-35'
+          className='flex size-10 items-center justify-center text-[#174B4E] transition-colors hover:bg-[#E3EFEF] disabled:opacity-35'
         >
           <Plus className='size-4' />
         </button>
@@ -227,7 +224,7 @@ export function Pagination({ page, totalPages, onChange, className }) {
         aria-label='الصفحة السابقة'
         disabled={page <= 1}
         onClick={() => onChange(page - 1)}
-        className='flex size-9 items-center justify-center rounded-full text-[#174B4E] transition-colors hover:bg-[#E3EFEF] focus-visible:ring-2 focus-visible:ring-[#174B4E]/40 disabled:opacity-35'
+        className='flex size-10 items-center justify-center rounded-full text-[#174B4E] transition-colors hover:bg-[#E3EFEF] focus-visible:ring-2 focus-visible:ring-[#174B4E]/40 disabled:opacity-35'
       >
         <ChevronRight className='size-4' />
       </button>
@@ -239,7 +236,7 @@ export function Pagination({ page, totalPages, onChange, className }) {
           aria-current={n === page ? 'page' : undefined}
           onClick={() => onChange(n)}
           className={cn(
-            'flex size-9 items-center justify-center rounded-full text-[14px] font-medium tabular-nums transition-colors focus-visible:ring-2 focus-visible:ring-[#174B4E]/40',
+            'flex size-10 items-center justify-center rounded-full text-[14px] font-medium tabular-nums transition-colors focus-visible:ring-2 focus-visible:ring-[#174B4E]/40',
             n === page
               ? 'bg-[#174B4E] text-white shadow-2xs'
               : 'text-[#172B2C] hover:bg-[#E3EFEF] hover:text-[#174B4E]',
@@ -254,7 +251,7 @@ export function Pagination({ page, totalPages, onChange, className }) {
         aria-label='الصفحة التالية'
         disabled={page >= totalPages}
         onClick={() => onChange(page + 1)}
-        className='flex size-9 items-center justify-center rounded-full text-[#174B4E] transition-colors hover:bg-[#E3EFEF] focus-visible:ring-2 focus-visible:ring-[#174B4E]/40 disabled:opacity-35'
+        className='flex size-10 items-center justify-center rounded-full text-[#174B4E] transition-colors hover:bg-[#E3EFEF] focus-visible:ring-2 focus-visible:ring-[#174B4E]/40 disabled:opacity-35'
       >
         <ChevronLeft className='size-4' />
       </button>
@@ -264,6 +261,7 @@ export function Pagination({ page, totalPages, onChange, className }) {
 
 // 9. PopUp (Pop-Up.png) — focused accessible modal dialog with Escape close
 export function PopUp({ open, onClose, title, description, children, actions }) {
+  const titleId = useId()
   useEffect(() => {
     if (!open) return
     const onKey = e => { if (e.key === 'Escape') onClose() }
@@ -278,19 +276,19 @@ export function PopUp({ open, onClose, title, description, children, actions }) 
       <div
         role='dialog'
         aria-modal='true'
-        aria-labelledby='popup-title'
-        className='enter relative z-10 w-full max-w-md rounded-2xl border border-[#172B2C]/15 bg-white p-6 shadow-2xl'
+        aria-labelledby={titleId}
+        className='enter relative z-10 w-full max-w-md rounded-2xl border border-[#172B2C]/15 bg-white p-6 shadow-[0_16px_40px_rgba(23,43,44,0.12)]'
       >
         <button
           type='button'
           onClick={onClose}
           aria-label='إغلاق النافذة'
-          className='absolute end-4 top-4 rounded-lg p-1.5 text-[#595959] transition-colors hover:bg-[#F5E8DF] hover:text-[#172B2C]'
+          className='absolute end-4 top-4 rounded-lg p-1.5 text-[#595959] transition-colors hover:bg-[#FAF6F2] hover:text-[#172B2C]'
         >
           <X className='size-4' />
         </button>
         <div className='text-center'>
-          <h2 id='popup-title' className='text-[18px] font-semibold text-[#172B2C]'>{title}</h2>
+          <h2 id={titleId} className='text-[18px] font-semibold text-[#172B2C]'>{title}</h2>
           {description && <p className='mt-2 text-[14px] leading-relaxed text-[#595959]'>{description}</p>}
         </div>
         {children && <div className='mt-4'>{children}</div>}

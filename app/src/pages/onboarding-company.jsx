@@ -4,10 +4,12 @@ import { CheckCircle2, ChevronLeft, ChevronRight, Eye, EyeOff } from 'lucide-rea
 import { CITIES } from '@/lib/data'
 import { useStore } from '@/lib/store'
 import { Alert, Checkbox, fieldClass } from '@/components/kit'
-import { FileUploadField, WizardStepper } from '@/components/onboarding-widgets'
+import { FileUploadField, WizardFrame } from '@/components/onboarding-widgets'
 import { useToast } from '@/components/toast'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
+
+const bigField = cn(fieldClass, 'min-h-12 text-[16px]')
 
 const STEPS = [
   { id: 1, label: 'بيانات الحساب' },
@@ -118,31 +120,30 @@ export default function CompanyOnboarding({ onBackToRole }) {
   }
 
   return (
-    <div>
-      <WizardStepper steps={STEPS} current={step} />
+    <WizardFrame steps={STEPS} current={step} title='حساب شركة'>
 
       <div className='enter min-h-[290px]' key={step}>
         {/* STEP 1: Basic Company Account Info */}
         {step === 1 && (
           <div className='grid gap-4'>
             <div>
-              <h1 className='text-[22px] font-semibold text-[#172B2C]'>بيانات الحساب الأساسية للشركة</h1>
-              <p className='mt-1 text-[14px] text-[#595959]'>أدخل بيانات التسجيل الرسمية الخاصة بالشركة.</p>
+              <h1 className='text-[26px] font-semibold leading-[1.35] text-[#172B2C] sm:text-[30px]'>بيانات حساب الشركة</h1>
+              <p className='mt-2 max-w-[52ch] text-[16px] leading-[1.7] text-[#595959]'>أدخل بيانات التسجيل الرسمية الخاصة بالشركة.</p>
             </div>
 
             <div className='grid gap-1.5'>
-              <label htmlFor='c-name' className='text-[14px] font-medium'>اسم الشركة</label>
-              <input id='c-name' value={companyName} onChange={e => setCompanyName(e.target.value)} placeholder='مثال: نوران للبرمجيات' className={fieldClass} />
+              <label htmlFor='c-name' className='text-[15px] font-medium'>اسم الشركة</label>
+              <input id='c-name' value={companyName} onChange={e => setCompanyName(e.target.value)} placeholder='نوران للبرمجيات' className={bigField} />
             </div>
 
             <div className='grid gap-4 sm:grid-cols-2'>
               <div className='grid min-w-0 gap-1.5'>
-                <label htmlFor='c-email' className='text-[14px] font-medium'>البريد الإلكتروني الرسمي</label>
-                <input id='c-email' type='email' dir='ltr' value={email} onChange={e => { setEmail(e.target.value); setError('') }} placeholder='مثال: hr@company.com' className={cn(fieldClass, 'text-end')} />
+                <label htmlFor='c-email' className='text-[15px] font-medium'>البريد الإلكتروني الرسمي</label>
+                <input id='c-email' type='email' dir='ltr' value={email} onChange={e => { setEmail(e.target.value); setError('') }} placeholder='hr@company.com' className={cn(bigField, 'text-end')} />
               </div>
 
               <div className='grid min-w-0 gap-1.5'>
-                <label htmlFor='c-phone' className='text-[14px] font-medium'>رقم الهاتف</label>
+                <label htmlFor='c-phone' className='text-[15px] font-medium'>رقم الهاتف</label>
                 <div
                   dir='ltr'
                   className='flex w-full items-stretch overflow-hidden rounded-lg border border-[#172B2C]/20 bg-white transition-colors focus-within:border-[#174B4E] focus-within:ring-3 focus-within:ring-[#174B4E]/15'
@@ -161,7 +162,7 @@ export default function CompanyOnboarding({ onBackToRole }) {
                     inputMode='numeric'
                     value={phone}
                     onChange={e => { setPhone(e.target.value.replace(/[^\d]/g, '')); setError('') }}
-                    placeholder='مثال: 1012345678'
+                    placeholder='1012345678'
                     className='min-w-0 flex-1 bg-transparent px-3 py-2 text-[15px] tabular-nums text-[#172B2C] placeholder:text-[#595959] focus:outline-none'
                   />
                 </div>
@@ -170,17 +171,17 @@ export default function CompanyOnboarding({ onBackToRole }) {
 
             <div className='grid gap-4 sm:grid-cols-2'>
               <div className='grid min-w-0 gap-1.5'>
-                <label htmlFor='c-pass' className='text-[14px] font-medium'>كلمة المرور</label>
+                <label htmlFor='c-pass' className='text-[15px] font-medium'>كلمة المرور</label>
                 <div className='relative'>
-                  <input id='c-pass' type={showPass ? 'text' : 'password'} dir='ltr' value={password} onChange={e => { setPassword(e.target.value); setError('') }} placeholder='6 أحرف على الأقل' className={cn(fieldClass, 'pl-10 text-end')} />
+                  <input id='c-pass' type={showPass ? 'text' : 'password'} dir='ltr' value={password} onChange={e => { setPassword(e.target.value); setError('') }} placeholder='6 أحرف على الأقل' className={cn(bigField, 'pl-10 text-end')} />
                   <button type='button' onClick={() => setShowPass(s => !s)} aria-label='إظهار أو إخفاء كلمة المرور' className='absolute inset-y-0 left-0 flex items-center pl-3 text-[#595959] hover:text-[#172B2C]'>
                     {showPass ? <Eye className='size-4' /> : <EyeOff className='size-4' />}
                   </button>
                 </div>
               </div>
               <div className='grid min-w-0 gap-1.5'>
-                <label htmlFor='c-pass2' className='text-[14px] font-medium'>تأكيد كلمة المرور</label>
-                <input id='c-pass2' type={showPass ? 'text' : 'password'} dir='ltr' value={confirmPassword} onChange={e => { setConfirmPassword(e.target.value); setError('') }} placeholder='أعد إدخال كلمة المرور' className={cn(fieldClass, 'text-end')} />
+                <label htmlFor='c-pass2' className='text-[15px] font-medium'>تأكيد كلمة المرور</label>
+                <input id='c-pass2' type={showPass ? 'text' : 'password'} dir='ltr' value={confirmPassword} onChange={e => { setConfirmPassword(e.target.value); setError('') }} placeholder='أعد إدخال كلمة المرور' className={cn(bigField, 'text-end')} />
               </div>
             </div>
           </div>
@@ -190,28 +191,28 @@ export default function CompanyOnboarding({ onBackToRole }) {
         {step === 2 && (
           <div className='grid gap-4'>
             <div>
-              <h1 className='text-[22px] font-semibold text-[#172B2C]'>تهيئة ملف الشركة</h1>
-              <p className='mt-1 text-[14px] text-[#595959]'>عرّف الباحثين عن عمل بمجال شركتك ومقرها وحجم فريقها.</p>
+              <h1 className='text-[26px] font-semibold leading-[1.35] text-[#172B2C] sm:text-[30px]'>تهيئة ملف الشركة</h1>
+              <p className='mt-2 max-w-[52ch] text-[16px] leading-[1.7] text-[#595959]'>عرّف الباحثين عن عمل بمجال شركتك ومقرها وحجم فريقها.</p>
             </div>
 
             <div className='grid gap-4 sm:grid-cols-3'>
               <div className='grid gap-1.5'>
-                <label htmlFor='c-field' className='text-[14px] font-medium'>مجال العمل</label>
-                <select id='c-field' value={field} onChange={e => { setField(e.target.value); setError('') }} className={fieldClass}>
+                <label htmlFor='c-field' className='text-[15px] font-medium'>مجال العمل</label>
+                <select id='c-field' value={field} onChange={e => { setField(e.target.value); setError('') }} className={bigField}>
                   <option value=''>اختر مجال العمل</option>
                   {FIELDS.map(f => <option key={f} value={f}>{f}</option>)}
                 </select>
               </div>
               <div className='grid gap-1.5'>
-                <label htmlFor='c-hq' className='text-[14px] font-medium'>المقر الرئيسي</label>
-                <select id='c-hq' value={hqCity} onChange={e => { setHqCity(e.target.value); setError('') }} className={fieldClass}>
+                <label htmlFor='c-hq' className='text-[15px] font-medium'>المقر الرئيسي</label>
+                <select id='c-hq' value={hqCity} onChange={e => { setHqCity(e.target.value); setError('') }} className={bigField}>
                   <option value=''>اختر المقر الرئيسي</option>
                   {CITIES.map(c => <option key={c} value={c}>{c}</option>)}
                 </select>
               </div>
               <div className='grid gap-1.5'>
-                <label htmlFor='c-emp' className='text-[14px] font-medium'>عدد الموظفين</label>
-                <select id='c-emp' value={empCount} onChange={e => { setEmpCount(e.target.value); setError('') }} className={fieldClass}>
+                <label htmlFor='c-emp' className='text-[15px] font-medium'>عدد الموظفين</label>
+                <select id='c-emp' value={empCount} onChange={e => { setEmpCount(e.target.value); setError('') }} className={bigField}>
                   <option value=''>اختر عدد الموظفين</option>
                   {EMP_COUNTS.map(ec => <option key={ec} value={ec}>{ec}</option>)}
                 </select>
@@ -219,8 +220,8 @@ export default function CompanyOnboarding({ onBackToRole }) {
             </div>
 
             <div className='grid gap-1.5'>
-              <label htmlFor='c-about' className='text-[14px] font-medium'>نبذة عن الشركة</label>
-              <textarea id='c-about' rows={4} value={about} onChange={e => { setAbout(e.target.value); setError('') }} placeholder='مثال: شركة متخصصة في تطوير البرمجيات وتوفير بيئة عمل دامجة ومرنة...' className={fieldClass} />
+              <label htmlFor='c-about' className='text-[15px] font-medium'>نبذة عن الشركة</label>
+              <textarea id='c-about' rows={4} value={about} onChange={e => { setAbout(e.target.value); setError('') }} placeholder='شركة متخصصة في تطوير البرمجيات وتوفير بيئة عمل دامجة ومرنة...' className={bigField} />
             </div>
           </div>
         )}
@@ -229,8 +230,8 @@ export default function CompanyOnboarding({ onBackToRole }) {
         {step === 3 && (
           <div className='grid gap-5'>
             <div>
-              <h1 className='text-[22px] font-semibold text-[#172B2C]'>إعدادات الحساب والهوية البصرية</h1>
-              <p className='mt-1 text-[14px] text-[#595959]'>ارفع شعار الشركة وصورة الغلاف لتظهر صفحتكم بشكل احترافي.</p>
+              <h1 className='text-[26px] font-semibold leading-[1.35] text-[#172B2C] sm:text-[30px]'>شعار الشركة وصورة الغلاف</h1>
+              <p className='mt-2 max-w-[52ch] text-[16px] leading-[1.7] text-[#595959]'>ارفع شعار الشركة وصورة الغلاف ليتعرف عليها الباحثون عن عمل.</p>
             </div>
 
             <FileUploadField id='c-logo' label='الصورة الشخصية / شعار الشركة' hint='PNG أو JPG بحجم مناسب' value={logoFile} onChange={setLogoFile} />
@@ -242,8 +243,8 @@ export default function CompanyOnboarding({ onBackToRole }) {
         {step === 4 && (
           <div className='grid gap-4'>
             <div>
-              <h1 className='text-[22px] font-semibold text-[#172B2C]'>التحقق من الشركة</h1>
-              <p className='mt-1 text-[14px] text-[#595959]'>ارفع المستندات الرسمية لاعتماد الشركة والسماح بنشر الوظائف الدامجة.</p>
+              <h1 className='text-[26px] font-semibold leading-[1.35] text-[#172B2C] sm:text-[30px]'>التحقق من الشركة</h1>
+              <p className='mt-2 max-w-[52ch] text-[16px] leading-[1.7] text-[#595959]'>ارفع المستندات الرسمية لاعتماد الشركة والسماح بنشر الوظائف الدامجة.</p>
             </div>
 
             <FileUploadField id='c-reg' label='السجل التجاري' hint='PDF أو صورة واضحة' accept='.pdf,image/*' isImage={false} value={commercialReg} onChange={setCommercialReg} />
@@ -258,11 +259,11 @@ export default function CompanyOnboarding({ onBackToRole }) {
         {step === 5 && (
           <div className='grid justify-items-center gap-4 py-6 text-center'>
             <div className='flex size-14 items-center justify-center rounded-full bg-[#E3EFEF] text-[#174B4E]'>
-              <CheckCircle2 className='size-8' strokeWidth={1.8} />
+              <CheckCircle2 className='size-8' strokeWidth={1.75} />
             </div>
             <div>
-              <h1 className='text-[22px] font-semibold text-[#172B2C]'>تم إنشاء حسابك بنجاح</h1>
-              <p className='mt-1 max-w-md text-[15px] text-[#595959]'>
+              <h1 className='text-[26px] font-semibold leading-[1.35] text-[#172B2C] sm:text-[30px]'>تم إنشاء حسابك</h1>
+              <p className='mt-2 max-w-md text-[16px] leading-[1.7] text-[#595959]'>
                 تم تسجيل «{companyName}» واستلام مستندات التحقق بنجاح. يمكنك الآن استكمال إعدادات الحساب أو الانتقال للوحة الشركة.
               </p>
             </div>
@@ -299,6 +300,6 @@ export default function CompanyOnboarding({ onBackToRole }) {
           </Button>
         )}
       </div>
-    </div>
+    </WizardFrame>
   )
 }

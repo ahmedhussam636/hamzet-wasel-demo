@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import {
   Briefcase, Building2, FileText, HandHelping, Home, LogOut, MapPin,
-  MoreHorizontal, RotateCcw, Search, Settings, Shield, Sparkles, Volume2, VolumeX,
+  MoreHorizontal, RotateCcw, Search, Settings, Shield, Volume2, Wrench, VolumeX,
 } from 'lucide-react'
 import Logo from '@/components/shadcn-studio/logo'
 import { PopUp, ProgressBar } from '@/components/kit'
@@ -18,7 +18,7 @@ const NAV = {
     { to: '/applications', label: 'طلباتي', icon: FileText },
     { to: '/help', label: 'المساعدة', icon: HandHelping },
     { to: '/directory', label: 'الجمعيات', icon: Building2 },
-    { to: '/tools', label: 'الأدوات', icon: Sparkles },
+    { to: '/tools', label: 'الأدوات', icon: Wrench },
     { to: '/places', label: 'الأماكن', icon: MapPin },
     { to: '/settings', label: 'الإعدادات', icon: Settings },
   ],
@@ -64,11 +64,11 @@ export default function AppShell() {
     <div className='min-h-screen bg-white'>
       {/* LinkedIn-style Top Bar */}
       <header className='sticky top-0 z-20 border-b border-[#172B2C]/14 bg-white/95 backdrop-blur-xs'>
-        <div className='mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-4 px-4 sm:px-6'>
-          <div className='flex flex-1 items-center gap-4 md:flex-initial'>
-            <Logo />
-            <div className='relative w-full max-w-[240px]'>
-              <Search className='pointer-events-none absolute inset-y-0 start-3 my-auto size-4 text-[#595959]' strokeWidth={1.6} />
+        <div className='mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-3 px-4 sm:gap-4 sm:px-6'>
+          <div className='flex min-w-0 flex-1 items-center gap-3 sm:gap-4 md:flex-initial'>
+            <Logo className='shrink-0 whitespace-nowrap' />
+            <div className='relative w-full min-w-[96px] max-w-[240px]'>
+              <Search className='pointer-events-none absolute inset-y-0 start-3 my-auto size-4 text-[#595959]' strokeWidth={1.75} />
               <input
                 type='search'
                 aria-label='بحث'
@@ -94,14 +94,14 @@ export default function AppShell() {
                       : 'border-transparent text-[#595959] hover:text-[#172B2C]',
                   )}
                 >
-                  <Icon className='size-[18px]' strokeWidth={1.7} />
+                  <Icon className='size-[18px]' strokeWidth={1.75} />
                   <span>{item.label}</span>
                 </NavLink>
               )
             })}
           </nav>
 
-          <div className='flex items-center gap-1.5'>
+          <div className='flex shrink-0 items-center gap-1'>
             <button
               type='button'
               onClick={toggleScreenReader}
@@ -125,7 +125,7 @@ export default function AppShell() {
               aria-label='إعادة البيانات التجريبية'
               className='rounded-lg p-2 text-[#595959] hover:bg-[#F5E8DF4D] hover:text-[#172B2C] transition-colors'
             >
-              <RotateCcw className='size-[18px]' strokeWidth={1.6} />
+              <RotateCcw className='size-[18px]' strokeWidth={1.75} />
             </button>
             <button
               type='button'
@@ -134,7 +134,7 @@ export default function AppShell() {
               aria-label='تسجيل الخروج'
               className='rounded-lg p-2 text-[#595959] hover:bg-[#D93E39]/10 hover:text-[#D93E39] transition-colors'
             >
-              <LogOut className='size-[18px] -scale-x-100' strokeWidth={1.6} />
+              <LogOut className='size-[18px] -scale-x-100' strokeWidth={1.75} />
             </button>
           </div>
         </div>
@@ -142,22 +142,20 @@ export default function AppShell() {
 
       {/* Shell Body: Profile Rail + Main Content */}
       <div className='mx-auto grid max-w-[1280px] gap-6 px-4 py-6 pb-24 sm:px-6 lg:grid-cols-[248px_minmax(0,1fr)]'>
-        <aside className='hidden h-fit overflow-hidden rounded-2xl border border-[#172B2C]/14 bg-[#F5E8DF4D] shadow-[0_1px_3px_rgba(23,43,44,0.03)] lg:sticky lg:top-22 lg:block' aria-label='بطاقة الحساب'>
-          <div className='h-14 bg-[#174B4E]' />
-          <div className='px-4 pb-5 text-center'>
-            <div className='mx-auto -mt-7 flex size-14 items-center justify-center rounded-full border-2 border-white bg-[#E3EFEF] text-lg font-semibold text-[#174B4E] shadow-xs'>
+        <aside className='hidden h-fit rounded-2xl bg-[#FAF6F2] p-5 lg:sticky lg:top-22 lg:block' aria-label='بطاقة الحساب'>
+          <div>
+            <div className='flex size-12 items-center justify-center rounded-full bg-[#E3EFEF] text-[18px] font-semibold text-[#174B4E]' aria-hidden='true'>
               {me.display_name.slice(0, 1)}
             </div>
-            <p className='mt-2 text-[16px] font-semibold text-[#172B2C]'>{me.display_name}</p>
-            <p className='text-[13px] text-[#595959]'>{ROLE[me.role]} · {me.city}</p>
-
+            <p className='mt-3 text-[17px] font-semibold leading-[1.4] text-[#172B2C]'>{me.display_name}</p>
             {me.role === 'disabled_user' && (
-              <div className='mt-4 border-t border-[#172B2C]/12 pt-3 text-start'>
+              <div className='mt-5 border-t border-[#172B2C]/10 pt-4'>
                 <ProgressBar label='اكتمال ملف المطابقة' value={profilePct} />
               </div>
             )}
 
-            <div className='mt-4 grid gap-2 border-t border-[#172B2C]/12 pt-3 text-start text-[13px]'>
+            {(me.role === 'disabled_user' || me.role === 'volunteer') && (
+            <div className='mt-4 grid gap-2.5 border-t border-[#172B2C]/10 pt-4 text-[14px]'>
               {me.role === 'disabled_user' && (
                 <>
                   <div className='flex justify-between'>
@@ -168,7 +166,7 @@ export default function AppShell() {
                     <span className='text-[#595959]'>طلبات المساعدة</span>
                     <span className='font-semibold tabular-nums text-[#172B2C]'>{db.helpRequests.filter(r => r.requester_id === me.user_id).length}</span>
                   </div>
-                  <NavLink to='/settings' className='mt-2 block rounded-lg border border-[#172B2C]/16 bg-white py-1.5 text-center text-[13px] font-medium text-[#174B4E] hover:border-[#174B4E] hover:bg-[#E3EFEF]/50 transition-colors'>
+                  <NavLink to='/settings' className='mt-2 flex min-h-10 items-center justify-center rounded-lg border border-[#172B2C]/16 bg-white text-[14px] font-medium text-[#174B4E] hover:border-[#174B4E] hover:bg-[#E3EFEF]/50 transition-colors'>
                     تعديل ملف المطابقة
                   </NavLink>
                 </>
@@ -179,13 +177,8 @@ export default function AppShell() {
                   <span className='font-semibold tabular-nums text-[#172B2C]'>{db.offers.filter(o => o.volunteer_id === me.user_id).length}</span>
                 </div>
               )}
-              {(me.role === 'company' || me.role === 'association') && (
-                <div className='flex justify-between'>
-                  <span className='text-[#595959]'>المدينة</span>
-                  <span className='font-semibold text-[#172B2C]'>{me.city}</span>
-                </div>
-              )}
             </div>
+            )}
           </div>
         </aside>
 
@@ -201,7 +194,7 @@ export default function AppShell() {
           <div
             role='menu'
             aria-label='المزيد من الصفحات'
-            className='enter fixed bottom-20 end-3 z-10 min-w-[180px] rounded-2xl border border-[#172B2C]/14 bg-white p-2 shadow-xl'
+            className='enter fixed bottom-20 end-3 z-10 min-w-[180px] rounded-2xl border border-[#172B2C]/14 bg-white p-2 shadow-[0_8px_24px_rgba(23,43,44,0.08)]'
           >
             {extraMobile.map(item => {
               const Icon = item.icon
@@ -215,7 +208,7 @@ export default function AppShell() {
                     isActive ? 'bg-[#E3EFEF] font-semibold text-[#174B4E]' : 'text-[#172B2C] hover:bg-[#F5E8DF4D]',
                   )}
                 >
-                  <Icon className='size-4' strokeWidth={1.7} />
+                  <Icon className='size-4' strokeWidth={1.75} />
                   <span>{item.label}</span>
                 </NavLink>
               )
@@ -238,7 +231,7 @@ export default function AppShell() {
                 isActive ? 'font-semibold text-[#174B4E]' : 'text-[#595959]',
               )}
             >
-              <Icon className='size-[18px]' strokeWidth={1.7} />
+              <Icon className='size-[18px]' strokeWidth={1.75} />
               <span className='truncate'>{item.label}</span>
             </NavLink>
           )
@@ -254,7 +247,7 @@ export default function AppShell() {
               moreOpen || extraActive ? 'font-semibold text-[#174B4E]' : 'text-[#595959]',
             )}
           >
-            <MoreHorizontal className='size-[18px]' strokeWidth={1.7} />
+            <MoreHorizontal className='size-[18px]' strokeWidth={1.75} />
             <span className='truncate'>المزيد</span>
           </button>
         )}

@@ -1,62 +1,101 @@
 import { useEffect, useRef, useState } from 'react'
 import { Camera, Check, Crosshair, FileText, MapPin, RefreshCw, Upload, X } from 'lucide-react'
-import { ProgressBar } from '@/components/kit'
+import { Link } from 'react-router-dom'
+import Logo from '@/components/shadcn-studio/logo'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 
-// 1. Clean horizontal stepper (for <= 5 steps) or compact numbered progress bar (for 9 steps)
-export function WizardStepper({ steps, current }) {
-  if (steps.length > 6) {
-    const label = steps.find(s => s.id === current)?.label || ''
-    return (
-      <div className='mb-7 grid gap-2'>
-        <div className='flex items-center justify-between text-[13px]'>
-          <span className='font-semibold text-[#174B4E]'>الخطوة {current} من {steps.length}: {label}</span>
-          <span className='tabular-nums text-[#595959]'>{Math.round((current / steps.length) * 100)}٪</span>
-        </div>
-        <ProgressBar value={(current / steps.length) * 100} />
-      </div>
-    )
-  }
-
+// 1. Onboarding page frame: a sand step rail at the start edge, the form column beside it
+export function OnboardingFrame({ rail, mobileBar, children }) {
   return (
-    <nav aria-label='مراحل إنشاء الحساب' className='mb-8'>
-      <ol className='flex items-start justify-between'>
-        {steps.map((s, idx) => {
+    <div className='min-h-screen bg-white lg:grid lg:grid-cols-[320px_minmax(0,1fr)]'>
+      <div className='hidden border-e border-[#172B2C]/10 bg-[#FAF6F2] lg:block'>
+        <aside className='sticky top-0 flex h-screen flex-col px-8 py-8'>
+          <div className='flex items-center justify-between gap-3'>
+            <Logo />
+            <Link to='/login' className='text-[14px] font-medium text-[#174B4E] underline decoration-[#174B4E]/40 underline-offset-4 hover:text-[#237272]'>تسجيل الدخول</Link>
+          </div>
+          <div className='mt-14 min-h-0 flex-1 overflow-y-auto pb-20'>{rail}</div>
+        </aside>
+      </div>
+
+      <div className='flex min-h-screen flex-col'>
+        <header className='flex items-center justify-between gap-4 border-b border-[#172B2C]/10 px-4 py-3 sm:px-8 lg:hidden'>
+          <Logo />
+          <Link to='/login' className='text-[14px] font-medium text-[#174B4E] underline decoration-[#174B4E]/40 underline-offset-4'>تسجيل الدخول</Link>
+        </header>
+        {mobileBar}
+        <main className='mx-auto w-full max-w-[664px] flex-1 px-4 pb-32 pt-8 sm:px-8 lg:pb-20 lg:pt-20'>
+          {children}
+        </main>
+      </div>
+    </div>
+  )
+}
+
+// Vertical list of the steps; each one says what it is for, so the path ahead is visible
+function StepRail({ steps, current, title, intro }) {
+  return (
+    <div>
+      <p className='text-[13px] text-[#595959]'>إنشاء حساب</p>
+      <h2 className='mt-1 text-[20px] font-semibold leading-[1.4] text-[#172B2C]'>{title}</h2>
+      {intro && <p className='mt-2 text-[14px] leading-[1.7] text-[#595959]'>{intro}</p>}
+      <ol className='mt-8' aria-label='مراحل إنشاء الحساب'>
+        {steps.map((s, i) => {
           const done = current > s.id
           const active = current === s.id
           return (
-            <li key={s.id} className='relative flex flex-1 flex-col items-center text-center'>
-              {idx < steps.length - 1 && (
-                <span
-                  aria-hidden='true'
-                  className={cn(
-                    'pointer-events-none absolute top-[18px] start-[calc(50%+20px)] end-[calc(-50%+20px)] h-[2px] transition-colors',
-                    done ? 'bg-[#174B4E]' : 'bg-[#172B2C]/15',
-                  )}
-                />
+            <li key={s.id} aria-current={active ? 'step' : undefined} className='relative flex gap-3 pb-6 last:pb-0'>
+              {i < steps.length - 1 && (
+                <span aria-hidden='true' className={cn('absolute start-[13px] top-8 bottom-1 w-px', done ? 'bg-[#174B4E]' : 'bg-[#172B2C]/15')} />
               )}
               <span
-                aria-current={active ? 'step' : undefined}
                 className={cn(
-                  'relative z-10 flex size-9 items-center justify-center rounded-full border-2 text-[14px] font-semibold tabular-nums transition-colors',
-                  done
-                    ? 'border-[#174B4E] bg-[#174B4E] text-white'
-                    : active
-                      ? 'border-[#174B4E] bg-[#174B4E] text-white ring-4 ring-[#174B4E]/18'
-                      : 'border-[#172B2C]/20 bg-white text-[#595959]',
+                  'relative flex size-7 shrink-0 items-center justify-center rounded-full text-[13px] font-semibold tabular-nums',
+                  done || active ? 'bg-[#174B4E] text-white' : 'border border-[#172B2C]/20 bg-white text-[#595959]',
+                  active && 'ring-4 ring-[#174B4E]/15',
                 )}
               >
-                {done ? <Check className='size-4' strokeWidth={2.5} /> : s.id}
+                {done ? <Check className='size-3.5' strokeWidth={2.5} aria-label='مكتملة' /> : s.id}
               </span>
-              <span className={cn('mt-2 hidden text-[12px] sm:block', active ? 'font-semibold text-[#172B2C]' : done ? 'font-medium text-[#174B4E]' : 'text-[#595959]')}>
-                {s.label}
-              </span>
+              <div className='min-w-0 pt-0.5'>
+                <p className={cn('text-[15px] leading-6', active ? 'font-semibold text-[#172B2C]' : done ? 'text-[#172B2C]' : 'text-[#595959]')}>{s.label}</p>
+                {s.hint && <p className='mt-0.5 text-[13px] leading-[1.6] text-[#595959]'>{s.hint}</p>}
+              </div>
             </li>
           )
         })}
       </ol>
-    </nav>
+    </div>
+  )
+}
+
+// Compact progress for small screens; segments fill from the start (right) edge
+function StepProgress({ steps, current }) {
+  const s = steps.find(x => x.id === current)
+  return (
+    <div className='border-b border-[#172B2C]/10 px-4 py-3 sm:px-8 lg:hidden'>
+      <div className='flex items-baseline justify-between gap-3 text-[14px]'>
+        <span className='font-semibold text-[#172B2C]'>{s ? s.label : 'اكتمل التسجيل'}</span>
+        <span className='shrink-0 tabular-nums text-[#595959]'>الخطوة {Math.min(current, steps.length)} من {steps.length}</span>
+      </div>
+      <div className='mt-2 flex gap-1' aria-hidden='true'>
+        {steps.map(x => (
+          <span key={x.id} className={cn('h-1 flex-1 rounded-full transition-colors', x.id <= current ? 'bg-[#174B4E]' : 'bg-[#172B2C]/12')} />
+        ))}
+      </div>
+    </div>
+  )
+}
+
+export function WizardFrame({ steps, current, title, intro, children }) {
+  return (
+    <OnboardingFrame
+      rail={<StepRail steps={steps} current={current} title={title} intro={intro} />}
+      mobileBar={<StepProgress steps={steps} current={current} />}
+    >
+      {children}
+    </OnboardingFrame>
   )
 }
 
@@ -110,7 +149,7 @@ export function FileUploadField({ id, label, hint, accept = 'image/*', value, on
           htmlFor={id}
           className='flex cursor-pointer flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed border-[#172B2C]/28 bg-white px-4 py-5 text-center transition-colors hover:border-[#174B4E] hover:bg-[#E3EFEF]/30'
         >
-          <Upload className='size-5 text-[#174B4E]' strokeWidth={1.7} />
+          <Upload className='size-5 text-[#174B4E]' strokeWidth={1.75} />
           <span className='text-[14px] font-medium text-[#172B2C]'>اضغط لاختيار ملف</span>
           {hint && <span className='text-[12px] text-[#595959]'>{hint}</span>}
           <input id={id} type='file' accept={accept} onChange={handleFile} className='sr-only' />
@@ -184,11 +223,11 @@ export function InteractiveLocationMap({ pin, onChange, radiusKm = 5, areaLabel 
 
         {/* Radius Circle + Pin */}
         <div
-          className='pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 transition-all duration-200'
+          className='pointer-events-none absolute -translate-x-1/2 -translate-y-1/2'
           style={{ left: `${pin.x}%`, top: `${pin.y}%` }}
         >
           <span
-            className='absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#174B4E]/45 bg-[#174B4E]/15 transition-all'
+            className='absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#174B4E]/45 bg-[#174B4E]/15'
             style={{ width: circlePx, height: circlePx }}
           />
           <span className='relative flex size-8 items-center justify-center rounded-full bg-[#8A3F24] text-white shadow-md ring-2 ring-white'>
@@ -267,7 +306,7 @@ export function SelfieCameraCapture({ value, onChange }) {
         ) : (
           <div className='grid justify-items-center gap-2 px-4 text-center'>
             <span className='flex size-14 items-center justify-center rounded-full bg-[#E3EFEF] text-[#174B4E]'>
-              <Camera className='size-7' strokeWidth={1.6} />
+              <Camera className='size-7' strokeWidth={1.75} />
             </span>
             <p className='text-[14px] font-medium text-[#172B2C]'>الكاميرا الأمامية جاهزة لالتقاط صورة للوجه</p>
           </div>

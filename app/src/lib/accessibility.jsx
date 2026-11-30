@@ -1,14 +1,15 @@
 import { createContext, useContext, useEffect, useRef, useState } from 'react'
-import { Accessibility, Volume2, VolumeX, X } from 'lucide-react'
+import { MotionConfig } from 'motion/react'
+import { Accessibility, RotateCcw, Volume2, VolumeX, X } from 'lucide-react'
 import { Stepper, Toggle } from '@/components/kit'
 import { resolvePreset } from './match.js'
 import { cn } from '@/lib/utils'
 
 const A11y = createContext(null)
-const KEY = 'hw-a11y-v2'
+const KEY = 'hw-a11y-v3'
 const DEFAULT_PREFS = {
   need_types: [],
-  screenReader: true,
+  screenReader: false,
   fontSize: 16,
   highContrast: false,
   reducedMotion: false,
@@ -52,20 +53,36 @@ export function AccessibilityProvider({ children }) {
     try { return { ...DEFAULT_PREFS, ...JSON.parse(localStorage.getItem(KEY)) } } catch { return DEFAULT_PREFS }
   })
   const [open, setOpen] = useState(false)
+  // Inside the signed-in app the top bar carries its own screen reader toggle
+  const [inApp, setInApp] = useState(() => !/^#\/(login|register|verify)?$/.test(window.location.hash || '#/'))
+  useEffect(() => {
+    const sync = () => setInApp(!/^#\/(login|register|verify)?$/.test(window.location.hash || '#/'))
+    window.addEventListener('hashchange', sync)
+    return () => window.removeEventListener('hashchange', sync)
+  }, [])
   const lastSpoken = useRef('')
+
+  useEffect(() => {
+    if (!open) return
+    const onKey = e => { if (e.key === 'Escape') setOpen(false) }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open])
 
   const resolved = resolvePreset(prefs.need_types, prefs.manual_overrides)
 
   useEffect(() => {
     localStorage.setItem(KEY, JSON.stringify(prefs))
     const root = document.documentElement
-    root.style.fontSize = `${resolved.fontSize}px`
+    // The design uses fixed pixel sizes, so text size is applied by scaling the whole app
+    const app = document.getElementById('root')
+    if (app) app.style.zoom = resolved.fontSize === 16 ? '' : String(resolved.fontSize / 16)
     root.classList.toggle('hc', !!resolved.highContrast)
     root.classList.toggle('rm', !!resolved.reducedMotion)
     root.classList.toggle('lt', !!resolved.largeTargets)
   }, [prefs, resolved.fontSize, resolved.highContrast, resolved.reducedMotion, resolved.largeTargets])
 
-  // Global built-in screen reader listener (ON by default, can be closed with one click)
+  // Built-in screen reader listener (off by default, one click to turn on)
   useEffect(() => {
     if (!prefs.screenReader) {
       stopSpeaking()
@@ -93,16 +110,19 @@ export function AccessibilityProvider({ children }) {
     else speakText('تم تشغيل قارئ الشاشة')
     return { ...p, screenReader: next }
   })
-  const resetA11y = () => setPrefs(DEFAULT_PREFS)
+  // Drop manual changes only; the display that follows from the person's needs stays
+  const resetA11y = () => setPrefs(p => ({ ...p, manual_overrides: {} }))
 
   return (
     <A11y.Provider value={{ prefs, resolved, setNeeds, setManual, toggleScreenReader, resetA11y, speak: speakText }}>
-      {children}
+      <MotionConfig reducedMotion={resolved.reducedMotion ? 'always' : 'user'}>
+        {children}
+      </MotionConfig>
 
       {/* Floating Accessibility Dock (positioned above mobile bottom bar) */}
       <div className='fixed bottom-20 start-4 z-50 flex flex-col items-start gap-2 md:bottom-5 md:start-5'>
         {open && (
-          <div className='w-72 rounded-2xl border border-line bg-white p-4 shadow-xl' role='dialog' aria-label='أدوات الإتاحة العامة'>
+          <div className='w-72 rounded-2xl border border-line bg-white p-4 shadow-[0_8px_24px_rgba(23,43,44,0.08)]' role='dialog' aria-label='أدوات الإتاحة العامة'>
             <div className='mb-3 flex items-center justify-between'>
               <span className='text-[15px] font-medium'>أدوات الإتاحة</span>
               <button type='button' onClick={() => setOpen(false)} aria-label='إغلاق قائمة الإتاحة' className='rounded-lg p-1 hover:bg-warm'>
@@ -119,12 +139,20 @@ export function AccessibilityProvider({ children }) {
                 min={14}
                 max={22}
                 step={2}
-                format={v => `${v}px`}
+                format={v => `${Math.round((v / 16) * 100)}٪`}
                 onChange={v => setManual({ fontSize: v })}
               />
               <Toggle id='a11y-hc' label='تباين عالٍ' checked={!!resolved.highContrast} onChange={v => setManual({ highContrast: v })} />
               <Toggle id='a11y-lt' label='أهداف لمس كبيرة' checked={!!resolved.largeTargets} onChange={v => setManual({ largeTargets: v })} />
               <Toggle id='a11y-rm' label='تقليل الحركة' checked={!!resolved.reducedMotion} onChange={v => setManual({ reducedMotion: v })} />
+              <button
+                type='button'
+                onClick={() => { resetA11y(); speakText('تمت استعادة الإعدادات الافتراضية') }}
+                className='mt-1 flex min-h-10 items-center justify-center gap-2 rounded-lg border border-[#172B2C]/16 text-[14px] font-medium text-[#174B4E] transition-colors hover:bg-[#E3EFEF]/60'
+              >
+                <RotateCcw className='size-4' aria-hidden='true' />
+                استعادة الإعدادات الافتراضية
+              </button>
             </div>
           </div>
         )}
@@ -135,12 +163,13 @@ export function AccessibilityProvider({ children }) {
             onClick={() => setOpen(o => !o)}
             aria-expanded={open}
             aria-label='إعدادات الإتاحة'
-            className='flex h-11 items-center gap-2 rounded-full bg-primary px-4 text-[14px] font-medium text-white shadow-lg transition-transform hover:bg-primary/90 active:scale-95'
+            className='flex h-11 items-center gap-2 rounded-full bg-primary px-4 text-[14px] font-medium text-white shadow-[0_4px_12px_rgba(23,43,44,0.16)] transition-[transform,background-color] hover:bg-primary/90 active:scale-[0.97]'
           >
-            <Accessibility className='size-5' />
+            <Accessibility className='size-5' aria-hidden='true' />
             <span className='hidden sm:inline'>الإتاحة</span>
           </button>
 
+          {!inApp && (
           <button
             type='button'
             onClick={toggleScreenReader}
@@ -154,6 +183,7 @@ export function AccessibilityProvider({ children }) {
             {prefs.screenReader ? <Volume2 className='size-4' /> : <VolumeX className='size-4' />}
             <span>{prefs.screenReader ? 'إغلاق قارئ الشاشة' : 'تشغيل قارئ الشاشة'}</span>
           </button>
+          )}
         </div>
       </div>
     </A11y.Provider>

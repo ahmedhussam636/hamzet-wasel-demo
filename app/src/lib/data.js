@@ -45,7 +45,7 @@ export const DAYS = ['السبت', 'الأحد', 'الاثنين', 'الثلاث
 export const REQUEST_STATUS = {
   open: 'مفتوح',
   accepted: 'بانتظار تأكيد المتطوع',
-  in_progress: 'جارٍ',
+  in_progress: 'قيد التنفيذ',
   completed: 'مكتمل',
   cancelled: 'ملغي',
 }

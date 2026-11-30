@@ -34,7 +34,7 @@ export function ToastProvider({ children }) {
           return (
             <div
               key={item.id}
-              className={cn('enter pointer-events-auto flex items-center justify-between gap-3 rounded-xl border px-4 py-3 text-[14px] font-medium shadow-lg', styles)}
+              className={cn('enter pointer-events-auto flex items-center justify-between gap-3 rounded-xl border px-4 py-3 text-[14px] font-medium shadow-[0_8px_24px_rgba(23,43,44,0.12)]', styles)}
             >
               <span className='flex items-center gap-2'>
                 <Icon className='size-4 shrink-0' />

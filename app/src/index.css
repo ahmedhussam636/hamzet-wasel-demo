@@ -143,3 +143,37 @@ html.lt button:not([role="switch"]), html.lt a, html.lt input:not([type="checkbo
 @keyframes enter {
   from { opacity: 0; transform: translateY(6px); }
 }
+
+/* One icon stroke across the app; explicit check-mark weights stay */
+svg.lucide[stroke-width="2"] { stroke-width: 1.75; }
+
+/* High contrast: colors are written as literal classes, so override them by pattern.
+   Text goes to black or ink, soft fills to white, hairlines to solid ink, focus gets thicker. */
+html.hc body { background: #FFFFFF; color: #000000; }
+html.hc [class*="text-[#172B2C]"],
+html.hc [class*="text-foreground"] { color: #000000 !important; }
+html.hc [class*="text-[#595959]"],
+html.hc [class*="text-muted-foreground"],
+html.hc [class*="text-[#237272]"] { color: #172B2C !important; }
+html.hc [class*="text-[#174B4E]"] { color: #0B2F31 !important; }
+html.hc [class*="bg-[#FAF6F2]"],
+html.hc [class*="bg-[#F5E8DF"],
+html.hc [class*="bg-[#F4F9F9]"],
+html.hc [class*="bg-warm"],
+html.hc [class*="bg-[#E5F2F2]"] { background-color: #FFFFFF !important; }
+html.hc [class*="border-[#172B2C]/"],
+html.hc [class*="border-line"],
+html.hc [class*="border-border"],
+html.hc [class*="border-[#174B4E]/"] { border-color: #172B2C !important; }
+html.hc [class*="bg-[#FAF6F2]"],
+html.hc [class*="rounded-2xl"][class*="bg-white"] { box-shadow: 0 0 0 1px #172B2C; }
+html.hc ::placeholder { color: #3D3D3D !important; opacity: 1; }
+html.hc input, html.hc select, html.hc textarea { border-color: #172B2C !important; }
+html.hc a { text-decoration-line: underline; }
+html.hc nav a { text-decoration-line: none; }
+html.hc :focus-visible { outline: 3px solid #000000 !important; outline-offset: 2px; }
+html.hc img[src*="Placeholder"] { filter: contrast(1.2); }
+
+/* Larger touch targets also spread out tightly packed rows of controls */
+html.lt [class*="gap-1.5"]:has(> button),
+html.lt [class*="gap-2"]:has(> button) { gap: 12px; }

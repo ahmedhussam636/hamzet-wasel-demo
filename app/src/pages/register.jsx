@@ -1,104 +1,79 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
 import { Briefcase, Building2, ChevronLeft, HandHelping, User } from 'lucide-react'
-import { Alert, cardClass } from '@/components/kit'
-import { Button } from '@/components/ui/button'
-import Logo from '@/components/shadcn-studio/logo'
+import { OnboardingFrame } from '@/components/onboarding-widgets'
 import AssociationOnboarding from '@/pages/onboarding-association'
 import CompanyOnboarding from '@/pages/onboarding-company'
 import DisabledUserOnboarding from '@/pages/onboarding-disabled'
 import VolunteerOnboarding from '@/pages/onboarding-volunteer'
-import { cn } from '@/lib/utils'
 
 const PUBLIC_ROLES = [
-  { id: 'disabled_user', label: 'صاحب إعاقة', desc: 'واجهة تتكيف مع احتياجك، وظائف دامجة، وطلبات مساعدة', icon: User },
-  { id: 'volunteer', label: 'متطوع', desc: 'مسار متكامل (9 خطوات): الموقع الجغرافي، التحقق، الهوية، والمقابلة', icon: HandHelping },
-  { id: 'company', label: 'شركة', desc: 'مسار الشركات (5 خطوات): ملف الشركة، الهوية البصرية، ومستندات التحقق', icon: Briefcase },
-  { id: 'association', label: 'جمعية', desc: 'مسار الجمعيات (4 خطوات): ملف الجمعية، مستند الإشهار، والاعتماد في الدليل', icon: Building2 },
+  { id: 'disabled_user', label: 'صاحب إعاقة', desc: 'ابحث عن وظائف مهيأة لاحتياجك، واطلب مساعدة من متطوعين موثقين', steps: 4, icon: User },
+  { id: 'volunteer', label: 'متطوع', desc: 'ساعد أصحاب الإعاقة عن بعد أو ميدانياً بعد التحقق من هويتك', steps: 9, icon: HandHelping },
+  { id: 'company', label: 'شركة', desc: 'انشر وظائفك مع تسهيلات الإتاحة المتوفرة فيها، واستقبل الطلبات', steps: 5, icon: Briefcase },
+  { id: 'association', label: 'جمعية', desc: 'أضف جمعيتك إلى دليل الجمعيات بعد اعتماد مستند الإشهار', steps: 4, icon: Building2 },
 ]
+
+const FLOWS = {
+  disabled_user: DisabledUserOnboarding,
+  volunteer: VolunteerOnboarding,
+  company: CompanyOnboarding,
+  association: AssociationOnboarding,
+}
+
+function RoleRail() {
+  return (
+    <div>
+      <h2 className='text-[20px] font-semibold leading-[1.4] text-[#172B2C]'>حساب جديد</h2>
+      <p className='mt-2 text-[14px] leading-[1.7] text-[#595959]'>
+        همزة وصل تربط أصحاب الإعاقة في مصر بوظائف مهيأة لاحتياجاتهم، وبمتطوعين موثقين يساعدونهم في المهام اليومية.
+      </p>
+      <p className='mt-4 text-[14px] leading-[1.7] text-[#595959]'>
+        تنضم الشركات والجمعيات بعد مراجعة مستنداتها من فريق المنصة.
+      </p>
+      <p className='mt-8 border-t border-[#172B2C]/10 pt-6 text-[14px] leading-[1.7] text-[#172B2C]'>
+        يمكنك تكبير الخط أو تشغيل قارئ الشاشة في أي وقت من زر «الإتاحة» أسفل الصفحة.
+      </p>
+    </div>
+  )
+}
 
 export default function Register() {
   const [activeFlow, setActiveFlow] = useState(null)
-  const [role, setRole] = useState('')
-  const [error, setError] = useState('')
 
-  const startRoleFlow = () => {
-    setError('')
-    if (!role) return setError('اختر نوع الحساب للمتابعة')
-    setActiveFlow(role)
-  }
+  const Flow = activeFlow && FLOWS[activeFlow]
+  if (Flow) return <Flow onBackToRole={() => setActiveFlow(null)} />
 
   return (
-    <div className='flex min-h-screen flex-col items-center justify-center bg-white px-4 py-8 sm:px-6'>
-      <div className='w-full max-w-[700px]'>
-        <div className='mb-6 flex items-center justify-between'>
-          <Logo />
-          <Link to='/login' className='text-[14px] font-medium text-[#174B4E] underline decoration-[#174B4E]/40 underline-offset-4 hover:text-[#237272]'>
-            لديك حساب؟ تسجيل الدخول
-          </Link>
-        </div>
+    <OnboardingFrame rail={<RoleRail />}>
+      <div className='enter'>
+        <h1 className='text-[26px] font-semibold leading-[1.35] text-[#172B2C] sm:text-[30px]'>كيف ستستخدم همزة وصل؟</h1>
+        <p className='mt-2 max-w-[52ch] text-[16px] leading-[1.7] text-[#595959]'>اختر نوع حسابك، ولكل نوع خطوات تسجيل خاصة به.</p>
 
-        <div className={`${cardClass} p-6 sm:p-8`}>
-          {activeFlow === 'disabled_user' && <DisabledUserOnboarding onBackToRole={() => setActiveFlow(null)} />}
-          {activeFlow === 'volunteer' && <VolunteerOnboarding onBackToRole={() => setActiveFlow(null)} />}
-          {activeFlow === 'company' && <CompanyOnboarding onBackToRole={() => setActiveFlow(null)} />}
-          {activeFlow === 'association' && <AssociationOnboarding onBackToRole={() => setActiveFlow(null)} />}
-
-          {activeFlow === null && (
-            <div className='enter'>
-              <div className='grid gap-5'>
-                <div>
-                  <h1 className='text-[22px] font-semibold text-[#172B2C]'>اختر نوع الحساب</h1>
-                  <p className='mt-1 text-[14px] text-[#595959]'>لكل دور مسار تسجيل وتهيئة مخصص يناسب احتياجاته على همزة وصل.</p>
-                </div>
-
-                <div className='grid gap-3.5 sm:grid-cols-2'>
-                  {PUBLIC_ROLES.map(r => {
-                    const Icon = r.icon
-                    const selected = role === r.id
-                    return (
-                      <button
-                        key={r.id}
-                        type='button'
-                        aria-pressed={selected}
-                        onClick={() => { setRole(r.id); setError('') }}
-                        className={cn(
-                          'flex items-start gap-3.5 rounded-xl border p-4 text-start transition-colors',
-                          selected
-                            ? 'border-2 border-[#174B4E] bg-white shadow-xs'
-                            : 'border-[#172B2C]/16 bg-white/75 hover:border-[#174B4E]/45 hover:bg-white',
-                        )}
-                      >
-                        <span
-                          className={cn(
-                            'mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-lg border transition-colors',
-                            selected ? 'border-[#174B4E]/20 bg-[#E3EFEF] text-[#174B4E]' : 'border-[#172B2C]/12 bg-[#F5E8DF4D] text-[#595959]',
-                          )}
-                        >
-                          <Icon className='size-5' strokeWidth={1.7} />
-                        </span>
-                        <span className='min-w-0'>
-                          <span className='block text-[15px] font-semibold text-[#172B2C]'>{r.label}</span>
-                          <span className='mt-1 block text-[13px] leading-relaxed text-[#595959]'>{r.desc}</span>
-                        </span>
-                      </button>
-                    )
-                  })}
-                </div>
-              </div>
-
-              {error && <Alert tone='error' className='mt-4'>{error}</Alert>}
-
-              <div className='mt-8 flex justify-end border-t border-[#172B2C]/12 pt-5'>
-                <Button type='button' onClick={startRoleFlow}>
-                  متابعة
-                  <ChevronLeft className='size-4' />
-                </Button>
-              </div>
-            </div>
-          )}
-        </div>
+        <ul className='mt-8 grid gap-3'>
+          {PUBLIC_ROLES.map(r => {
+            const Icon = r.icon
+            return (
+              <li key={r.id}>
+                <button
+                  type='button'
+                  onClick={() => setActiveFlow(r.id)}
+                  className='group flex min-h-[88px] w-full items-center gap-4 rounded-2xl border border-[#172B2C]/14 bg-white p-4 text-start transition-colors hover:border-[#174B4E]/50 hover:bg-[#F4F9F9] sm:p-5'
+                >
+                  <span className='flex size-11 shrink-0 items-center justify-center rounded-xl bg-[#E3EFEF] text-[#174B4E]'>
+                    <Icon className='size-5' aria-hidden='true' />
+                  </span>
+                  <span className='min-w-0 flex-1'>
+                    <span className='block text-[17px] font-semibold text-[#172B2C]'>{r.label}</span>
+                    <span className='mt-0.5 block text-[14px] leading-[1.6] text-[#595959]'>{r.desc}</span>
+                  </span>
+                  <span className='hidden shrink-0 text-[13px] tabular-nums text-[#595959] sm:block'>{r.steps} خطوات</span>
+                  <ChevronLeft className='size-5 shrink-0 text-[#595959] transition-colors group-hover:text-[#174B4E]' aria-hidden='true' />
+                </button>
+              </li>
+            )
+          })}
+        </ul>
       </div>
-    </div>
+    </OnboardingFrame>
   )
 }
