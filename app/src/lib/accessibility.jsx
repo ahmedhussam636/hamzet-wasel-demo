@@ -163,7 +163,7 @@ export function AccessibilityProvider({ children }) {
             onClick={() => setOpen(o => !o)}
             aria-expanded={open}
             aria-label='إعدادات الإتاحة'
-            className='flex h-11 items-center gap-2 rounded-full bg-primary px-4 text-[14px] font-medium text-white shadow-[0_4px_12px_rgba(23,43,44,0.16)] transition-[transform,background-color] hover:bg-primary/90 active:scale-[0.97]'
+            className='flex h-11 items-center gap-2 rounded-full bg-[#C8401A] px-4 text-[14px] font-medium text-white shadow-[0_4px_12px_rgba(23,43,44,0.16)] transition-[transform,background-color] hover:bg-[#A93514] active:scale-[0.97]'
           >
             <Accessibility className='size-5' aria-hidden='true' />
             <span className='hidden sm:inline'>الإتاحة</span>

@@ -123,7 +123,7 @@ export default function AppShell() {
                   className={({ isActive }) => cn(
                     'flex min-w-[68px] flex-col items-center justify-center gap-0.5 border-b-2 px-2.5 text-[12px] transition-colors',
                     isActive
-                      ? 'border-[#174B4E] font-semibold text-[#174B4E]'
+                      ? 'border-[#E14A22] font-semibold text-[#174B4E]'
                       : 'border-transparent text-[#595959] hover:text-[#172B2C]',
                   )}
                 >
@@ -199,7 +199,7 @@ export default function AppShell() {
                   className='flex min-h-10 items-center justify-between gap-3 rounded-lg px-2 text-[14px] text-[#172B2C] transition-colors hover:bg-white focus-visible:ring-3 focus-visible:ring-[#174B4E]/30'
                 >
                   <span>{l.label}</span>
-                  {l.count != null && <span className={cn('tabular-nums', l.attention && l.count > 0 ? 'font-semibold text-[#8A3F24]' : 'text-[#595959]')}>{l.count}</span>}
+                  {l.count != null && <span className={cn('tabular-nums', l.attention && l.count > 0 ? 'font-semibold text-[#C8401A]' : 'text-[#595959]')}>{l.count}</span>}
                 </NavLink>
               </li>
             ))}
@@ -251,8 +251,8 @@ export default function AppShell() {
               to={item.to}
               onClick={() => setMoreOpen(false)}
               className={({ isActive }) => cn(
-                'flex flex-1 flex-col items-center justify-center gap-0.5 text-[11px] transition-colors',
-                isActive ? 'font-semibold text-[#174B4E]' : 'text-[#595959]',
+                'flex flex-1 flex-col items-center justify-center gap-0.5 border-t-2 text-[11px] transition-colors',
+                isActive ? 'border-[#E14A22] font-semibold text-[#174B4E]' : 'border-transparent text-[#595959]',
               )}
             >
               <Icon className='size-[18px]' strokeWidth={1.75} />

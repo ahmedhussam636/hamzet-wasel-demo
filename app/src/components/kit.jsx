@@ -13,7 +13,7 @@ export const panelClass = 'rounded-2xl bg-[#FAF6F2]'
 export function MatchScore({ score, size = 54 }) {
   const r = (size - 6) / 2
   const c = 2 * Math.PI * r
-  const stroke = score >= 75 ? '#174B4E' : score >= 45 ? '#237272' : '#8A3F24'
+  const stroke = score >= 75 ? '#174B4E' : score >= 45 ? '#237272' : '#E14A22'
   return (
     <div className='flex flex-col items-center gap-0.5' role='img' aria-label={`نسبة التوافق ${score}٪`}>
       <div className='relative rounded-full bg-white' style={{ width: size, height: size }}>
@@ -69,9 +69,9 @@ export function Tag({ tone = 'plain', children }) {
   const tones = {
     plain: 'bg-white text-[#172B2C] border-[#172B2C]/16',
     ok: 'bg-[#E3EFEF] text-[#174B4E] border-[#237272]/25',
-    warn: 'bg-[#F9EAE5] text-[#8A3F24] border-[#B6734A]/30',
+    warn: 'bg-[#FDEDE7] text-[#C8401A] border-[#E14A22]/35',
     info: 'bg-[#E5F2F2] text-[#237272] border-[#237272]/25',
-    attention: 'bg-[#F9EAE5] text-[#8A3F24] border-[#8A3F24]/25',
+    attention: 'bg-[#FDEDE7] text-[#C8401A] border-[#E14A22]/35',
     danger: 'bg-[#D93E39]/8 text-[#D93E39] border-[#D93E39]/30',
   }
   return <span className={cn('inline-flex items-center rounded-md border px-2.5 py-0.5 text-[13px] font-medium', tones[tone])}>{children}</span>

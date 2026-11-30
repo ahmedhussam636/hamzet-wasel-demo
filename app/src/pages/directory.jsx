@@ -16,7 +16,7 @@ function TypeLabel({ type }) {
 function InquiryStatus({ replied, waitingLabel, attention }) {
   if (replied) return <span className='text-[13px] font-medium text-[#174B4E]'>تم الرد</span>
   return (
-    <span className={cn('inline-flex items-center rounded-md px-2 py-0.5 text-[13px] font-medium', attention ? 'bg-[#F9EAE5] text-[#8A3F24]' : 'bg-[#172B2C]/5 text-[#595959]')}>
+    <span className={cn('inline-flex items-center rounded-md px-2 py-0.5 text-[13px] font-medium', attention ? 'bg-[#FDEDE7] text-[#C8401A]' : 'bg-[#172B2C]/5 text-[#595959]')}>
       {waitingLabel}
     </span>
   )
@@ -197,7 +197,7 @@ export function AssociationDashboard() {
       <PageHeader
         title={org.name}
         description={
-          <span className={cn('flex items-center gap-2', !approved && 'text-[#8A3F24]')}>
+          <span className={cn('flex items-center gap-2', !approved && 'text-[#C8401A]')}>
             {approved
               ? <BadgeCheck className='size-4 shrink-0 text-[#174B4E]' strokeWidth={1.75} />
               : <Clock className='size-4 shrink-0' strokeWidth={1.75} />}

@@ -82,7 +82,7 @@ export default function Conversation() {
             </Button>
           </form>
           <p className='mt-2.5 flex items-start gap-2 text-[13px] leading-[1.6] text-[#595959]'>
-            <Lock className='mt-0.5 size-3.5 shrink-0 text-[#8A3F24]' aria-hidden='true' />
+            <Lock className='mt-0.5 size-3.5 shrink-0 text-[#C8401A]' aria-hidden='true' />
             لا تشارك رقم هاتفك أو عنوانك الدقيق في المحادثة
           </p>
         </div>

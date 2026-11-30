@@ -23,13 +23,13 @@ export function Alert({ tone = 'info', variant = 'soft', title, children, action
   const soft = {
     info: { box: 'bg-[#E5F2F2] border-[#237272]/35 text-[#172B2C]', icon: Info, iconColor: 'text-[#237272]' },
     success: { box: 'bg-[#E3EFEF] border-[#174B4E]/35 text-[#172B2C]', icon: CheckCircle2, iconColor: 'text-[#174B4E]' },
-    warning: { box: 'bg-[#F9EAE5] border-[#8A3F24]/30 text-[#172B2C]', icon: AlertTriangle, iconColor: 'text-[#8A3F24]' },
+    warning: { box: 'bg-[#FDEDE7] border-[#C8401A]/30 text-[#172B2C]', icon: AlertTriangle, iconColor: 'text-[#C8401A]' },
     error: { box: 'bg-[#D93E39]/10 border-[#D93E39]/40 text-[#D93E39]', icon: XCircle, iconColor: 'text-[#D93E39]' },
   }
   const filled = {
     info: { box: 'bg-[#237272] border-[#237272] text-white', icon: Info, iconColor: 'text-white' },
     success: { box: 'bg-[#174B4E] border-[#174B4E] text-white', icon: CheckCircle2, iconColor: 'text-white' },
-    warning: { box: 'bg-[#B6734A] border-[#B6734A] text-white', icon: AlertTriangle, iconColor: 'text-white' },
+    warning: { box: 'bg-[#C8401A] border-[#C8401A] text-white', icon: AlertTriangle, iconColor: 'text-white' },
     error: { box: 'bg-[#D93E39] border-[#D93E39] text-white', icon: XCircle, iconColor: 'text-white' },
   }
   const cfg = (variant === 'filled' ? filled : soft)[tone] || soft.info
@@ -190,7 +190,7 @@ export function Stepper({ value, min = 0, max = 100, step = 1, onChange, label, 
 // 7. ProgressBar (Progress Bar.png) — rounded track with tabular percentage label
 export function ProgressBar({ value = 0, label, tone = 'primary', className }) {
   const pct = Math.max(0, Math.min(100, Math.round(value)))
-  const bar = tone === 'copper' ? 'bg-[#B6734A]' : tone === 'error' ? 'bg-[#D93E39]' : 'bg-[#174B4E]'
+  const bar = tone === 'copper' ? 'bg-[#E14A22]' : tone === 'error' ? 'bg-[#D93E39]' : 'bg-[#174B4E]'
   return (
     <div className={cn('grid gap-1.5', className)}>
       {label && (

@@ -110,7 +110,7 @@ function NewRequest() {
       />
 
       <p className='flex items-start gap-2 text-[14px] leading-[1.6] text-[#595959]'>
-        <Lock className='mt-1 size-4 shrink-0 text-[#8A3F24]' aria-hidden='true' />
+        <Lock className='mt-1 size-4 shrink-0 text-[#C8401A]' aria-hidden='true' />
         لا يظهر للمتطوعين رقم هاتفك أو عنوانك الدقيق، بل المنطقة التقريبية فقط
       </p>
       <Button type='submit' size='lg' className='w-full'>نشر الطلب</Button>
@@ -283,7 +283,7 @@ function RequestCard({ request: r }) {
             <button
               type='button'
               onClick={() => setReportOpen(true)}
-              className='inline-flex min-h-10 items-center rounded-lg text-[14px] font-medium text-[#8A3F24] underline underline-offset-4 hover:text-[#D93E39] focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#174B4E]/30'
+              className='inline-flex min-h-10 items-center rounded-lg text-[14px] font-medium text-[#C8401A] underline underline-offset-4 hover:text-[#D93E39] focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#174B4E]/30'
             >
               الإبلاغ عن مشكلة سلامة
             </button>

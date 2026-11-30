@@ -78,7 +78,7 @@ export default function SeekerApplications() {
               )}
 
               <p className='flex items-start gap-2 border-t border-[#172B2C]/10 pt-4 text-[14px] leading-[1.7] text-[#595959]'>
-                <Lock className='mt-1 size-4 shrink-0 text-[#8A3F24]' aria-hidden='true' />
+                <Lock className='mt-1 size-4 shrink-0 text-[#C8401A]' aria-hidden='true' />
                 <span>
                   {a.voluntarily_shared_needs
                     ? <>شاركت مع الشركة طوعاً: <span className='text-[#172B2C]'>{a.voluntarily_shared_needs}</span></>

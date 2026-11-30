@@ -230,7 +230,7 @@ export function InteractiveLocationMap({ pin, onChange, radiusKm = 5, areaLabel 
             className='absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#174B4E]/45 bg-[#174B4E]/15'
             style={{ width: circlePx, height: circlePx }}
           />
-          <span className='relative flex size-8 items-center justify-center rounded-full bg-[#8A3F24] text-white shadow-md ring-2 ring-white'>
+          <span className='relative flex size-8 items-center justify-center rounded-full bg-[#E14A22] text-white shadow-md ring-2 ring-white'>
             <MapPin className='size-4' />
           </span>
         </div>

@@ -26,7 +26,7 @@ const queueRow = 'flex flex-wrap items-center justify-between gap-x-6 gap-y-4 px
 const actionBtn = 'h-10 px-4 text-[14px]'
 
 function Waiting({ children }) {
-  return <span className='inline-flex items-center rounded-md bg-[#F9EAE5] px-2 py-0.5 text-[13px] font-medium text-[#8A3F24]'>{children}</span>
+  return <span className='inline-flex items-center rounded-md bg-[#FDEDE7] px-2 py-0.5 text-[13px] font-medium text-[#C8401A]'>{children}</span>
 }
 
 export default function AdminDashboard() {
@@ -123,7 +123,7 @@ export default function AdminDashboard() {
                   <span className='truncate text-[15px] text-[#172B2C]'>{o.name}</span>
                   <span className='hidden text-[14px] text-[#595959] sm:block'>{o.organization_type === 'company' ? 'شركة' : 'جمعية'}</span>
                   <span className='hidden text-[14px] text-[#595959] sm:block'>{o.city}</span>
-                  <span className={cn('text-[14px]', o.approval_status === 'rejected' ? 'text-[#8A3F24]' : 'text-[#174B4E]')}>
+                  <span className={cn('text-[14px]', o.approval_status === 'rejected' ? 'text-[#C8401A]' : 'text-[#174B4E]')}>
                     {o.approval_status === 'approved' ? 'معتمدة' : 'مرفوضة'}
                   </span>
                 </li>
@@ -149,7 +149,7 @@ export default function AdminDashboard() {
                     </div>
                     <p className='text-[14px] text-[#595959]'>
                       يتطوع في {v.service_area}،{' '}
-                      <span className={v.training_passed ? 'text-[#174B4E]' : 'font-medium text-[#8A3F24]'}>
+                      <span className={v.training_passed ? 'text-[#174B4E]' : 'font-medium text-[#C8401A]'}>
                         {v.training_passed ? 'اجتاز الاختبار التوعوي' : 'لم يكمل الاختبار التوعوي'}
                       </span>
                     </p>

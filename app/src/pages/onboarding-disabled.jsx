@@ -302,7 +302,7 @@ export default function DisabledUserOnboarding({ onBackToRole }) {
                 label='أفضّل إبقاء العرض القياسي وضبطه بنفسي من زر «الإتاحة»'
               />
               <p className='flex items-start gap-2 text-[14px] leading-[1.6] text-[#595959]'>
-                <Lock className='mt-0.5 size-4 shrink-0 text-[#8A3F24]' aria-hidden='true' />
+                <Lock className='mt-0.5 size-4 shrink-0 text-[#C8401A]' aria-hidden='true' />
                 احتياجاتك لا تظهر لأي شركة إلا إذا اخترت مشاركتها عند التقديم على وظيفة.
               </p>
             </div>
@@ -355,7 +355,7 @@ export default function DisabledUserOnboarding({ onBackToRole }) {
 
             <section aria-labelledby='privacy-title' className='grid gap-4 rounded-2xl bg-[#FAF6F2] p-5'>
               <h2 id='privacy-title' className='flex items-center gap-2 text-[15px] font-semibold text-[#172B2C]'>
-                <Lock className='size-4 text-[#8A3F24]' aria-hidden='true' />
+                <Lock className='size-4 text-[#C8401A]' aria-hidden='true' />
                 الخصوصية
               </h2>
               <Checkbox

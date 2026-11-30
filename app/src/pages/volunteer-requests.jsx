@@ -49,7 +49,7 @@ export default function VolunteerRequests() {
     <div className='grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_280px]'>
       <aside className={`${cardClass} order-last p-5 lg:sticky lg:top-22`} aria-labelledby='vol-profile-title'>
         <h2 id='vol-profile-title' className='text-[17px] font-semibold text-[#172B2C]'>ملفك التطوعي</h2>
-        <p className={cn('mt-1.5 flex items-center gap-2 text-[14px] font-medium', verified ? 'text-[#174B4E]' : 'text-[#8A3F24]')}>
+        <p className={cn('mt-1.5 flex items-center gap-2 text-[14px] font-medium', verified ? 'text-[#174B4E]' : 'text-[#C8401A]')}>
           {verified ? <BadgeCheck className='size-4' strokeWidth={1.75} aria-hidden='true' /> : <Clock className='size-4' strokeWidth={1.75} aria-hidden='true' />}
           {verified ? 'هوية موثقة' : 'التوثيق قيد المراجعة'}
         </p>

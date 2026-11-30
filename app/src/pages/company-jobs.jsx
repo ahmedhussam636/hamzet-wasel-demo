@@ -24,7 +24,7 @@ export default function CompanyJobs() {
       <PageHeader
         title={org.name}
         description={
-          <span className={cn('flex items-center gap-2', !approved && 'text-[#8A3F24]')}>
+          <span className={cn('flex items-center gap-2', !approved && 'text-[#C8401A]')}>
             {approved
               ? <BadgeCheck className='size-4 shrink-0 text-[#174B4E]' strokeWidth={1.75} />
               : <Clock className='size-4 shrink-0' strokeWidth={1.75} />}

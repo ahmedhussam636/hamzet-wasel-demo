@@ -162,7 +162,7 @@ export function OrganizationSection({ org }) {
       title={isCompany ? 'ملف الشركة' : 'ملف الجمعية'}
       purpose={isCompany ? 'يظهر للباحثين عن عمل مع كل وظيفة تنشرها' : 'يظهر للمستفيدين في دليل الجمعيات'}
     >
-      <p className={cn('text-[14px]', org.approval_status === 'approved' ? 'text-[#174B4E]' : 'text-[#8A3F24]')}>حالة الحساب: {status}</p>
+      <p className={cn('text-[14px]', org.approval_status === 'approved' ? 'text-[#174B4E]' : 'text-[#C8401A]')}>حالة الحساب: {status}</p>
 
       <div className='grid gap-5 sm:grid-cols-2'>
         <div className='grid gap-2'>

@@ -403,7 +403,7 @@ function FitList({ match }) {
           </li>
         ))}
         {match.missing.map(id => (
-          <li key={`m-${id}`} className='flex items-center gap-1.5 text-[#8A3F24]'>
+          <li key={`m-${id}`} className='flex items-center gap-1.5 text-[#C8401A]'>
             <Minus className='size-4 shrink-0' aria-hidden='true' />
             <span className='sr-only'>غير متوفر: </span>{accName(id)}
           </li>
@@ -587,7 +587,7 @@ function ApplyForm({ job, profile, onDone }) {
           <textarea rows={2} aria-label='الاحتياجات التي تشاركها' placeholder={`مثال: أحتاج ${needsHint}`} value={needs} onChange={e => setNeeds(e.target.value)} className={cn(fieldClass, 'leading-[1.7]')} />
         )}
         <p className='flex items-start gap-2 text-[14px] leading-[1.6] text-[#595959]'>
-          <Lock className='mt-0.5 size-4 shrink-0 text-[#8A3F24]' aria-hidden='true' />
+          <Lock className='mt-0.5 size-4 shrink-0 text-[#C8401A]' aria-hidden='true' />
           {share
             ? 'ترى الشركة هذا النص فقط، ولا تظهر لها بيانات الإعاقة المسجلة في ملفك.'
             : 'لن تظهر للشركة أي بيانات عن احتياجاتك ما لم تختر مشاركتها.'}

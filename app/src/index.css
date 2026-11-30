@@ -8,8 +8,8 @@
 :root {
   --color-primary: #174B4E;
   --color-primary-hover: #237272;
-  --color-secondary: #8A3F24;
-  --color-accent-warm: #B6734A;
+  --color-secondary: #C8401A;
+  --color-accent-warm: #E14A22;
   --color-bg-page: #FFFFFF;
   --color-bg-card: #F5E8DF4D;
   --color-bg-warm: #F5E8DF4D;
@@ -18,18 +18,18 @@
   --color-text-muted: #595959;
   --color-error: #D93E39;
   --color-mint-soft: #E3EFEF;
-  --color-peach-soft: #F9EAE5;
+  --color-peach-soft: #FDEDE7;
   --color-sky-soft: #E5F2F2;
 }
 
 @theme {
-  --color-terracotta: #8A3F24;
-  --color-terracotta-ink: #8A3F24;
-  --color-copper: #B6734A;
+  --color-terracotta: #C8401A;
+  --color-terracotta-ink: #C8401A;
+  --color-copper: #E14A22;
   --color-teal-mid: #237272;
   --color-warm: #F5E8DF4D;
   --color-mint: #E3EFEF;
-  --color-peach: #F9EAE5;
+  --color-peach: #FDEDE7;
   --color-sky: #E5F2F2;
   --color-line: #172B2C24;
   --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -72,7 +72,7 @@
   --popover-foreground: #172B2C;
   --primary: #174B4E;
   --primary-foreground: #FFFFFF;
-  --secondary: #8A3F24;
+  --secondary: #C8401A;
   --secondary-foreground: #FFFFFF;
   --muted: #F5E8DF4D;
   --muted-foreground: #595959;
@@ -110,7 +110,7 @@
     background: #FFFFFF;
   }
   ::-webkit-scrollbar-thumb {
-    background: #B6734A80;
+    background: #172B2C40;
     border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
