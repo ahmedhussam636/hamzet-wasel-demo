@@ -1,16 +1,18 @@
 import { useState } from 'react'
-import { Briefcase, Building2, ChevronLeft, HandHelping, User } from 'lucide-react'
+import { Briefcase, Building2, ChevronLeft, HandHelping, Store, User } from 'lucide-react'
 import { OnboardingFrame } from '@/components/onboarding-widgets'
 import AssociationOnboarding from '@/pages/onboarding-association'
 import CompanyOnboarding from '@/pages/onboarding-company'
 import DisabledUserOnboarding from '@/pages/onboarding-disabled'
 import VolunteerOnboarding from '@/pages/onboarding-volunteer'
+import ApiRegisterFlow from '@/pages/onboarding-api-register'
 
 const PUBLIC_ROLES = [
-  { id: 'disabled_user', label: 'صاحب إعاقة', desc: 'ابحث عن وظائف مهيأة لاحتياجك، واطلب مساعدة من متطوعين موثقين', steps: 4, icon: User },
+  { id: 'disabled_user', label: 'صاحب إعاقة', desc: 'ابحث عن وظائف مهيأة لاحتياجك، واطلب مساعدة من متطوعين موثقين', steps: 5, icon: User },
   { id: 'volunteer', label: 'متطوع', desc: 'ساعد أصحاب الإعاقة عن بعد أو ميدانياً بعد التحقق من هويتك', steps: 9, icon: HandHelping },
-  { id: 'company', label: 'شركة', desc: 'انشر وظائفك مع تسهيلات الإتاحة المتوفرة فيها، واستقبل الطلبات', steps: 5, icon: Briefcase },
-  { id: 'association', label: 'جمعية', desc: 'أضف جمعيتك إلى دليل الجمعيات بعد اعتماد مستند الإشهار', steps: 4, icon: Building2 },
+  { id: 'company', label: 'شركة', desc: 'انشر وظائفك مع تسهيلات الإتاحة المتوفرة فيها، واستقبل الطلبات', steps: 6, icon: Briefcase },
+  { id: 'association', label: 'جمعية', desc: 'أضف جمعيتك إلى دليل الجمعيات بعد اعتماد مستند الإشهار', steps: 5, icon: Building2 },
+  { id: 'shop', label: 'متجر', desc: 'اعرض منتجاتك وأدواتك المساعدة وتواصل مع العملاء مباشرة', steps: 2, icon: Store },
 ]
 
 const FLOWS = {
@@ -28,7 +30,7 @@ function RoleRail() {
         همزة وصل تربط أصحاب الإعاقة في مصر بوظائف مهيأة لاحتياجاتهم، وبمتطوعين موثقين يساعدونهم في المهام اليومية.
       </p>
       <p className='mt-4 text-[14px] leading-[1.7] text-[#595959]'>
-        تنضم الشركات والجمعيات بعد مراجعة مستنداتها من فريق المنصة.
+        تنضم الشركات والجمعيات والمتاجر بعد مراجعة مستنداتها من فريق المنصة.
       </p>
       <p className='mt-8 border-t border-[#172B2C]/10 pt-6 text-[14px] leading-[1.7] text-[#172B2C]'>
         يمكنك تكبير الخط أو تشغيل قارئ الشاشة في أي وقت من زر «الإتاحة» أسفل الصفحة.
@@ -40,6 +42,9 @@ function RoleRail() {
 export default function Register() {
   const [activeFlow, setActiveFlow] = useState(null)
 
+  if (activeFlow === 'shop') {
+    return <ApiRegisterFlow role='shop' onBackToRole={() => setActiveFlow(null)} />
+  }
   const Flow = activeFlow && FLOWS[activeFlow]
   if (Flow) return <Flow onBackToRole={() => setActiveFlow(null)} />
 

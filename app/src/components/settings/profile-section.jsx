@@ -1,0 +1,95 @@
+import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { Alert, Chip, fieldClass } from '@/components/kit'
+import { useToast } from '@/components/toast'
+import { Button } from '@/components/ui/button'
+import { me as meApi, profile as profileApi } from '@/lib/api/endpoints'
+import { errorMessage } from '@/lib/api/client'
+import { HOME } from '@/lib/routes'
+import { useStore } from '@/lib/store'
+import { cn } from '@/lib/utils'
+import { SectionActions, SettingsSection } from './settings-section'
+import { SkillsEditor } from './skills-editor'
+import { hintClass, legendClass, toggle } from './utils'
+
+const BIO_MAX = 300
+
+// Bio, interests and skills (people, not organizations). Rendered once lookups are ready.
+export function ProfileSection({ lookups }) {
+  const navigate = useNavigate()
+  const { me, patchMe, refreshMe } = useStore()
+  const { toast } = useToast()
+  const [bio, setBio] = useState(me.bio || '')
+  const [interests, setInterests] = useState(() => lookups.interestIds(me.interests))
+  const [skills, setSkills] = useState(() => lookups.skillIds(me.skills))
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+
+  const save = async e => {
+    e.preventDefault()
+    if (busy) return
+    setBusy(true); setError('')
+    try {
+      await meApi.patchSettings({ bio: bio.trim() })
+      await Promise.all([profileApi.setInterests(interests), profileApi.setSkills(skills)])
+      patchMe({
+        bio: bio.trim(),
+        interests: interests.map(id => lookups.interest_fields.find(f => f.id === id)?.name).filter(Boolean),
+        skills: skills.map(lookups.skillName),
+      })
+      refreshMe().catch(() => {})
+      toast('تم حفظ الملف الشخصي')
+    } catch (err) {
+      setError(errorMessage(err))
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <SettingsSection
+      as='form'
+      id='profile'
+      onSubmit={save}
+      title='الملف الشخصي'
+      purpose='نبذة قصيرة عنك والمجالات التي تهمك ومهاراتك، ونعتمد عليها في ترشيح ما يناسبك'
+    >
+      <div className='grid gap-2'>
+        <div className='flex items-baseline justify-between gap-3'>
+          <label htmlFor='acc-bio' className={legendClass}>نبذة عنك</label>
+          <span className='text-[13px] tabular-nums text-[#595959]'>{bio.length} من {BIO_MAX}</span>
+        </div>
+        <textarea
+          id='acc-bio'
+          rows={4}
+          maxLength={BIO_MAX}
+          value={bio}
+          onChange={e => setBio(e.target.value)}
+          placeholder='اكتب في سطرين من أنت وما الذي تبحث عنه على همزة وصل'
+          className={cn(fieldClass, 'leading-[1.7]')}
+        />
+      </div>
+
+      <fieldset>
+        <legend className={legendClass}>المجالات التي تهمك</legend>
+        <p className={hintClass}>اختر مجالاً واحداً أو أكثر لنعرض لك الفرص المناسبة.</p>
+        <div className='mt-3 flex flex-wrap gap-2'>
+          {lookups.interest_fields.filter(f => f.id != null).map(f => (
+            <Chip key={f.id} pressed={interests.includes(f.id)} onClick={() => setInterests(toggle(interests, f.id))}>{f.name}</Chip>
+          ))}
+        </div>
+      </fieldset>
+
+      <SkillsEditor lookups={lookups} value={skills} onChange={setSkills} />
+
+      {error && <Alert tone='error'>{error}</Alert>}
+
+      <SectionActions>
+        <Button type='submit' size='lg' loading={busy}>حفظ الملف الشخصي</Button>
+        <Button type='button' variant='ghost' size='lg' onClick={() => navigate(HOME[me.role] || '/')}>
+          الانتقال إلى الرئيسية
+        </Button>
+      </SectionActions>
+    </SettingsSection>
+  )
+}

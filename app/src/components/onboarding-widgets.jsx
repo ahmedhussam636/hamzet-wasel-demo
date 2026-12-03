@@ -100,16 +100,23 @@ export function WizardFrame({ steps, current, title, intro, children }) {
 }
 
 // 2. File / Image Upload Field with live preview
-export function FileUploadField({ id, label, hint, accept = 'image/*', value, onChange, optional = false, isImage = true }) {
+// value: { name, preview, file } — file is the picked File, kept so it can be uploaded later
+export function FileUploadField({ id, label, hint, accept = 'image/*', value, onChange, optional = false, isImage = true, maxSizeMb = 10, onError }) {
   const handleFile = e => {
     const file = e.target.files?.[0]
+    e.target.value = ''
     if (!file) return
+    if (file.size > maxSizeMb * 1024 * 1024) {
+      onError?.(`حجم الملف أكبر من ${maxSizeMb} ميجابايت. اختر ملفاً أصغر`)
+      return
+    }
     if (isImage && file.type.startsWith('image/')) {
       const reader = new FileReader()
-      reader.onload = () => onChange({ name: file.name, preview: reader.result })
+      reader.onload = () => onChange({ name: file.name, preview: reader.result, file })
+      reader.onerror = () => onError?.('تعذرت قراءة الملف، جرّب ملفاً آخر')
       reader.readAsDataURL(file)
     } else {
-      onChange({ name: file.name, preview: null })
+      onChange({ name: file.name, preview: null, file })
     }
   }
 

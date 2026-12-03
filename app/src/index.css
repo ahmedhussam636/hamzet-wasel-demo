@@ -177,3 +177,9 @@ html.hc img[src*="Placeholder"] { filter: contrast(1.2); }
 /* Larger touch targets also spread out tightly packed rows of controls */
 html.lt [class*="gap-1.5"]:has(> button),
 html.lt [class*="gap-2"]:has(> button) { gap: 12px; }
+
+@keyframes hw-upload-bar {
+  0% { transform: translateX(120%); }
+  50% { transform: translateX(-20%); }
+  100% { transform: translateX(-160%); }
+}

@@ -1,5 +1,7 @@
+import { useState } from 'react'
 import { Check, Minus } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { safeUrl } from '@/lib/api/client'
 
 export { Alert, Checkbox, Loader, Pagination, PopUp, ProgressBar, Radio, Stepper, Toggle } from './ds'
 
@@ -95,9 +97,20 @@ export function Empty({ children }) {
 
 // The person's photo when they added one, otherwise their initial on a soft teal disc
 export function UserAvatar({ user, size = 48, className }) {
+  const [failedSrc, setFailedSrc] = useState(null)
   const style = { width: size, height: size }
-  if (user?.avatar) {
-    return <img src={user.avatar} alt='' aria-hidden='true' style={style} className={cn('shrink-0 rounded-full object-cover', className)} />
+  const src = safeUrl(user?.avatar)
+  if (src && failedSrc !== src) {
+    return (
+      <img
+        src={src}
+        alt=''
+        aria-hidden='true'
+        style={style}
+        onError={() => setFailedSrc(src)}
+        className={cn('shrink-0 rounded-full object-cover', className)}
+      />
+    )
   }
   return (
     <span aria-hidden='true' style={{ ...style, fontSize: Math.round(size * 0.38) }} className={cn('flex shrink-0 items-center justify-center rounded-full bg-[#E3EFEF] font-semibold text-[#174B4E]', className)}>

@@ -50,7 +50,10 @@ function getReadableLabel(el) {
 
 export function AccessibilityProvider({ children }) {
   const [prefs, setPrefs] = useState(() => {
-    try { return { ...DEFAULT_PREFS, ...JSON.parse(localStorage.getItem(KEY)) } } catch { return DEFAULT_PREFS }
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY))
+      return saved && typeof saved === 'object' ? { ...DEFAULT_PREFS, ...saved, need_types: [] } : DEFAULT_PREFS
+    } catch { return DEFAULT_PREFS }
   })
   const [open, setOpen] = useState(false)
   // Inside the signed-in app the top bar carries its own screen reader toggle
@@ -72,7 +75,9 @@ export function AccessibilityProvider({ children }) {
   const resolved = resolvePreset(prefs.need_types, prefs.manual_overrides)
 
   useEffect(() => {
-    localStorage.setItem(KEY, JSON.stringify(prefs))
+    // Disability types are sensitive: only the resulting display settings are kept on the device
+    const stored = { ...prefs, need_types: [], manual_overrides: resolvePreset(prefs.need_types, prefs.manual_overrides) }
+    try { localStorage.setItem(KEY, JSON.stringify(stored)) } catch { /* storage full or blocked */ }
     const root = document.documentElement
     // The design uses fixed pixel sizes, so text size is applied by scaling the whole app
     const app = document.getElementById('root')
