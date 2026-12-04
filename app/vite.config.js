@@ -16,7 +16,7 @@ function securityHeaders(env) {
     "default-src 'self'",
     `script-src 'self' ${google}/gsi/client`,
     `style-src 'self' 'unsafe-inline' ${google}/gsi/style`,
-    `connect-src 'self' ${apiOrigin} ${google}/gsi/`.replace(/\s+/g, ' '),
+    `connect-src 'self' ${apiOrigin} ${google}/gsi/ https://nominatim.openstreetmap.org`.replace(/\s+/g, ' '),
     "img-src 'self' data: blob: https:",
     `media-src 'self' blob: ${apiOrigin} https:`.replace(/\s+/g, ' '),
     "font-src 'self' data:",
