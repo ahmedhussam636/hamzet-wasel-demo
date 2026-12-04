@@ -28,8 +28,8 @@ export function ApplicantList({ jobId }) {
   const count = state.data?.length
   return (
     <div className='grid gap-3'>
-      <h3 className='text-[17px] font-semibold text-[#172B2C]'>
-        المتقدمون {count !== undefined && <span className='font-normal tabular-nums text-[#595959]'>({count})</span>}
+      <h3 className='text-[17px] font-semibold text-ink'>
+        المتقدمون {count !== undefined && <span className='font-normal tabular-nums text-ink-muted'>({count})</span>}
       </h3>
       <AsyncState state={state} loadingLabel='جارٍ تحميل المتقدمين' empty='لا يوجد متقدمون لهذه الوظيفة بعد، وستظهر الطلبات هنا فور وصولها'>
         {apps => (

@@ -25,7 +25,7 @@ function PopoverPopup({
         <PopoverPrimitive.Popup
           data-slot='popover-popup'
           className={cn(
-            'rounded-2xl border border-[#172B2C]/14 bg-white p-3 text-[#172B2C] shadow-[0_12px_32px_rgba(23,43,44,0.14)] transition-[opacity,transform] duration-150 outline-none',
+            'rounded-2xl border border-ink/14 bg-surface p-3 text-ink shadow-[0_12px_32px_rgba(23,43,44,0.14)] transition-[opacity,transform] duration-150 outline-none',
             'data-[starting-style]:scale-95 data-[starting-style]:opacity-0',
             'data-[ending-style]:scale-95 data-[ending-style]:opacity-0',
             className,

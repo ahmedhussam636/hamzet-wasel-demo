@@ -1,10 +1,10 @@
 import { useState } from 'react'
-import { Field, FieldDescription, FieldLabel } from '@/components/ui/field'
+import { Field, FieldLabel } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { NativeSelect } from '@/components/ui/native-select'
-import { PasswordInput } from '@/components/ui/password-input'
-import { MIN_PASSWORD } from '@/lib/api/normalize'
+import { NewPasswordInput, PasswordInput } from '@/components/ui/password-input'
 import { headingClass, introClass, labelClass } from './utils'
+import { PhoneField } from '@/components/ui/phone-field'
 
 export function StepAccount({ form, set, cities }) {
   const [showPass, setShowPass] = useState(false)
@@ -40,15 +40,14 @@ export function StepAccount({ form, set, cities }) {
           </Field>
           <Field>
             <FieldLabel htmlFor='du-phone' className={labelClass}>رقم الهاتف (مصر)</FieldLabel>
-            <Input id='du-phone' size='lg' type='tel' autoComplete='tel' dir='ltr' maxLength={16} {...bind('phone')} placeholder='01xxxxxxxxx' className='text-end' />
+            <PhoneField id='du-phone' value={bind('phone').value} onChange={phone => bind('phone').onChange({ target: { value: phone } })} />
           </Field>
         </div>
 
         <div className='grid gap-5 sm:grid-cols-2'>
           <Field>
             <FieldLabel htmlFor='du-pass' className={labelClass}>كلمة المرور</FieldLabel>
-            <PasswordInput id='du-pass' size='lg' shown={showPass} onShownChange={setShowPass} autoComplete='new-password' {...bind('password')} />
-            <FieldDescription>{MIN_PASSWORD} أحرف على الأقل</FieldDescription>
+            <NewPasswordInput id='du-pass' size='lg' shown={showPass} onShownChange={setShowPass} autoComplete='new-password' {...bind('password')} />
           </Field>
           <Field className='justify-start'>
             <FieldLabel htmlFor='du-pass2' className={labelClass}>تأكيد كلمة المرور</FieldLabel>

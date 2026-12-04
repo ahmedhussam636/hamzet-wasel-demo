@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import { Checkbox } from '@/components/kit'
 import { Field, FieldError, FieldLabel } from '@/components/ui/field'
-import { PasswordInput } from '@/components/ui/password-input'
-import { MIN_PASSWORD } from '@/lib/api/normalize'
+import { NewPasswordInput, PasswordInput } from '@/components/ui/password-input'
 import { StepHeading } from './step-heading'
 import { TextField } from './text-field'
+import { PhoneField } from '@/components/ui/phone-field'
 
 // Step 1: name, phone, email, password. errors = server field errors keyed in lower case.
 export function StepAccount({ form, set, errors = {} }) {
@@ -17,7 +17,7 @@ export function StepAccount({ form, set, errors = {} }) {
 
       <div className='grid gap-4 sm:grid-cols-2'>
         <TextField id='v-name' label='الاسم الكامل' autoComplete='name' maxLength={100} value={form.fullName} error={errors.name || errors.fullname || errors.displayname} onChange={e => set({ fullName: e.target.value })} placeholder='الاسم كما في البطاقة' />
-        <TextField id='v-phone' label='رقم الهاتف' type='tel' ltr autoComplete='tel' inputMode='tel' maxLength={16} value={form.phone} error={errors.phone} onChange={e => set({ phone: e.target.value.replace(/[^\d+٠-٩]/g, '') })} placeholder='01xxxxxxxxx' />
+        <PhoneField id='v-phone' label='رقم الهاتف' value={form.phone} error={errors.phone} onChange={phone => set({ phone })} />
       </div>
 
       <TextField id='v-email' label='البريد الإلكتروني' type='email' ltr autoComplete='email' maxLength={254} value={form.email} error={errors.email} onChange={e => set({ email: e.target.value })} placeholder='name@domain.com' />
@@ -25,15 +25,14 @@ export function StepAccount({ form, set, errors = {} }) {
       <div className='grid gap-4 sm:grid-cols-2'>
         <Field invalid={!!errors.password} className='gap-1.5'>
           <FieldLabel htmlFor='v-pass' className='text-[15px] font-medium'>كلمة المرور</FieldLabel>
-          <PasswordInput
+          <NewPasswordInput
             id='v-pass'
-            size='lg'
             shown={showPass}
             onShownChange={setShowPass}
             autoComplete='new-password'
             value={form.password}
             onChange={e => set({ password: e.target.value })}
-            placeholder={`${MIN_PASSWORD} أحرف على الأقل`}
+            aria-invalid={errors.password ? true : undefined}
           />
           <FieldError match={!!errors.password}>{errors.password}</FieldError>
         </Field>
@@ -55,7 +54,7 @@ export function StepAccount({ form, set, errors = {} }) {
       </div>
 
       <Checkbox id='v-terms' checked={form.agreedTerms} invalid={!!termsError} onChange={v => set({ agreedTerms: v })} label='أوافق على شروط الاستخدام وسياسة الخصوصية' />
-      {termsError && <p className='text-[13px] text-[#D93E39]'>{termsError}</p>}
+      {termsError && <p className='text-[13px] text-danger'>{termsError}</p>}
     </div>
   )
 }

@@ -1,12 +1,11 @@
 import { useState } from 'react'
 import { Alert } from '@/components/kit'
 import { Button } from '@/components/ui/button'
-import { Field, FieldDescription, FieldLabel } from '@/components/ui/field'
+import { Field, FieldLabel } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
-import { PasswordInput } from '@/components/ui/password-input'
+import { NewPasswordInput, PasswordInput } from '@/components/ui/password-input'
 import { auth as authApi } from '@/lib/api/endpoints'
 import { errorMessage } from '@/lib/api/client'
-import { MIN_PASSWORD } from '@/lib/api/normalize'
 import { labelClass, resetProblem } from './utils'
 
 const EMPTY = { token: '', password: '', confirm: '' }
@@ -49,8 +48,8 @@ export function ResetForm({ email, onDone, onChangeEmail }) {
 
   return (
     <form onSubmit={reset} className='mt-8 grid gap-5' noValidate>
-      <p className='text-[15px] leading-[1.7] text-[#595959]'>
-        أدخل الرمز المرسل إلى <bdi dir='ltr' className='font-medium text-[#172B2C]'>{email.trim()}</bdi> ثم اختر كلمة مرور جديدة.
+      <p className='text-[15px] leading-[1.7] text-ink-muted'>
+        أدخل الرمز المرسل إلى <bdi dir='ltr' className='font-medium text-ink'>{email.trim()}</bdi> ثم اختر كلمة مرور جديدة.
       </p>
       <Field>
         <FieldLabel htmlFor='reset-token' className={labelClass}>رمز التحقق</FieldLabel>
@@ -58,8 +57,7 @@ export function ResetForm({ email, onDone, onChangeEmail }) {
       </Field>
       <Field>
         <FieldLabel htmlFor='reset-password' className={labelClass}>كلمة المرور الجديدة</FieldLabel>
-        <PasswordInput id='reset-password' size='lg' autoComplete='new-password' value={form.password} onChange={set('password')} shown={shown} onShownChange={setShown} />
-        <FieldDescription id='reset-password-hint'>{MIN_PASSWORD} أحرف على الأقل</FieldDescription>
+        <NewPasswordInput id='reset-password' size='lg' autoComplete='new-password' value={form.password} onChange={set('password')} shown={shown} onShownChange={setShown} />
       </Field>
       <Field>
         <FieldLabel htmlFor='reset-confirm' className={labelClass}>تأكيد كلمة المرور</FieldLabel>

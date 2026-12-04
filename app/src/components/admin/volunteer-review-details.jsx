@@ -18,19 +18,19 @@ export function VolunteerReviewDetails({ reviewId }) {
         const evidence = items(pick(d, 'evidence'))
         const socials = items(pick(d, 'socialLinks')).filter(s => s?.url)
         return (
-          <div className='grid gap-3 rounded-xl bg-[#FAF6F2] p-4'>
+          <div className='grid gap-3 rounded-xl bg-sand p-4'>
             <dl className='grid gap-x-6 gap-y-2 text-[14px] sm:grid-cols-2'>
-              {d.phone && <div><dt className='text-[#595959]'>الهاتف</dt><dd className='text-[#172B2C]'><bdi dir='ltr'>{d.phone}</bdi></dd></div>}
-              {d.helpMode && <div><dt className='text-[#595959]'>طريقة المساعدة</dt><dd className='text-[#172B2C]'>{VOLUNTEER_MODES[d.helpMode] || d.helpMode}</dd></div>}
-              {d.serviceArea && <div><dt className='text-[#595959]'>منطقة الخدمة</dt><dd className='text-[#172B2C]'>{d.serviceArea}</dd></div>}
-              {d.skillLevel && <div><dt className='text-[#595959]'>مستوى الخبرة</dt><dd className='text-[#172B2C]'>{LEVEL_LABEL[d.skillLevel] || d.skillLevel}</dd></div>}
-              {typeof d.weeklyHours === 'number' && <div><dt className='text-[#595959]'>ساعات أسبوعياً</dt><dd className='tabular-nums text-[#172B2C]'>{d.weeklyHours}</dd></div>}
-              {d.interviewAt && <div><dt className='text-[#595959]'>موعد المقابلة</dt><dd className='text-[#172B2C]'>{prettyDateTime(d.interviewAt)}</dd></div>}
+              {d.phone && <div><dt className='text-ink-muted'>الهاتف</dt><dd className='text-ink'><bdi dir='ltr'>{d.phone}</bdi></dd></div>}
+              {d.helpMode && <div><dt className='text-ink-muted'>طريقة المساعدة</dt><dd className='text-ink'>{VOLUNTEER_MODES[d.helpMode] || d.helpMode}</dd></div>}
+              {d.serviceArea && <div><dt className='text-ink-muted'>منطقة الخدمة</dt><dd className='text-ink'>{d.serviceArea}</dd></div>}
+              {d.skillLevel && <div><dt className='text-ink-muted'>مستوى الخبرة</dt><dd className='text-ink'>{LEVEL_LABEL[d.skillLevel] || d.skillLevel}</dd></div>}
+              {typeof d.weeklyHours === 'number' && <div><dt className='text-ink-muted'>ساعات أسبوعياً</dt><dd className='tabular-nums text-ink'>{d.weeklyHours}</dd></div>}
+              {d.interviewAt && <div><dt className='text-ink-muted'>موعد المقابلة</dt><dd className='text-ink'>{prettyDateTime(d.interviewAt)}</dd></div>}
             </dl>
             <div>
-              <p className='text-[14px] font-medium text-[#172B2C]'>مستندات الهوية</p>
+              <p className='text-[14px] font-medium text-ink'>مستندات الهوية</p>
               {evidence.length === 0
-                ? <p className='mt-1 text-[14px] text-[#595959]'>لم تُرفع مستندات بعد</p>
+                ? <p className='mt-1 text-[14px] text-ink-muted'>لم تُرفع مستندات بعد</p>
                 : (
                   <ul className='mt-1 flex flex-wrap gap-x-5 gap-y-1'>
                     {evidence.map(ev => (
@@ -43,7 +43,7 @@ export function VolunteerReviewDetails({ reviewId }) {
             </div>
             {socials.length > 0 && (
               <div>
-                <p className='text-[14px] font-medium text-[#172B2C]'>حسابات التواصل</p>
+                <p className='text-[14px] font-medium text-ink'>حسابات التواصل</p>
                 <ul className='mt-1 flex flex-wrap gap-x-5 gap-y-1'>
                   {socials.map(s => (
                     <li key={s.platform || s.url}><SecureFileLink url={s.url}>{SOCIAL_LABEL[s.platform] || s.platform}</SecureFileLink></li>

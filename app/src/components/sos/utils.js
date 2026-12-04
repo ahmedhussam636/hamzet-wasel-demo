@@ -12,7 +12,7 @@ const toNumber = v => {
 export function parseCoords({ latitude, longitude }) {
   const lat = toNumber(latitude)
   const lng = toNumber(longitude)
-  if (!Number.isFinite(lat) || !Number.isFinite(lng)) return { error: 'حدد موقعك أولاً بالضغط على «تحديد موقعي الحالي» أو أدخل الإحداثيات' }
+  if (!Number.isFinite(lat) || !Number.isFinite(lng)) return { error: 'حدد موقعك أولاً بالضغط على «استخدام موقعي الحالي» أو على الخريطة' }
   if (lat < -90 || lat > 90) return { error: 'خط العرض يجب أن يكون بين -90 و 90' }
   if (lng < -180 || lng > 180) return { error: 'خط الطول يجب أن يكون بين -180 و 180' }
   return { latitude: lat, longitude: lng }

@@ -63,7 +63,7 @@ export function PostItem({ post, followed, followBusy, onFollow, onPatch, onRemo
       {post.isMine ? (
         <ConfirmDialog
           trigger={
-            <Button type='button' size='icon' variant='ghost' aria-label='حذف المنشور' className='text-[#D93E39]' disabled={isPending('delete')}>
+            <Button type='button' size='icon' variant='ghost' aria-label='حذف المنشور' className='text-danger' disabled={isPending('delete')}>
               <Trash2 className='size-4' aria-hidden='true' />
             </Button>
           }
@@ -96,7 +96,7 @@ export function PostItem({ post, followed, followBusy, onFollow, onPatch, onRemo
       transcript={post.transcript}
       modalChildren={false}
       footer={
-        <div className='border-t border-[#172B2C]/10 pt-2'>
+        <div className='border-t border-ink/10 pt-2'>
           <Activity
             likes={post.likes}
             comments={post.commentsCount}

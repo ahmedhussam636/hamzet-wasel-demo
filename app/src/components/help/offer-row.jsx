@@ -13,32 +13,32 @@ export function OfferRow({ match, awaiting, pending, disabled, onSelect }) {
     <li
       className={cn(
         'grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-4 rounded-xl border p-4 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:items-start sm:p-5',
-        awaiting ? 'border-[#174B4E]/60' : closed ? 'border-[#172B2C]/10' : 'border-[#174B4E]/30',
+        awaiting ? 'border-brand/60' : closed ? 'border-ink/10' : 'border-brand/30',
       )}
     >
       <MatchScore score={score} size={56} />
       <div className='min-w-0'>
         <div className='flex flex-wrap items-center gap-2'>
-          <p className='text-[17px] font-semibold text-[#172B2C]'>{offer.volunteerName}</p>
+          <p className='text-[17px] font-semibold text-ink'>{offer.volunteerName}</p>
           {awaiting && <Tag tone='info'>بانتظار تأكيده</Tag>}
           {!awaiting && closed && <Tag>{OFFER_STATUS[offer.status] || offer.status}</Tag>}
         </div>
-        <p className='mt-0.5 text-[14px] text-[#595959]'>
+        <p className='mt-0.5 text-[14px] text-ink-muted'>
           {offer.rating !== null
             ? <span className='whitespace-nowrap'>التقييم <bdi className='tabular-nums'>{offer.rating}</bdi> من 5 (<bdi className='tabular-nums'>{offer.ratingsCount}</bdi> تقييم)</span>
             : 'لا توجد تقييمات بعد'}
         </p>
         {list.length > 0 && <div className='mt-3'><Reasons reasons={list} /></div>}
         {offer.message && (
-          <blockquote className='mt-3 border-s-2 border-[#174B4E]/40 ps-3 text-[15px] leading-[1.7] text-[#172B2C]'>
-            <span className='block text-[13px] text-[#595959]'>رسالة العرض</span>
+          <blockquote className='mt-3 border-s-2 border-brand/40 ps-3 text-[15px] leading-[1.7] text-ink'>
+            <span className='block text-[13px] text-ink-muted'>رسالة العرض</span>
             {offer.message}
           </blockquote>
         )}
       </div>
       <div className='col-span-2 sm:col-span-1'>
         {awaiting
-          ? <p className='text-[13px] text-[#595959] sm:pt-2'>يمكنك اختيار عرض آخر قبل تأكيده</p>
+          ? <p className='text-[13px] text-ink-muted sm:pt-2'>يمكنك اختيار عرض آخر قبل تأكيده</p>
           : closed
             ? null
             : (

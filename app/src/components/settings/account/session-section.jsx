@@ -26,17 +26,17 @@ export function SessionSection() {
   return (
     <SettingsSection id='session' tone='danger' title='الخروج وحذف الحساب' purpose='الخروج من هذا الجهاز، أو حذف حسابك وكل بياناته نهائياً'>
       <div className='flex flex-wrap items-center justify-between gap-4'>
-        <p className='text-[15px] text-[#172B2C]'>تسجيل الخروج من هذا الجهاز</p>
+        <p className='text-[15px] text-ink'>تسجيل الخروج من هذا الجهاز</p>
         <Button type='button' variant='outline' size='lg' onClick={leave}>
           <LogOut className='size-4 -scale-x-100' aria-hidden='true' />
           تسجيل الخروج
         </Button>
       </div>
 
-      <div className='flex flex-wrap items-center justify-between gap-4 border-t border-[#172B2C]/10 pt-6'>
+      <div className='flex flex-wrap items-center justify-between gap-4 border-t border-ink/10 pt-6'>
         <div className='min-w-0 basis-72'>
-          <p className='text-[15px] font-medium text-[#172B2C]'>حذف الحساب</p>
-          <p className='mt-1 text-[14px] leading-[1.7] text-[#595959]'>
+          <p className='text-[15px] font-medium text-ink'>حذف الحساب</p>
+          <p className='mt-1 text-[14px] leading-[1.7] text-ink-muted'>
             {isAdmin
               ? 'حساب إدارة المنصة لا يُحذف من الإعدادات، لأن المنصة تحتاج مسؤولاً واحداً على الأقل.'
               : ownsOrg

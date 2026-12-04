@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react'
 import { items as listOf, pick, prettyDate } from '@/lib/api/normalize'
 
-export const labelClass = 'text-[14px] font-medium text-[#172B2C]'
+export const labelClass = 'text-[14px] font-medium text-ink'
 
 export function normItem(it) {
   return {

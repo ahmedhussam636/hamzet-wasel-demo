@@ -3,7 +3,7 @@ import { Alert, Checkbox } from '@/components/kit'
 import { useToast } from '@/components/toast'
 import { Button } from '@/components/ui/button'
 import { Field, FieldLabel } from '@/components/ui/field'
-import { PasswordInput } from '@/components/ui/password-input'
+import { NewPasswordInput, PasswordInput } from '@/components/ui/password-input'
 import { auth as authApi } from '@/lib/api/endpoints'
 import { errorMessage } from '@/lib/api/client'
 import { MIN_PASSWORD } from '@/lib/api/normalize'
@@ -41,14 +41,14 @@ export function PasswordSection() {
     }
   }
 
-  const input = (id, key, autoComplete) => (
-    <PasswordInput id={id} autoComplete={autoComplete} value={pw[key]} onChange={set(key)} shown={show} onShownChange={setShow} showToggle={false} />
-  )
+  const input = (id, key, autoComplete) => autoComplete === 'new-password' && key === 'next'
+    ? <NewPasswordInput id={id} value={pw[key]} onChange={set(key)} shown={show} onShownChange={setShow} />
+    : <PasswordInput id={id} autoComplete={autoComplete} value={pw[key]} onChange={set(key)} shown={show} onShownChange={setShow} showToggle={false} />
 
   return (
     <SettingsSection as='form' id='security' onSubmit={save} title='كلمة المرور' purpose={`استخدم ${MIN_PASSWORD} أحرف على الأقل، ولا تشاركها مع أحد`}>
-      <div className='grid gap-5 sm:grid-cols-3'>
-        <Field>
+      <div className='grid items-start gap-5 sm:grid-cols-2'>
+        <Field className='sm:col-span-2 sm:max-w-[calc(50%-10px)]'>
           <FieldLabel htmlFor='pw-current' className={labelClass}>الحالية</FieldLabel>
           {input('pw-current', 'current', 'current-password')}
         </Field>

@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button'
 export function WizardNav({ done, onBack, nextLabel, busy, busyLabel, homeLabel, onHome, onSettings, exitDisabled }) {
   if (done) {
     return (
-      <div className='mt-8 flex items-center justify-between border-t border-[#172B2C]/12 pt-5'>
+      <div className='mt-8 flex items-center justify-between border-t border-ink/12 pt-5'>
         <Button type='button' variant='ghost' disabled={exitDisabled} onClick={onHome}>{homeLabel}</Button>
         <Button type='button' size='lg' disabled={exitDisabled} onClick={onSettings}>
           إكمال إعدادات الحساب
@@ -15,7 +15,7 @@ export function WizardNav({ done, onBack, nextLabel, busy, busyLabel, homeLabel,
     )
   }
   return (
-    <div className='mt-8 flex items-center justify-between border-t border-[#172B2C]/12 pt-5'>
+    <div className='mt-8 flex items-center justify-between border-t border-ink/12 pt-5'>
       <Button type='button' variant='outline' disabled={busy} onClick={onBack}>
         <ChevronRight className='size-4' />
         السابق

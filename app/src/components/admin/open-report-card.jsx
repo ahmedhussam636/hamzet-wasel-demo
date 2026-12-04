@@ -15,17 +15,17 @@ export function OpenReportCard({ report, pending, onResolve, onSuspend }) {
   const reported = report.reportedUserName || 'مستخدم'
 
   return (
-    <article className='grid gap-4 rounded-2xl border border-[#D93E39]/35 bg-white p-5 sm:p-6' aria-busy={!!pending}>
+    <article className='grid gap-4 rounded-2xl border border-danger/35 bg-surface p-5 sm:p-6' aria-busy={!!pending}>
       <div className='flex flex-wrap items-start justify-between gap-3'>
         <div className='min-w-0'>
-          <h3 className='text-[17px] font-semibold text-[#172B2C]'>بلاغ ضد {reported}</h3>
-          <p className='text-[13px] text-[#595959]'>أرسله {report.reporterName || 'مستخدم'} في <bdi className='tabular-nums'>{prettyDate(report.createdAt)}</bdi></p>
+          <h3 className='text-[17px] font-semibold text-ink'>بلاغ ضد {reported}</h3>
+          <p className='text-[13px] text-ink-muted'>أرسله {report.reporterName || 'مستخدم'} في <bdi className='tabular-nums'>{prettyDate(report.createdAt)}</bdi></p>
         </div>
-        <span className='inline-flex items-center rounded-md bg-[#D93E39]/10 px-2 py-0.5 text-[13px] font-medium text-[#D93E39]'>مفتوح</span>
+        <span className='inline-flex items-center rounded-md bg-danger/10 px-2 py-0.5 text-[13px] font-medium text-danger'>مفتوح</span>
       </div>
       <ReportDescription state={detail} />
-      <Field className='border-t border-[#172B2C]/10 pt-4'>
-        <FieldLabel htmlFor={`res-${id}`} className='text-[14px] font-medium text-[#172B2C]'>قرار المعالجة</FieldLabel>
+      <Field className='border-t border-ink/10 pt-4'>
+        <FieldLabel htmlFor={`res-${id}`} className='text-[14px] font-medium text-ink'>قرار المعالجة</FieldLabel>
         <div className='flex flex-wrap gap-2'>
           <Input
             id={`res-${id}`}

@@ -31,7 +31,7 @@ export function NewConversationForm({ meId, onOpened }) {
 
   return (
     <form onSubmit={submit} className={cn(cardClass, 'flex flex-wrap items-center gap-3 p-4')}>
-      <MessageSquarePlus className='size-5 shrink-0 text-[#174B4E]' aria-hidden='true' />
+      <MessageSquarePlus className='size-5 shrink-0 text-brand' aria-hidden='true' />
       <Input
         value={userId}
         onChange={e => setUserId(e.target.value)}

@@ -34,8 +34,8 @@ export function NewItemForm({ pending, onCreate, onCancel }) {
   return (
     <form className={`${cardClass} enter grid gap-5 p-6`} aria-labelledby='new-item-title' onSubmit={submit}>
       <div>
-        <h2 id='new-item-title' className='text-[20px] font-semibold text-[#172B2C]'>إضافة إلى الدليل</h2>
-        <p className='mt-1 text-[14px] text-[#595959]'>تظهر الإضافة للباحثين عن الخدمات فور نشرها</p>
+        <h2 id='new-item-title' className='text-[20px] font-semibold text-ink'>إضافة إلى الدليل</h2>
+        <p className='mt-1 text-[14px] text-ink-muted'>تظهر الإضافة للباحثين عن الخدمات فور نشرها</p>
       </div>
       <div className={cn('grid gap-4', dated ? 'sm:grid-cols-[200px_1fr_180px]' : 'sm:grid-cols-[200px_1fr]')}>
         <Field>

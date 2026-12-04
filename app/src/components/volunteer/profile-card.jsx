@@ -15,7 +15,7 @@ export function ProfileCard({ state, days }) {
 
   return (
     <aside className={`${cardClass} order-last p-5 lg:sticky lg:top-22`} aria-labelledby='vol-profile-title'>
-      <h2 id='vol-profile-title' className='text-[17px] font-semibold text-[#172B2C]'>ملفك التطوعي</h2>
+      <h2 id='vol-profile-title' className='text-[17px] font-semibold text-ink'>ملفك التطوعي</h2>
       <AsyncState state={state} rows={1} loadingLabel='جاري تحميل ملفك' isEmpty={d => !d}>
         {p => {
           const status = pick(p, 'verificationStatus', 'verification_status') || 'unverified'
@@ -26,7 +26,7 @@ export function ProfileCard({ state, days }) {
           const dayList = (Array.isArray(days) ? days : []).map(dayName).filter(Boolean)
           return (
             <>
-              <p className={cn('mt-1.5 flex items-center gap-2 text-[14px] font-medium', verified ? 'text-[#174B4E]' : 'text-[#C8401A]')}>
+              <p className={cn('mt-1.5 flex items-center gap-2 text-[14px] font-medium', verified ? 'text-brand' : 'text-clay')}>
                 {verified ? <BadgeCheck className='size-4' strokeWidth={1.75} aria-hidden='true' /> : <Clock className='size-4' strokeWidth={1.75} aria-hidden='true' />}
                 {VERIFICATION_LABEL[status] || status}
               </p>
@@ -36,10 +36,10 @@ export function ProfileCard({ state, days }) {
                 {dayList.length > 0 && <ProfileRow label='أيام التوفر'>{dayList.join('، ')}</ProfileRow>}
                 {typeof hours === 'number' && <ProfileRow label='ساعات أسبوعياً'><bdi className='tabular-nums'>{hours}</bdi></ProfileRow>}
               </dl>
-              <p className='mb-2 mt-4 text-[14px] text-[#595959]'>المهارات</p>
+              <p className='mb-2 mt-4 text-[14px] text-ink-muted'>المهارات</p>
               {skills.length
                 ? <div className='flex flex-wrap gap-2'>{skills.map(s => <Tag key={s}>{s}</Tag>)}</div>
-                : <p className='text-[14px] text-[#595959]'>لم تُضف مهارات بعد. <Link to='/settings' className='font-medium text-[#174B4E] underline underline-offset-4'>أضفها من الإعدادات</Link></p>}
+                : <p className='text-[14px] text-ink-muted'>لم تُضف مهارات بعد. <Link to='/settings' className='font-medium text-brand underline underline-offset-4'>أضفها من الإعدادات</Link></p>}
             </>
           )
         }}

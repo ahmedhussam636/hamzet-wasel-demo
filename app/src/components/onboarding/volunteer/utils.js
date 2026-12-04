@@ -1,7 +1,7 @@
 import { pick, isEgyptMobile, normalizeEgyptPhone, MIN_PASSWORD } from '@/lib/api/normalize'
 
-export const stepTitle = 'text-[26px] font-semibold leading-[1.35] text-[#172B2C] sm:text-[30px]'
-export const stepLead = 'mt-2 max-w-[52ch] text-[16px] leading-[1.7] text-[#595959]'
+export const stepTitle = 'text-[26px] font-semibold leading-[1.35] text-ink sm:text-[30px]'
+export const stepLead = 'mt-2 max-w-[52ch] text-[16px] leading-[1.7] text-ink-muted'
 
 export const STEPS = [
   { id: 1, label: 'البيانات الأساسية' },
@@ -45,7 +45,7 @@ export const INITIAL_FORM = {
   idFront: null, idBack: null,
   instagram: '', linkedin: '', facebook: '',
   selfie: null,
-  interviewDay: '', interviewTime: '',
+  interviewDay: '', interviewDate: '', interviewTime: '',
 }
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/

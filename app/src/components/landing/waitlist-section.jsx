@@ -19,11 +19,11 @@ export function WaitlistSection({ members }) {
   const count = Number(members)
 
   return (
-    <section aria-labelledby='waitlist-title' className='relative overflow-hidden rounded-3xl border border-[#172B2C]/12 bg-white'>
+    <section aria-labelledby='waitlist-title' className='relative overflow-hidden rounded-3xl border border-ink/12 bg-surface'>
       <BackgroundRippleEffect cellSize={50} rows={8} />
       <div className='pointer-events-none relative z-[4] flex flex-col items-center gap-6 px-4 py-14 text-center sm:py-20'>
         {count > 0 && (
-          <span className='inline-flex items-center gap-1.5 rounded-full bg-[#E3EFEF] px-3 py-1 text-[13px] font-medium text-[#174B4E]'>
+          <span className='inline-flex items-center gap-1.5 rounded-full bg-mint px-3 py-1 text-[13px] font-medium text-brand'>
             <Users className='size-3.5' aria-hidden='true' />
             +{count.toLocaleString('ar-EG')} عضو في المنصة
           </span>
@@ -33,7 +33,7 @@ export function WaitlistSection({ members }) {
           <h2 id='waitlist-title' className='text-2xl font-semibold text-balance sm:text-3xl lg:text-4xl'>
             انضم لقائمة الانتظار وكن من الأوائل
           </h2>
-          <p className='max-w-xl text-[16px] text-[#595959] sm:text-lg'>
+          <p className='max-w-xl text-[16px] text-ink-muted sm:text-lg'>
             نفتح الدعوات على دفعات لنحافظ على جودة التجربة. سجّل بريدك وسنخبرك بأحدث الوظائف المهيأة والمبادرات فور إطلاقها.
           </p>
         </div>
@@ -63,7 +63,7 @@ export function WaitlistSection({ members }) {
               <ArrowLeft aria-hidden='true' />
             </Button>
           </div>
-          <p className='text-[13px] text-[#595959]'>بلا رسائل مزعجة، فقط ما يهمك.</p>
+          <p className='text-[13px] text-ink-muted'>بلا رسائل مزعجة، فقط ما يهمك.</p>
           <Honeypot value={f.website} onChange={f.setWebsite} />
           {f.error && <Alert tone='error'>{f.error}</Alert>}
         </form>

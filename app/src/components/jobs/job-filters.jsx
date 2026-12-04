@@ -16,7 +16,7 @@
 //     <div className='grid gap-4 pt-3' role='region' aria-label='تصفية الوظائف'>
 //       <div className='flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1'>
 //         {total !== null && (
-//           <p className='text-[14px] text-[#595959]' aria-live='polite'>
+//           <p className='text-[14px] text-ink-muted' aria-live='polite'>
 //             {jobsCountLabel(total) ?? <><bdi className='tabular-nums'>{total}</bdi> {total <= 10 ? 'وظائف' : 'وظيفة'}</>}
 //           </p>
 //         )}
@@ -43,7 +43,7 @@
 //             <button
 //               type='button'
 //               onClick={onClear}
-//               className={cn('min-h-10 rounded-lg px-2 text-[14px] font-medium text-[#174B4E] underline underline-offset-4 hover:text-[#237272]', focusRing)}
+//               className={cn('min-h-10 rounded-lg px-2 text-[14px] font-medium text-brand underline underline-offset-4 hover:text-brand-2', focusRing)}
 //             >
 //               إزالة التصفية
 //             </button>

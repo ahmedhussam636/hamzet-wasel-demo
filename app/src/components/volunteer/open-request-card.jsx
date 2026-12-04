@@ -13,14 +13,14 @@ export function OpenRequestCard({ request: r, index, pending, onOffer }) {
     <li className={`${cardClass} enter p-5 sm:p-6`} style={{ animationDelay: `${Math.min(index, 10) * 30}ms` }}>
       <div className='min-w-0'>
         <div className='flex flex-wrap items-center gap-2'>
-          <h3 className='text-[20px] font-semibold leading-[1.4] text-[#172B2C]'>{requestTitle(r, skillName)}</h3>
+          <h3 className='text-[20px] font-semibold leading-[1.4] text-ink'>{requestTitle(r, skillName)}</h3>
           {r.urgency === 'urgent' && <Tag tone='warn'>عاجل</Tag>}
         </div>
-        <p className='mt-1 text-[14px] leading-[1.6] text-[#595959]'>
+        <p className='mt-1 text-[14px] leading-[1.6] text-ink-muted'>
           من {firstName(r.requesterName)}، {MODE_PHRASE[r.helpMode] || 'مساعدة'}{r.approximateArea ? ` في ${r.approximateArea}` : ''}{when}
         </p>
       </div>
-      {r.description && <p className='mt-3 text-[15px] leading-[1.7] text-[#172B2C]'>{r.description}</p>}
+      {r.description && <p className='mt-3 text-[15px] leading-[1.7] text-ink'>{r.description}</p>}
       <OfferForm requestId={r.requestId} offered={!!r.hasOffered} pending={pending} onSubmit={message => onOffer(r, message)} />
     </li>
   )

@@ -3,13 +3,13 @@ import { Alert, Checkbox } from '@/components/kit'
 import { Button } from '@/components/ui/button'
 import { Field, FieldError, FieldLabel } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
-import { PasswordInput } from '@/components/ui/password-input'
-import { MIN_PASSWORD } from '@/lib/api/normalize'
+import { NewPasswordInput, PasswordInput } from '@/components/ui/password-input'
+import { PhoneField } from '@/components/ui/phone-field'
 
 function Row({ id, label, error, children }) {
   return (
     <Field invalid={!!error} className='gap-1.5'>
-      <FieldLabel htmlFor={id} className='text-[14px] font-medium text-[#172B2C]'>{label}</FieldLabel>
+      <FieldLabel htmlFor={id} className='text-[14px] font-medium text-ink'>{label}</FieldLabel>
       {children}
       <FieldError match={!!error}>{error}</FieldError>
     </Field>
@@ -36,13 +36,13 @@ export function RegisterForm({ meta, isOrg, form, errors, onChange, onSubmit, bu
           <Input id='reg-email' type='email' dir='ltr' autoComplete='email' value={form.email} onChange={set('email')} placeholder='name@example.com' className='text-end' />
         </Row>
         <Row id='reg-phone' label='رقم الهاتف (مصر)' error={errors.phone}>
-          <Input id='reg-phone' type='tel' dir='ltr' inputMode='numeric' autoComplete='tel' value={form.phone} onChange={set('phone')} placeholder='01xxxxxxxxx' className='text-end' />
+          <PhoneField id='reg-phone' value={form.phone} onChange={phone => set('phone')({ target: { value: phone } })} />
         </Row>
       </div>
 
       <div className='grid gap-4 sm:grid-cols-2'>
-        <Row id='reg-pass' label={`كلمة المرور (${MIN_PASSWORD} أحرف على الأقل)`} error={errors.password}>
-          <PasswordInput id='reg-pass' shown={showPass} onShownChange={setShowPass} autoComplete='new-password' value={form.password} onChange={set('password')} />
+        <Row id='reg-pass' label='كلمة المرور' error={errors.password}>
+          <NewPasswordInput id='reg-pass' shown={showPass} onShownChange={setShowPass} autoComplete='new-password' value={form.password} onChange={set('password')} />
         </Row>
         <Row id='reg-confirm' label='تأكيد كلمة المرور' error={errors.confirmPassword}>
           <PasswordInput id='reg-confirm' shown={showPass} onShownChange={setShowPass} showToggle={false} autoComplete='new-password' value={form.confirmPassword} onChange={set('confirmPassword')} />
@@ -51,7 +51,7 @@ export function RegisterForm({ meta, isOrg, form, errors, onChange, onSubmit, bu
 
       <div className='grid gap-1'>
         <Checkbox id='reg-terms' checked={form.termsAccepted} invalid={!!errors.termsAccepted} onChange={v => onChange('termsAccepted', v)} label='أوافق على شروط الاستخدام وسياسة الخصوصية' />
-        {errors.termsAccepted && <p role='alert' className='text-[13px] text-[#D93E39]'>{errors.termsAccepted}</p>}
+        {errors.termsAccepted && <p role='alert' className='text-[13px] text-danger'>{errors.termsAccepted}</p>}
       </div>
 
       {error && <Alert tone='error'>{error}</Alert>}

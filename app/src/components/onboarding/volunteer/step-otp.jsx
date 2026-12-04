@@ -30,16 +30,16 @@ export function StepOtp({ otp, targets, onEdit }) {
               aria-pressed={active}
               onClick={() => { otp.setChannel(ch.id); onEdit() }}
               className={cn(
-                'flex items-center gap-3 rounded-xl border bg-white p-3.5 text-start transition-colors',
-                active ? 'border-2 border-[#174B4E]' : 'border-[#172B2C]/16 hover:border-[#174B4E]/40',
+                'flex items-center gap-3 rounded-xl border bg-surface p-3.5 text-start transition-colors',
+                active ? 'border-2 border-brand' : 'border-ink/16 hover:border-brand/40',
               )}
             >
-              <span className='flex size-10 shrink-0 items-center justify-center rounded-lg bg-[#E3EFEF] text-[#174B4E]' aria-hidden='true'>
+              <span className='flex size-10 shrink-0 items-center justify-center rounded-lg bg-mint text-brand' aria-hidden='true'>
                 <Icon className='size-5' />
               </span>
               <span className='min-w-0'>
-                <span className='block text-[14px] font-semibold text-[#172B2C]'>{ch.label}</span>
-                <span className='block truncate text-[12px] text-[#595959]'><bdi dir='ltr'>{ch.value}</bdi></span>
+                <span className='block text-[14px] font-semibold text-ink'>{ch.label}</span>
+                <span className='block truncate text-[12px] text-ink-muted'><bdi dir='ltr'>{ch.value}</bdi></span>
               </span>
             </button>
           )
@@ -47,7 +47,7 @@ export function StepOtp({ otp, targets, onEdit }) {
       </div>
 
       {verified ? (
-        <p className='flex items-center gap-2 text-[15px] font-medium text-[#174B4E]' role='status'>
+        <p className='flex items-center gap-2 text-[15px] font-medium text-brand' role='status'>
           <CheckCircle2 className='size-5' aria-hidden='true' /> تم التحقق بنجاح، اضغط «متابعة»
         </p>
       ) : !sent ? (
@@ -57,14 +57,14 @@ export function StepOtp({ otp, targets, onEdit }) {
           </Button>
         </div>
       ) : (
-        <div className='grid gap-3 rounded-xl border border-[#172B2C]/14 bg-white p-5'>
+        <div className='grid gap-3 rounded-xl border border-ink/14 bg-surface p-5'>
           <div className='flex flex-wrap items-center justify-between gap-2'>
-            <p className='text-[14px] font-medium text-[#172B2C]'>أدخل رمز التحقق المرسل إلى <bdi dir='ltr'>{otp.sentTo}</bdi></p>
+            <p className='text-[14px] font-medium text-ink'>أدخل رمز التحقق المرسل إلى <bdi dir='ltr'>{otp.sentTo}</bdi></p>
             <button
               type='button'
               disabled={otp.resendSec > 0 || otp.sending}
               onClick={() => otp.send(target)}
-              className='inline-flex items-center gap-1.5 text-[13px] font-medium text-[#174B4E] underline underline-offset-4 disabled:cursor-not-allowed disabled:text-[#595959] disabled:no-underline'
+              className='inline-flex items-center gap-1.5 text-[13px] font-medium text-brand underline underline-offset-4 disabled:cursor-not-allowed disabled:text-ink-muted disabled:no-underline'
               aria-busy={otp.sending || undefined}
             >
               {otp.sending && <Spinner className='size-3.5' aria-hidden='true' />}

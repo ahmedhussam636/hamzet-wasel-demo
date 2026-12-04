@@ -10,7 +10,7 @@ const DOORS = [
 
 export function HeroSection({ stats }) {
   return (
-    <section aria-labelledby='hero-title' className='bg-[#174B4E] text-white'>
+    <section aria-labelledby='hero-title' className='bg-brand-solid text-white'>
       <div className='mx-auto grid max-w-[1200px] gap-12 px-4 pt-14 pb-10 sm:px-6 lg:grid-cols-[1.15fr_1fr] lg:items-end lg:gap-20 lg:pt-24'>
         <div>
           <h1 id='hero-title' className='max-w-[14ch] text-white text-[38px] leading-[1.3] font-bold text-balance sm:text-[52px] lg:text-[60px]'>
@@ -28,9 +28,9 @@ export function HeroSection({ stats }) {
               <li key={d.role} className='border-b border-white/20'>
                 <Link
                   to={`/register?role=${d.role}`}
-                  className='group relative block py-4 ps-5 pe-2 transition-colors hover:bg-white/[0.06] focus-visible:bg-white/[0.08] focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-white/70'
+                  className='group relative block py-4 ps-5 pe-2 transition-colors hover:bg-surface/[0.06] focus-visible:bg-surface/[0.08] focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-white/70'
                 >
-                  <span aria-hidden='true' className='absolute inset-y-3 start-0 w-1 rounded-full bg-[#E14A22] opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100' />
+                  <span aria-hidden='true' className='absolute inset-y-3 start-0 w-1 rounded-full bg-copper-solid opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100' />
                   <span className='block text-[19px] font-semibold group-hover:underline group-hover:underline-offset-8'>{d.title}</span>
                   <span className='mt-1 block text-[15px] leading-[1.7] text-[#E3EFEF]/90'>{d.desc}</span>
                 </Link>

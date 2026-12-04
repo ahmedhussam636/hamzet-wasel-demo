@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useRef, useState } from 'react'
 import { MotionConfig } from 'motion/react'
 import { Accessibility, RotateCcw, Volume2, VolumeX, X } from 'lucide-react'
 import { Stepper, Toggle } from '@/components/kit'
+import { Popover, PopoverPopup, PopoverTrigger } from '@/components/ui/popover'
 import { resolvePreset } from './match.js'
 
 const A11y = createContext(null)
@@ -54,16 +55,7 @@ export function AccessibilityProvider({ children }) {
       return saved && typeof saved === 'object' ? { ...DEFAULT_PREFS, ...saved, need_types: [] } : DEFAULT_PREFS
     } catch { return DEFAULT_PREFS }
   })
-  const [open, setOpen] = useState(false)
-  // Inside the signed-in app the top bar carries its own screen reader toggle
   const lastSpoken = useRef('')
-
-  useEffect(() => {
-    if (!open) return
-    const onKey = e => { if (e.key === 'Escape') setOpen(false) }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [open])
 
   const resolved = resolvePreset(prefs.need_types, prefs.manual_overrides)
 
@@ -117,63 +109,82 @@ export function AccessibilityProvider({ children }) {
         {children}
       </MotionConfig>
 
-      {/* Floating Accessibility Dock (positioned above mobile bottom bar) */}
-      <div className='fixed bottom-20 start-4 z-50 flex flex-col items-start gap-2 md:bottom-5 md:start-5'>
-        {open && (
-          <div className='w-72 rounded-2xl border border-line bg-white p-4 shadow-[0_8px_24px_rgba(23,43,44,0.08)]' role='dialog' aria-label='أدوات الإتاحة العامة'>
-            <div className='mb-3 flex items-center justify-between'>
-              <span className='text-[15px] font-medium'>أدوات الإتاحة</span>
-              <button type='button' onClick={() => setOpen(false)} aria-label='إغلاق قائمة الإتاحة' className='rounded-lg p-1 hover:bg-warm'>
-                <X className='size-4' />
-              </button>
-            </div>
-            <div className='grid gap-3.5 text-[14px]'>
-              <div className='rounded-xl border border-[#172B2C]/12 bg-[#F5E8DF4D] px-3 py-1.5'>
-                <div className='flex items-center gap-2'>
-                  {prefs.screenReader
-                    ? <Volume2 className='size-4 shrink-0 text-[#174B4E]' aria-hidden='true' />
-                    : <VolumeX className='size-4 shrink-0 text-[#595959]' aria-hidden='true' />}
-                  <div className='flex-1'>
-                    <Toggle id='a11y-sr' label='قارئ الشاشة التلقائي' checked={prefs.screenReader} onChange={toggleScreenReader} />
-                  </div>
-                </div>
-              </div>
-              <Stepper
-                label='حجم الخط'
-                value={resolved.fontSize}
-                min={14}
-                max={22}
-                step={2}
-                format={v => `${Math.round((v / 16) * 100)}٪`}
-                onChange={v => setManual({ fontSize: v })}
-              />
-              <Toggle id='a11y-hc' label='تباين عالٍ' checked={!!resolved.highContrast} onChange={v => setManual({ highContrast: v })} />
-              <Toggle id='a11y-lt' label='أهداف لمس كبيرة' checked={!!resolved.largeTargets} onChange={v => setManual({ largeTargets: v })} />
-              <Toggle id='a11y-rm' label='تقليل الحركة' checked={!!resolved.reducedMotion} onChange={v => setManual({ reducedMotion: v })} />
-              <button
-                type='button'
-                onClick={() => { resetA11y(); speakText('تمت استعادة الإعدادات الافتراضية') }}
-                className='mt-1 flex min-h-10 items-center justify-center gap-2 rounded-lg border border-[#172B2C]/16 text-[14px] font-medium text-[#174B4E] transition-colors hover:bg-[#E3EFEF]/60'
-              >
-                <RotateCcw className='size-4' aria-hidden='true' />
-                استعادة الإعدادات الافتراضية
-              </button>
-            </div>
-          </div>
-        )}
-
-        <button
-          type='button'
-          onClick={() => setOpen(o => !o)}
-          aria-expanded={open}
-          aria-label='إعدادات الإتاحة'
-          className='flex h-11 items-center gap-2 rounded-full bg-[#C8401A] px-4 text-[14px] font-medium text-white shadow-[0_4px_12px_rgba(23,43,44,0.16)] transition-[transform,background-color] hover:bg-[#A93514] active:scale-[0.97]'
-        >
-          <Accessibility className='size-5' aria-hidden='true' />
-          <span className='hidden sm:inline'>الإتاحة</span>
-        </button>
-      </div>
     </A11y.Provider>
+  )
+}
+
+function AccessibilityControls({ prefs, resolved, toggleScreenReader, setManual, resetA11y }) {
+  return (
+    <div className='grid gap-3.5 text-[14px]'>
+      <div className='rounded-xl border border-ink/12 bg-warm px-3 py-1.5'>
+        <div className='flex items-center gap-2'>
+          {prefs.screenReader
+            ? <Volume2 className='size-4 shrink-0 text-brand' aria-hidden='true' />
+            : <VolumeX className='size-4 shrink-0 text-ink-muted' aria-hidden='true' />}
+          <div className='flex-1'>
+            <Toggle id='a11y-sr' label='قارئ الشاشة التلقائي' checked={prefs.screenReader} onChange={toggleScreenReader} />
+          </div>
+        </div>
+      </div>
+      <Stepper
+        label='حجم الخط'
+        value={resolved.fontSize}
+        min={14}
+        max={22}
+        step={2}
+        format={v => `${Math.round((v / 16) * 100)}٪`}
+        onChange={v => setManual({ fontSize: v })}
+      />
+      <Toggle id='a11y-hc' label='تباين عالٍ' checked={!!resolved.highContrast} onChange={v => setManual({ highContrast: v })} />
+      <Toggle id='a11y-lt' label='أهداف لمس كبيرة' checked={!!resolved.largeTargets} onChange={v => setManual({ largeTargets: v })} />
+      <Toggle id='a11y-rm' label='تقليل الحركة' checked={!!resolved.reducedMotion} onChange={v => setManual({ reducedMotion: v })} />
+      <button
+        type='button'
+        onClick={() => { resetA11y(); speakText('تمت استعادة الإعدادات الافتراضية') }}
+        className='mt-1 flex min-h-10 items-center justify-center gap-2 rounded-lg border border-ink/16 text-[14px] font-medium text-brand transition-colors hover:bg-mint/60'
+      >
+        <RotateCcw className='size-4' aria-hidden='true' />
+        استعادة الإعدادات الافتراضية
+      </button>
+    </div>
+  )
+}
+
+export function AccessibilityMenuButton() {
+  const { prefs, resolved, toggleScreenReader, setManual, resetA11y } = useA11y()
+  const [open, setOpen] = useState(false)
+
+  return (
+    <Popover open={open} onOpenChange={setOpen}>
+      <PopoverTrigger
+        aria-label='إعدادات الإتاحة'
+        title='أدوات الإتاحة'
+        className='inline-flex h-10 items-center gap-1.5 rounded-xl border border-copper/25 bg-peach px-3 text-[13px] font-medium text-clay transition-colors hover:bg-peach-strong focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand/30'
+      >
+        <Accessibility className='size-4 shrink-0' aria-hidden='true' />
+        <span className='hidden md:inline'>الإتاحة</span>
+      </PopoverTrigger>
+      <PopoverPopup align='end' side='bottom' sideOffset={8} className='w-76 p-4'>
+        <div className='mb-3 flex items-center justify-between border-b border-ink/10 pb-2.5'>
+          <span className='text-[15px] font-semibold text-ink'>أدوات الإتاحة</span>
+          <button
+            type='button'
+            onClick={() => setOpen(false)}
+            aria-label='إغلاق قائمة الإتاحة'
+            className='rounded-lg p-1 text-ink-muted transition-colors hover:bg-sand hover:text-ink'
+          >
+            <X className='size-4' aria-hidden='true' />
+          </button>
+        </div>
+        <AccessibilityControls
+          prefs={prefs}
+          resolved={resolved}
+          toggleScreenReader={toggleScreenReader}
+          setManual={setManual}
+          resetA11y={resetA11y}
+        />
+      </PopoverPopup>
+    </Popover>
   )
 }
 

@@ -9,6 +9,7 @@ import { cn } from '@/lib/utils'
 import { ROLES, isEmail } from './constants'
 import { Honeypot } from './honeypot'
 import { usePublicForm } from './hooks'
+import { PhoneField } from '@/components/ui/phone-field'
 
 // Layout adapted from Ballmac newsletter-1: account-type chips, then the contact fields.
 const EMPTY = { role: 'beneficiary', name: '', email: '', phone: '', city: '' }
@@ -41,34 +42,34 @@ export function InterestForm() {
   const errorId = 'interest-error'
 
   return (
-    <section aria-labelledby='interest-title' className='relative isolate overflow-hidden rounded-[2rem] border border-[#172B2C]/12 bg-white'>
+    <section aria-labelledby='interest-title' className='relative isolate overflow-hidden rounded-[2rem] border border-ink/12 bg-surface'>
       <div aria-hidden='true' className='absolute inset-0 -z-10'>
-        <div className='absolute -top-24 -end-16 size-[24rem] rounded-full bg-[#E3EFEF] blur-[100px]' />
-        <div className='absolute -bottom-32 -start-10 size-[22rem] rounded-full bg-[#FDEDE7] blur-[100px]' />
+        <div className='absolute -top-24 -end-16 size-[24rem] rounded-full bg-mint blur-[100px]' />
+        <div className='absolute -bottom-32 -start-10 size-[22rem] rounded-full bg-peach blur-[100px]' />
       </div>
 
       <div className='p-8 sm:p-12 lg:p-16'>
-        <p className='flex items-center gap-2 text-[14px] font-medium text-[#595959]'>
+        <p className='flex items-center gap-2 text-[14px] font-medium text-ink-muted'>
           <Users className='size-4' aria-hidden='true' />
           سجّل اهتمامك
         </p>
         <h2 id='interest-title' className='mt-4 text-3xl font-semibold text-balance sm:text-4xl lg:text-5xl'>
           كن جزءاً من همزة وصل من البداية
         </h2>
-        <p className='mt-4 max-w-2xl text-lg text-pretty text-[#595959]'>
+        <p className='mt-4 max-w-2xl text-lg text-pretty text-ink-muted'>
           اختر نوع حسابك واترك بياناتك، وسنتواصل معك عند فتح التسجيل لفئتك.
         </p>
 
         {sentTo ? (
-          <div role='status' className='mt-8 flex max-w-xl items-start gap-3 rounded-2xl border border-[#172B2C]/12 bg-white/70 p-4 backdrop-blur'>
-            <span className='mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full bg-[#E3EFEF] text-[#174B4E]'>
+          <div role='status' className='mt-8 flex max-w-xl items-start gap-3 rounded-2xl border border-ink/12 bg-surface/70 p-4 backdrop-blur'>
+            <span className='mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full bg-mint text-brand'>
               <Check className='size-4' aria-hidden='true' />
             </span>
             <p className='text-[14px]'>
               <span className='block font-semibold'>تم تسجيل اهتمامك.</span>
-              <span className='text-[#595959]'>سنراسلك على <span dir='ltr'>{sentTo}</span> فور فتح التسجيل.</span>
+              <span className='text-ink-muted'>سنراسلك على <span dir='ltr'>{sentTo}</span> فور فتح التسجيل.</span>
             </p>
-            <button type='button' onClick={() => setSentTo('')} className='ms-auto shrink-0 text-[13px] font-medium text-[#174B4E] underline-offset-4 hover:underline'>
+            <button type='button' onClick={() => setSentTo('')} className='ms-auto shrink-0 text-[13px] font-medium text-brand underline-offset-4 hover:underline'>
               تسجيل آخر
             </button>
           </div>
@@ -85,10 +86,10 @@ export function InterestForm() {
                         key={r.value}
                         className={cn(
                           'inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full border px-3.5 text-[14px] font-medium transition-colors',
-                          'has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-[#174B4E]/25',
+                          'has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-brand/25',
                           on
                             ? 'border-transparent bg-[#172B2C] text-white'
-                            : 'border-[#172B2C]/16 bg-white/70 text-[#595959] hover:bg-[#E3EFEF] hover:text-[#172B2C]',
+                            : 'border-ink/16 bg-surface/70 text-ink-muted hover:bg-mint hover:text-ink',
                         )}
                       >
                         <input type='radio' name='role' value={r.value} checked={on} onChange={set('role')} className='sr-only' />
@@ -101,10 +102,10 @@ export function InterestForm() {
               </fieldset>
 
               <div className='grid gap-2 sm:grid-cols-2'>
-                <Input value={v.name} onChange={set('name')} maxLength={100} autoComplete='name' placeholder='الاسم الكامل' aria-label='الاسم الكامل' className='bg-white/80' />
-                <Input type='email' dir='ltr' value={v.email} onChange={set('email')} maxLength={150} autoComplete='email' placeholder='name@example.com' aria-label='البريد الإلكتروني' aria-describedby={f.error ? errorId : undefined} className='bg-white/80 text-end' />
-                <Input type='tel' dir='ltr' value={v.phone} onChange={set('phone')} maxLength={16} autoComplete='tel' placeholder='01xxxxxxxxx (اختياري)' aria-label='رقم الهاتف (اختياري)' className='bg-white/80 text-end' />
-                <Input value={v.city} onChange={set('city')} maxLength={80} placeholder='المحافظة / المدينة (اختياري)' aria-label='المحافظة أو المدينة (اختياري)' className='bg-white/80' />
+                <Input value={v.name} onChange={set('name')} maxLength={100} autoComplete='name' placeholder='الاسم الكامل' aria-label='الاسم الكامل' className='bg-surface/80' />
+                <Input type='email' dir='ltr' value={v.email} onChange={set('email')} maxLength={150} autoComplete='email' placeholder='name@example.com' aria-label='البريد الإلكتروني' aria-describedby={f.error ? errorId : undefined} className='bg-surface/80 text-end' />
+                <PhoneField id='interest-phone' label='رقم الهاتف (اختياري)' hideLabel value={v.phone} onChange={phone => set('phone')({ target: { value: phone } })} />
+                <Input value={v.city} onChange={set('city')} maxLength={80} placeholder='المحافظة / المدينة (اختياري)' aria-label='المحافظة أو المدينة (اختياري)' className='bg-surface/80' />
               </div>
 
               <Honeypot value={f.website} onChange={f.setWebsite} />
@@ -114,7 +115,7 @@ export function InterestForm() {
                 <Button type='submit' size='lg' loading={f.busy} className='rounded-full px-6'>
                   {f.busy ? 'جارٍ التسجيل…' : <>سجّل اهتمامي <ArrowLeft aria-hidden='true' /></>}
                 </Button>
-                <p className='text-[13px] text-[#595959]'>نستخدم بياناتك للتواصل معك بخصوص التسجيل فقط.</p>
+                <p className='text-[13px] text-ink-muted'>نستخدم بياناتك للتواصل معك بخصوص التسجيل فقط.</p>
               </div>
             </fieldset>
           </form>

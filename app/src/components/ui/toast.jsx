@@ -18,11 +18,11 @@ const TOAST_ICONS = {
 }
 
 const TOAST_ICON_STYLES = {
-  success: 'text-[#174B4E]',
-  error: 'text-[#D93E39]',
-  info: 'text-[#237272]',
-  warning: 'text-[#C8401A]',
-  loading: 'text-[#174B4E]',
+  success: 'text-brand',
+  error: 'text-danger',
+  info: 'text-brand-2',
+  warning: 'text-clay',
+  loading: 'text-brand',
 }
 
 function swipeDirectionFor(position) {
@@ -56,10 +56,10 @@ function Toast({ className, position = 'bottom-left', toast, ...props }) {
       toast={toast}
       swipeDirection={swipeDirectionFor(position)}
       className={cn(
-        'absolute z-[calc(1000-var(--toast-index))] h-(--toast-calc-height) w-full rounded-xl border border-[#172B2C]/14 bg-white bg-clip-padding text-[#172B2C] shadow-[0_8px_28px_rgba(23,43,44,0.12)] select-none',
+        'absolute z-[calc(1000-var(--toast-index))] h-(--toast-calc-height) w-full rounded-xl border border-ink/14 bg-surface bg-clip-padding text-ink shadow-[0_8px_28px_rgba(23,43,44,0.12)] select-none',
         '[transition:transform_.5s_cubic-bezier(.22,1,.36,1),opacity_.5s,height_.15s]',
-        'data-[type=error]:border-[#D93E39]/30 data-[type=error]:bg-[#FFF8F7]',
-        'data-[type=warning]:border-[#E14A22]/30 data-[type=warning]:bg-[#FFF9F6]',
+        'data-[type=error]:border-danger/30 data-[type=error]:bg-peach-faint',
+        'data-[type=warning]:border-copper/30 data-[type=warning]:bg-peach-faint',
         // Anchor to the viewport edge
         'data-[position*=right]:right-0 data-[position*=left]:left-0 data-[position*=center]:left-0',
         'data-[position*=top]:top-0 data-[position*=bottom]:bottom-0',
@@ -99,7 +99,7 @@ function ToastTitle({ className, ...props }) {
   return (
     <ToastPrimitive.Title
       data-slot='toast-title'
-      className={cn('text-[14px] font-medium leading-[1.45] text-[#172B2C]', className)}
+      className={cn('text-[14px] font-medium leading-[1.45] text-ink', className)}
       {...props}
     />
   )
@@ -109,7 +109,7 @@ function ToastDescription({ className, ...props }) {
   return (
     <ToastPrimitive.Description
       data-slot='toast-description'
-      className={cn('text-[13px] leading-[1.5] text-[#595959]', className)}
+      className={cn('text-[13px] leading-[1.5] text-ink-muted', className)}
       {...props}
     />
   )
@@ -131,7 +131,7 @@ function ToastClose({ className, ...props }) {
       data-slot='toast-close'
       aria-label='إغلاق الإشعار'
       className={cn(
-        'inline-flex size-7 shrink-0 items-center justify-center rounded-md text-[#595959] transition-colors hover:bg-[#172B2C]/8 hover:text-[#172B2C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/30',
+        'inline-flex size-7 shrink-0 items-center justify-center rounded-md text-ink-muted transition-colors hover:bg-ink/8 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/30',
         className,
       )}
       {...props}
@@ -215,8 +215,8 @@ function AnchoredToasts() {
                 'data-[ending-style]:scale-95 data-[ending-style]:opacity-0',
                 tooltipStyle
                   ? 'rounded-lg bg-[#172B2C] px-2.5 py-1 text-[12px] font-medium text-white shadow-md'
-                  : 'flex max-w-[300px] items-start gap-2.5 rounded-xl border border-[#172B2C]/14 bg-white px-3 py-2.5 text-[#172B2C] shadow-[0_8px_24px_rgba(23,43,44,0.12)]',
-                !tooltipStyle && 'data-[type=error]:border-[#D93E39]/30 data-[type=error]:bg-[#FFF8F7]',
+                  : 'flex max-w-[300px] items-start gap-2.5 rounded-xl border border-ink/14 bg-surface px-3 py-2.5 text-ink shadow-[0_8px_24px_rgba(23,43,44,0.12)]',
+                !tooltipStyle && 'data-[type=error]:border-danger/30 data-[type=error]:bg-peach-faint',
               )}
             >
               <ToastPrimitive.Content key={toast.updateKey ?? 0} className={cn('contents', toast.updateKey && 'animate-[toast-renotify_.35s_ease-out]')}>

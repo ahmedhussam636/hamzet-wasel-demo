@@ -11,7 +11,7 @@ export function BackgroundRippleEffect({ rows = 8, cols = 27, cellSize = 56, cla
       aria-hidden='true'
       className={cn(
         'absolute inset-0 size-full',
-        '[--cell-border-color:color-mix(in_oklab,var(--color-mint),#172B2C_14%)] [--cell-fill-color:var(--color-mint)]',
+        '[--cell-border-color:color-mix(in_oklab,var(--color-mint),var(--hw-ink)_14%)] [--cell-fill-color:var(--color-mint)]',
         className,
       )}
     >

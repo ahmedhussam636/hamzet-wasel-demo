@@ -40,16 +40,16 @@ export function TrainingQuiz({ state, onPassed }) {
           <form className={`${cardClass} grid gap-5 p-5 sm:p-6`} aria-labelledby='training-title' onSubmit={e => submit(e, questions)} noValidate>
             <div className='grid gap-3'>
               <div>
-                <h2 id='training-title' className='text-[20px] font-semibold leading-[1.4] text-[#172B2C]'>الاختبار التوعوي للتعامل المحترم</h2>
-                <p className='mt-1 text-[14px] leading-[1.6] text-[#595959]'>أجب عن الأسئلة التالية قبل تقديم عروض المساعدة</p>
+                <h2 id='training-title' className='text-[20px] font-semibold leading-[1.4] text-ink'>الاختبار التوعوي للتعامل المحترم</h2>
+                <p className='mt-1 text-[14px] leading-[1.6] text-ink-muted'>أجب عن الأسئلة التالية قبل تقديم عروض المساعدة</p>
               </div>
               <ProgressBar label='تقدم الأسئلة' value={(answered / questions.length) * 100} />
             </div>
             {questions.map((q, qi) => {
               const isWrong = wrong.has(q.questionId)
               return (
-                <fieldset key={q.questionId || qi} className={cn('grid gap-2 rounded-xl border p-4', isWrong ? 'border-[#D93E39]/50' : 'border-[#172B2C]/10')} aria-invalid={isWrong || undefined}>
-                  <legend className='px-1 text-[15px] font-semibold text-[#172B2C]'>{q.question}</legend>
+                <fieldset key={q.questionId || qi} className={cn('grid gap-2 rounded-xl border p-4', isWrong ? 'border-danger/50' : 'border-ink/10')} aria-invalid={isWrong || undefined}>
+                  <legend className='px-1 text-[15px] font-semibold text-ink'>{q.question}</legend>
                   {(q.options || []).map((opt, idx) => (
                     <Radio
                       key={idx}
@@ -64,7 +64,7 @@ export function TrainingQuiz({ state, onPassed }) {
                       label={opt}
                     />
                   ))}
-                  {isWrong && <p className='text-[13px] text-[#D93E39]'>إجابة هذا السؤال غير صحيحة</p>}
+                  {isWrong && <p className='text-[13px] text-danger'>إجابة هذا السؤال غير صحيحة</p>}
                 </fieldset>
               )
             })}

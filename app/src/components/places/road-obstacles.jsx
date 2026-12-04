@@ -8,7 +8,7 @@ export function RoadObstacles({ obstacles, error, onRetry }) {
   if (!obstacles.length) return null
   return (
     <section className={`${cardClass} grid gap-3 p-5 sm:p-6`} aria-labelledby='road-obstacles-title'>
-      <h2 id='road-obstacles-title' className='text-[17px] font-semibold text-[#172B2C]'>عوائق في الطرق العامة</h2>
+      <h2 id='road-obstacles-title' className='text-[17px] font-semibold text-ink'>عوائق في الطرق العامة</h2>
       {obstacles.map(o => (
         <Alert key={o.id} tone='warning' title={o.reportedAt ? <>أُبلغ عنه في <bdi className='tabular-nums'>{prettyDate(o.reportedAt)}</bdi></> : 'عائق'}>
           {o.description}

@@ -14,11 +14,11 @@ export function NewsletterForm() {
   const f = usePublicForm(EMPTY, { validate, submit, success: 'تم الاشتراك في النشرة البريدية' })
 
   return (
-    <form onSubmit={f.onSubmit} noValidate aria-labelledby='newsletter-title' className='relative grid gap-4 rounded-2xl bg-[#E3EFEF]/60 p-6'>
+    <form onSubmit={f.onSubmit} noValidate aria-labelledby='newsletter-title' className='relative grid gap-4 rounded-2xl bg-mint/60 p-6'>
       <div className='flex flex-wrap items-center justify-between gap-4'>
         <div>
-          <h2 id='newsletter-title' className='text-[18px] font-semibold text-[#172B2C]'>اشترك في النشرة البريدية</h2>
-          <p className='mt-1 text-[14px] text-[#595959]'>تصلك آخر الوظائف المهيأة وأخبار المبادرات</p>
+          <h2 id='newsletter-title' className='text-[18px] font-semibold text-ink'>اشترك في النشرة البريدية</h2>
+          <p className='mt-1 text-[14px] text-ink-muted'>تصلك آخر الوظائف المهيأة وأخبار المبادرات</p>
         </div>
         <div className='flex min-w-[260px] max-w-md flex-1 gap-2'>
           <Input type='email' dir='ltr' value={f.values.email} onChange={f.set('email')} maxLength={150} autoComplete='email' placeholder='name@example.com' aria-label='البريد الإلكتروني للاشتراك' className='text-end' />

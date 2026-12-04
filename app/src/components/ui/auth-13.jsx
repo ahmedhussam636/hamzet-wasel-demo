@@ -16,15 +16,15 @@ export default function Auth13() {
 
   return (
     <MotionConfig>
-      <div className='flex min-h-screen w-full flex-col bg-white font-sans text-[#172B2C] antialiased selection:bg-primary/15 selection:text-primary lg:flex-row'>
+      <div className='flex min-h-screen w-full flex-col bg-surface font-sans text-ink antialiased selection:bg-primary/15 selection:text-primary lg:flex-row'>
         <LoginHero />
         <LoginMobileHeader />
 
         <div className='flex w-full flex-col items-center justify-center px-4 pb-28 pt-10 sm:px-12 sm:py-12 lg:w-1/2'>
           <motion.div variants={containerVariants} initial='hidden' animate='visible' className='w-full max-w-[420px]'>
             <motion.div variants={itemVariants} className='mb-8'>
-              <h1 className='text-[32px] font-semibold leading-[1.25] text-[#172B2C] sm:text-[40px]'>الدخول إلى همزة وصل</h1>
-              <p className='mt-3 text-[16px] leading-[1.7] text-[#595959] text-balance'>الوظائف المهيأة والمتطوعون الموثقون في حساب واحد</p>
+              <h1 className='text-[32px] font-semibold leading-[1.25] text-ink sm:text-[40px]'>الدخول إلى همزة وصل</h1>
+              <p className='mt-3 text-[16px] leading-[1.7] text-ink-muted text-balance'>الوظائف المهيأة والمتطوعون الموثقون في حساب واحد</p>
             </motion.div>
 
             <LoginForm
@@ -41,7 +41,7 @@ export default function Auth13() {
               <GoogleSignInButton disabled={submitting} onBusy={setSubmitting} onError={setError} onResponse={onResponse} />
             </motion.div>
 
-            <motion.div variants={itemVariants} className='mt-8 flex flex-wrap items-center justify-between gap-3 text-[15px] text-[#595959]'>
+            <motion.div variants={itemVariants} className='mt-8 flex flex-wrap items-center justify-between gap-3 text-[15px] text-ink-muted'>
               <p>
                 ليس لديك حساب بعد؟{' '}
                 <Link to='/register' className={`font-semibold ${linkClass}`}>إنشاء حساب</Link>

@@ -9,7 +9,7 @@ export function OtpForm({ code, onChange, onSubmit, onResend, onEdit, busy, rese
   return (
     <form onSubmit={onSubmit} className='grid gap-4' noValidate>
       <Field className='gap-1.5'>
-        <FieldLabel htmlFor='reg-otp' className='text-[14px] font-medium text-[#172B2C]'>رمز التحقق (OTP)</FieldLabel>
+        <FieldLabel htmlFor='reg-otp' className='text-[14px] font-medium text-ink'>رمز التحقق (OTP)</FieldLabel>
         <Input
           id='reg-otp'
           dir='ltr'

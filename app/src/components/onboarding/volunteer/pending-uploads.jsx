@@ -14,7 +14,7 @@ function EmailCodeForm({ uploads, email }) {
   }
   return (
     <div className='grid gap-3'>
-      <p className='text-[15px] leading-[1.7] text-[#172B2C]'>
+      <p className='text-[15px] leading-[1.7] text-ink'>
         لإرسال صور الهوية للمراجعة، أكّد بريدك الإلكتروني <bdi dir='ltr' className='font-medium'>{email}</bdi> أولاً.
       </p>
       {!uploads.codeSent ? (
@@ -22,7 +22,7 @@ function EmailCodeForm({ uploads, email }) {
       ) : (
         <form onSubmit={submit} className='grid gap-2'>
           <Field className='gap-2'>
-            <FieldLabel htmlFor='vol-email-code' className='text-[14px] font-medium text-[#172B2C]'>الرمز المرسل إلى بريدك</FieldLabel>
+            <FieldLabel htmlFor='vol-email-code' className='text-[14px] font-medium text-ink'>الرمز المرسل إلى بريدك</FieldLabel>
             <div className='flex flex-wrap gap-2'>
               <Input
                 id='vol-email-code'
@@ -37,11 +37,11 @@ function EmailCodeForm({ uploads, email }) {
               <Button type='submit' loading={uploads.verifying} disabled={code.length !== 6}>تأكيد وإرسال الصور</Button>
             </div>
           </Field>
-          <p className='text-[13px] text-[#595959]'>
+          <p className='text-[13px] text-ink-muted'>
             لم يصلك الرمز؟{' '}
             {uploads.resendSec > 0
               ? <span className='tabular-nums'>أعد الطلب بعد {uploads.resendSec} ثانية</span>
-              : <button type='button' onClick={uploads.sendCode} className='font-medium text-[#174B4E] underline underline-offset-4'>إعادة الإرسال</button>}
+              : <button type='button' onClick={uploads.sendCode} className='font-medium text-brand underline underline-offset-4'>إعادة الإرسال</button>}
           </p>
         </form>
       )}
@@ -55,7 +55,7 @@ export function PendingUploads({ uploads, email }) {
   }
   if (!uploads.emailVerified) {
     return (
-      <div className='grid w-full gap-3 rounded-2xl border border-[#174B4E]/25 bg-[#F4F9F9] p-5 text-start'>
+      <div className='grid w-full gap-3 rounded-2xl border border-brand/25 bg-sky-faint p-5 text-start'>
         <EmailCodeForm uploads={uploads} email={email} />
       </div>
     )

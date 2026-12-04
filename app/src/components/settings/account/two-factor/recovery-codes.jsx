@@ -12,11 +12,11 @@ export function RecoveryCodes({ codes, onDone }) {
     if (await toast.copy(codes.join('\n'), e.currentTarget, { success: 'تم النسخ' })) setCopied(true)
   }
   return (
-    <div role='region' aria-label='رموز الاسترداد' className='grid gap-3 rounded-xl border border-[#174B4E]/25 bg-[#F4F9F9] p-4'>
-      <p className='text-[14px] font-semibold text-[#174B4E]'>رموز الاسترداد (احفظها في مكان آمن الآن، لن نعرضها مرة أخرى):</p>
+    <div role='region' aria-label='رموز الاسترداد' className='grid gap-3 rounded-xl border border-brand/25 bg-sky-faint p-4'>
+      <p className='text-[14px] font-semibold text-brand'>رموز الاسترداد (احفظها في مكان آمن الآن، لن نعرضها مرة أخرى):</p>
       <div dir='ltr' className='grid grid-cols-2 gap-2 sm:grid-cols-4'>
         {codes.map(c => (
-          <code key={c} className='rounded-lg bg-white px-2.5 py-1.5 text-center text-[13px] font-medium text-[#172B2C]'>{c}</code>
+          <code key={c} className='rounded-lg bg-surface px-2.5 py-1.5 text-center text-[13px] font-medium text-ink'>{c}</code>
         ))}
       </div>
       <div className='flex flex-wrap gap-2'>

@@ -14,8 +14,8 @@ export function InquiryCard({ inquiry, side, pending, onSend }) {
     <article className={`${cardClass} grid gap-3 p-5`}>
       <div className='flex flex-wrap items-start justify-between gap-2'>
         <div>
-          <Title className='text-[17px] font-semibold text-[#172B2C]'>{inquiry.subject}</Title>
-          <p className='text-[13px] text-[#595959]'>
+          <Title className='text-[17px] font-semibold text-ink'>{inquiry.subject}</Title>
+          <p className='text-[13px] text-ink-muted'>
             {sender ? `إلى ${other}` : `من ${other}`}
             {inquiry.itemTitle && <> · عن «{inquiry.itemTitle}»</>}
           </p>

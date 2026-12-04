@@ -33,7 +33,7 @@ export function VolunteerLocationFields({ lookups, value, onChange }) {
         <Field>
           <FieldLabel htmlFor='s-city' className='text-[15px]'>
             المنطقة
-            {areas.loading && <Spinner className='size-4 text-[#174B4E]' aria-hidden='true' />}
+            {areas.loading && <Spinner className='size-4 text-brand' aria-hidden='true' />}
           </FieldLabel>
           <NativeSelect
             id='s-city'
@@ -47,7 +47,7 @@ export function VolunteerLocationFields({ lookups, value, onChange }) {
             {areaNames.map(a => <option key={a} value={a}>{a}</option>)}
           </NativeSelect>
           {areas.error && (
-            <button type='button' onClick={areas.reload} className='w-fit text-[13px] font-medium text-[#D93E39] underline underline-offset-4'>
+            <button type='button' onClick={areas.reload} className='w-fit text-[13px] font-medium text-danger underline underline-offset-4'>
               تعذر تحميل المناطق، أعد المحاولة
             </button>
           )}
@@ -56,8 +56,8 @@ export function VolunteerLocationFields({ lookups, value, onChange }) {
 
       <div className='grid gap-1'>
         <div className='flex items-baseline justify-between gap-3'>
-          <label htmlFor='s-dist' className='text-[15px] font-medium text-[#172B2C]'>أقصى مسافة يمكنك التحرك فيها</label>
-          <span className='text-[15px] font-semibold tabular-nums text-[#174B4E]'>{distance} كم</span>
+          <label htmlFor='s-dist' className='text-[15px] font-medium text-ink'>أقصى مسافة يمكنك التحرك فيها</label>
+          <span className='text-[15px] font-semibold tabular-nums text-brand'>{distance} كم</span>
         </div>
         <input
           id='s-dist'
@@ -66,7 +66,7 @@ export function VolunteerLocationFields({ lookups, value, onChange }) {
           max={MAX_KM}
           value={distance}
           onChange={e => set({ distance: Number(e.target.value) })}
-          className='h-10 w-full accent-[#174B4E]'
+          className='h-10 w-full accent-brand'
         />
       </div>
 

@@ -23,8 +23,8 @@ export function StepHelpMode({ value, onChange }) {
               aria-pressed={selected}
               onClick={() => onChange(opt.id)}
               className={cn(
-                'flex w-full items-center justify-between gap-4 rounded-2xl border bg-white px-5 py-4 text-start transition-colors',
-                selected ? 'border-[#174B4E] bg-[#F4F9F9] ring-1 ring-[#174B4E]' : 'border-[#172B2C]/14 hover:border-[#174B4E]/50',
+                'flex w-full items-center justify-between gap-4 rounded-2xl border bg-surface px-5 py-4 text-start transition-colors',
+                selected ? 'border-brand bg-sky-faint ring-1 ring-brand' : 'border-ink/14 hover:border-brand/50',
               )}
             >
               <div className='flex items-start gap-3.5'>
@@ -32,17 +32,17 @@ export function StepHelpMode({ value, onChange }) {
                   aria-hidden='true'
                   className={cn(
                     'mt-1 flex size-6 shrink-0 items-center justify-center rounded-full border-2 transition-colors',
-                    selected ? 'border-[#174B4E] bg-[#174B4E] text-white' : 'border-[#172B2C]/25 bg-white',
+                    selected ? 'border-brand bg-brand-solid text-white' : 'border-ink/25 bg-surface',
                   )}
                 >
                   {selected && <Check className='size-3.5' strokeWidth={2.8} />}
                 </span>
                 <div>
-                  <span className='block text-[16px] font-semibold text-[#172B2C]'>{opt.title}</span>
-                  <span className='mt-1 block text-[13px] leading-relaxed text-[#595959]'>{opt.desc}</span>
+                  <span className='block text-[16px] font-semibold text-ink'>{opt.title}</span>
+                  <span className='mt-1 block text-[13px] leading-relaxed text-ink-muted'>{opt.desc}</span>
                 </div>
               </div>
-              <span className='flex size-12 shrink-0 items-center justify-center rounded-xl bg-[#E3EFEF] text-[#174B4E]' aria-hidden='true'>
+              <span className='flex size-12 shrink-0 items-center justify-center rounded-xl bg-mint text-brand' aria-hidden='true'>
                 <Icon className='size-6' strokeWidth={1.75} />
               </span>
             </button>

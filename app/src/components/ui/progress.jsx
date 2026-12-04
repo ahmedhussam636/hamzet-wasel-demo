@@ -22,7 +22,7 @@ function ProgressTrack({ className, ...props }) {
   return (
     <ProgressPrimitive.Track
       data-slot='progress-track'
-      className={cn('relative h-2 w-full overflow-hidden rounded-full bg-[#174B4E]/12', className)}
+      className={cn('relative h-2 w-full overflow-hidden rounded-full bg-brand/12', className)}
       {...props}
     />
   )
@@ -33,8 +33,8 @@ function ProgressIndicator({ className, ...props }) {
     <ProgressPrimitive.Indicator
       data-slot='progress-indicator'
       className={cn(
-        'h-full rounded-full bg-[#174B4E] transition-[width] duration-300 ease-out',
-        'data-[complete]:bg-[#174B4E]',
+        'h-full rounded-full bg-brand-solid transition-[width] duration-300 ease-out',
+        'data-[complete]:bg-brand-solid',
         'data-[indeterminate]:w-2/5 data-[indeterminate]:animate-[hw-upload-bar_1.2s_ease-in-out_infinite] motion-reduce:data-[indeterminate]:animate-none',
         className,
       )}
@@ -47,7 +47,7 @@ function ProgressLabel({ className, ...props }) {
   return (
     <ProgressPrimitive.Label
       data-slot='progress-label'
-      className={cn('text-[14px] font-medium text-[#172B2C]', className)}
+      className={cn('text-[14px] font-medium text-ink', className)}
       {...props}
     />
   )
@@ -57,7 +57,7 @@ function ProgressValue({ className, ...props }) {
   return (
     <ProgressPrimitive.Value
       data-slot='progress-value'
-      className={cn('text-[13px] font-medium text-[#595959] tabular-nums', className)}
+      className={cn('text-[13px] font-medium text-ink-muted tabular-nums', className)}
       {...props}
     />
   )

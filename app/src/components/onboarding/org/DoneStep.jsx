@@ -7,17 +7,17 @@ export function DoneStep({ name, summary, approvalNote, finalize }) {
   const { status, failures, submitted, retry } = finalize
   return (
     <div className='grid justify-items-center gap-4 py-6 text-center'>
-      <div className='flex size-14 items-center justify-center rounded-full bg-[#E3EFEF] text-[#174B4E]'>
+      <div className='flex size-14 items-center justify-center rounded-full bg-mint text-brand'>
         <CheckCircle2 className='size-8' strokeWidth={1.75} />
       </div>
       <div>
-        <h1 className='text-[26px] font-semibold leading-[1.35] text-[#172B2C] sm:text-[30px]'>تم إنشاء حسابك</h1>
-        <p className='mt-2 max-w-md text-[16px] leading-[1.7] text-[#595959]'>تم تسجيل «{name}». {summary}</p>
+        <h1 className='text-[26px] font-semibold leading-[1.35] text-ink sm:text-[30px]'>تم إنشاء حسابك</h1>
+        <p className='mt-2 max-w-md text-[16px] leading-[1.7] text-ink-muted'>تم تسجيل «{name}». {summary}</p>
       </div>
 
       {status === 'working' && (
-        <p role='status' aria-live='polite' className='flex items-center gap-2 text-[15px] text-[#595959]'>
-          <Loader size='sm' className='text-[#174B4E]' label='جاري رفع الملفات' />
+        <p role='status' aria-live='polite' className='flex items-center gap-2 text-[15px] text-ink-muted'>
+          <Loader size='sm' className='text-brand' label='جاري رفع الملفات' />
           جاري رفع الشعار والمستندات وإرسالها للمراجعة…
         </p>
       )}

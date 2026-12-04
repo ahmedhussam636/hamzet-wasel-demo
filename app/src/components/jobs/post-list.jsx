@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { PostCardSkeleton } from '@/components/ui/post-card'
 import { Spinner } from '@/components/ui/spinner'
 import { UserPostCard } from './user-post-card'
 
@@ -59,10 +60,18 @@ export function PostList({
         ))}
       </ul>
 
-      {(loading || loadingMore) && (
-        <div role='status' className='flex items-center justify-center gap-2 py-3 text-[14px] text-[#595959]'>
-          <Spinner className='text-[#174B4E]' aria-hidden='true' />
-          <span>جارٍ تحميل المنشورات…</span>
+      {loading && visible.length === 0 && (
+        <div role='status' aria-busy='true' className='grid gap-4'>
+          <span className='sr-only'>جارٍ تحميل المنشورات</span>
+          <PostCardSkeleton />
+          <PostCardSkeleton />
+        </div>
+      )}
+
+      {loadingMore && (
+        <div role='status' className='flex items-center justify-center gap-2 py-3 text-[14px] text-ink-muted'>
+          <Spinner className='text-brand' aria-hidden='true' />
+          <span>جارٍ تحميل المزيد من المنشورات…</span>
         </div>
       )}
 

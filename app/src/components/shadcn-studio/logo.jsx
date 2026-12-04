@@ -13,7 +13,7 @@ const Logo = ({ className, light, stacked = false }) => {
   return (
     <div className={cn('flex items-center gap-2.5', className)}>
       <img src={`${BASE}logo-icon.png`} alt='' aria-hidden='true' className='h-8 w-auto object-contain' />
-      <span className={cn('text-[18px] font-semibold tracking-normal', light ? 'text-white' : 'text-[#174B4E]')}>
+      <span className={cn('text-[18px] font-semibold tracking-normal', light ? 'text-white' : 'text-brand')}>
         همزة وصل
       </span>
     </div>

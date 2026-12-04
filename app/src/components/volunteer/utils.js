@@ -25,9 +25,9 @@ export const OFFER_STATUS_LABEL = {
   withdrawn: 'سحبت العرض',
 }
 
-export const linkButton = 'inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-[#174B4E] px-5 text-[15px] font-semibold text-white transition-colors hover:bg-[#237272] focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#174B4E]/30'
+export const linkButton = 'inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-brand-solid px-5 text-[15px] font-semibold text-white transition-colors hover:bg-brand-2-solid focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand/30'
 
-export const sectionHeading = 'text-[20px] font-semibold text-[#172B2C]'
+export const sectionHeading = 'text-[20px] font-semibold text-ink'
 
 export const firstName = name => (typeof name === 'string' && name.trim() ? name.trim().split(/\s+/)[0] : 'صاحب الطلب')
 

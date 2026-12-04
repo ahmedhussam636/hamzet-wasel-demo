@@ -10,7 +10,7 @@ function MoreMenu({ items, onClose }) {
       <div
         role='menu'
         aria-label='المزيد من الصفحات'
-        className='enter fixed bottom-20 end-3 z-10 min-w-[180px] rounded-2xl border border-[#172B2C]/14 bg-white p-2 shadow-[0_8px_24px_rgba(23,43,44,0.08)]'
+        className='enter fixed bottom-20 end-3 z-10 min-w-[180px] rounded-2xl border border-ink/14 bg-surface p-2 shadow-[0_8px_24px_rgba(23,43,44,0.08)]'
       >
         {items.map(({ to, label, icon: Icon }) => (
           <NavLink
@@ -20,7 +20,7 @@ function MoreMenu({ items, onClose }) {
             onClick={onClose}
             className={({ isActive }) => cn(
               'flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-[14px] transition-colors',
-              isActive ? 'bg-[#E3EFEF] font-semibold text-[#174B4E]' : 'text-[#172B2C] hover:bg-[#F5E8DF4D]',
+              isActive ? 'bg-mint font-semibold text-brand' : 'text-ink hover:bg-warm',
             )}
           >
             <Icon className='size-4' strokeWidth={1.75} aria-hidden='true' />
@@ -44,7 +44,7 @@ export function MobileTabBar({ items }) {
   return (
     <>
       {moreOpen && hasMore && <MoreMenu items={extra} onClose={() => setMoreOpen(false)} />}
-      <nav className='fixed inset-x-0 bottom-0 z-30 flex h-16 items-stretch justify-around border-t border-[#172B2C]/14 bg-white px-1 md:hidden' aria-label='شريط التنقل السفلي'>
+      <nav className='fixed inset-x-0 bottom-0 z-30 flex h-16 items-stretch justify-around border-t border-ink/14 bg-surface px-1 md:hidden' aria-label='شريط التنقل السفلي'>
         {primary.map(({ to, label, icon: Icon }) => (
           <NavLink
             key={to}
@@ -52,7 +52,7 @@ export function MobileTabBar({ items }) {
             onClick={() => setMoreOpen(false)}
             className={({ isActive }) => cn(
               'flex flex-1 flex-col items-center justify-center gap-0.5 border-t-2 text-[12px] transition-colors',
-              isActive ? 'border-[#E14A22] font-semibold text-[#174B4E]' : 'border-transparent text-[#595959]',
+              isActive ? 'border-copper font-semibold text-brand' : 'border-transparent text-ink-muted',
             )}
           >
             <Icon className='size-[18px]' strokeWidth={1.75} aria-hidden='true' />
@@ -68,7 +68,7 @@ export function MobileTabBar({ items }) {
             onClick={() => setMoreOpen(o => !o)}
               className={cn(
                 'flex flex-1 flex-col items-center justify-center gap-0.5 text-[12px] transition-colors',
-                moreOpen || extraActive ? 'font-semibold text-[#174B4E]' : 'text-[#595959]',
+                moreOpen || extraActive ? 'font-semibold text-brand' : 'text-ink-muted',
               )}
           >
             <MoreHorizontal className='size-[18px]' strokeWidth={1.75} aria-hidden='true' />

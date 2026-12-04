@@ -17,10 +17,10 @@ export function OrgReviewRow({ review, pending, onDecide }) {
       <div className='flex flex-wrap items-center justify-between gap-x-6 gap-y-4'>
         <div className='grid min-w-0 gap-1'>
           <div className='flex flex-wrap items-center gap-2'>
-            <p className='text-[17px] font-semibold text-[#172B2C]'>{name}</p>
+            <p className='text-[17px] font-semibold text-ink'>{name}</p>
             <WaitingBadge>تنتظر الاعتماد</WaitingBadge>
           </div>
-          <p className='text-[14px] text-[#595959]'>
+          <p className='text-[14px] text-ink-muted'>
             {orgTypeLabel(review.organizationType)}
             {review.requestedAt && <>، قُدم الطلب في <bdi className='tabular-nums'>{prettyDate(review.requestedAt)}</bdi></>}
           </p>
@@ -29,7 +29,7 @@ export function OrgReviewRow({ review, pending, onDecide }) {
             aria-expanded={open}
             aria-controls={detailsId}
             onClick={() => setOpen(o => !o)}
-            className='justify-self-start text-[14px] font-medium text-[#174B4E] underline underline-offset-4'
+            className='justify-self-start text-[14px] font-medium text-brand underline underline-offset-4'
           >
             {open ? 'إخفاء ملف الجهة' : 'عرض ملف الجهة والمستندات'}
           </button>

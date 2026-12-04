@@ -4,13 +4,13 @@ import { safeUrl } from '@/lib/api/client'
 import { pick, reasons as normalizeReasons } from '@/lib/api/normalize'
 import { cn } from '@/lib/utils'
 
-export const focusRing = 'focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#174B4E]/30'
+export const focusRing = 'focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand/30'
 
 // Quiet social action: grey text, mist fill only when pressed
 export const actionClass = on => cn(
   'inline-flex min-h-10 items-center gap-1.5 rounded-lg px-3 text-[14px] font-medium transition-colors',
   focusRing,
-  on ? 'bg-[#E3EFEF] text-[#174B4E]' : 'text-[#595959] hover:bg-[#172B2C]/5 hover:text-[#172B2C]',
+  on ? 'bg-mint text-brand' : 'text-ink-muted hover:bg-ink/5 hover:text-ink',
 )
 
 const dayMonth = new Intl.DateTimeFormat('ar-EG-u-nu-latn', { day: 'numeric', month: 'long' })

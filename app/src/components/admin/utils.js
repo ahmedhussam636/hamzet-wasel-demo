@@ -46,7 +46,7 @@ export const SOCIAL_LABEL = { facebook: 'فيسبوك', linkedin: 'لينكد إ
 export const AUDIT_PER_PAGE = 10
 export const QUEUE_PAGE_SIZE = 100
 
-export const sectionTitle = 'text-[20px] font-semibold text-[#172B2C]'
+export const sectionTitle = 'text-[20px] font-semibold text-ink'
 export const queueRow = 'grid gap-4 px-5 py-5 sm:px-6'
 export const actionBtn = 'h-10 px-4 text-[14px]'
 

@@ -24,7 +24,7 @@ function NativeSelect({ className, wrapperClassName, size = 'default', children,
       </FieldPrimitive.Control>
       <ChevronDown
         aria-hidden='true'
-        className='pointer-events-none absolute end-3 top-1/2 size-4 -translate-y-1/2 text-[#595959]'
+        className='pointer-events-none absolute end-3 top-1/2 size-4 -translate-y-1/2 text-ink-muted'
       />
     </div>
   )

@@ -43,7 +43,7 @@ export function ProductForm({ editing, onSaved, onCancel }) {
 
   return (
     <form onSubmit={submit} className={cn(cardClass, 'grid gap-4 p-5 sm:p-6')} aria-busy={saving}>
-      <h2 className='text-[18px] font-semibold text-[#172B2C]'>
+      <h2 className='text-[18px] font-semibold text-ink'>
         {editing ? 'تعديل المنتج' : 'إضافة منتج جديد'}
       </h2>
       <div className='grid gap-4 sm:grid-cols-2'>

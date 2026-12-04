@@ -43,7 +43,7 @@ export function LoginForm({ submitting, setSubmitting, error, setError, remember
     <form className='flex flex-col gap-5' onSubmit={submit} noValidate>
       <motion.div variants={itemVariants}>
         <Field invalid={!!error}>
-          <FieldLabel htmlFor='email' className='text-[15px] font-medium text-[#172B2C]'>البريد الإلكتروني أو رقم الهاتف</FieldLabel>
+          <FieldLabel htmlFor='email' className='text-[15px] font-medium text-ink'>البريد الإلكتروني أو رقم الهاتف</FieldLabel>
           <Input
             id='email'
             size='lg'
@@ -63,7 +63,7 @@ export function LoginForm({ submitting, setSubmitting, error, setError, remember
 
       <motion.div variants={itemVariants}>
         <Field invalid={!!error}>
-          <FieldLabel htmlFor='password' className='text-[15px] font-medium text-[#172B2C]'>كلمة المرور</FieldLabel>
+          <FieldLabel htmlFor='password' className='text-[15px] font-medium text-ink'>كلمة المرور</FieldLabel>
           <PasswordField id='password' value={password} onChange={v => { setPassword(v); setError('') }} invalid={!!error} describedBy={errorId} />
         </Field>
       </motion.div>

@@ -35,7 +35,7 @@ export function WorkSection({ lookups, consent }) {
       {!consent.granted ? (
         <Alert tone='info'>
           {consent.loading
-            ? <span role='status' className='flex items-center gap-2'><Spinner className='size-4 text-[#174B4E]' aria-hidden='true' />جاري التحقق من موافقتك…</span>
+            ? <span role='status' className='flex items-center gap-2'><Spinner className='size-4 text-brand' aria-hidden='true' />جاري التحقق من موافقتك…</span>
             : 'نحفظ تفضيلات العمل بعد موافقتك على حفظ احتياجاتك في القسم السابق.'}
         </Alert>
       ) : (

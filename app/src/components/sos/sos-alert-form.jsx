@@ -1,45 +1,27 @@
 import { useState } from 'react'
-import { MapPin, Siren } from 'lucide-react'
+import { Siren } from 'lucide-react'
 import { sos } from '@/lib/api/endpoints'
 import { useAction } from '@/lib/async'
 import { Alert, cardClass } from '@/components/kit'
 import { useToast } from '@/components/toast'
 import { Button } from '@/components/ui/button'
 import { Field, FieldLabel, FieldOptional } from '@/components/ui/field'
-import { Input } from '@/components/ui/input'
+import { LocationPicker } from '@/components/ui/location-picker'
 import { Textarea } from '@/components/ui/textarea'
 import { cn } from '@/lib/utils'
 import { LIMITS, parseCoords } from './utils'
 
 const DEFAULT_MESSAGE = 'نداء طوارئ من منصة همزة وصل'
 
-// POST /sos/alerts. Location is read only when the person presses the button.
+// POST /sos/alerts. The device location is read only when the person presses the button;
+// otherwise they drop the pin on the map.
 export function SosAlertForm({ hasContacts, onSent }) {
   const { toast } = useToast()
   const { run, isPending } = useAction()
   const [message, setMessage] = useState('')
   const [coords, setCoords] = useState({ latitude: '', longitude: '' })
-  const [locating, setLocating] = useState(false)
   const [error, setError] = useState('')
   const sending = isPending('alert')
-
-  const detectLocation = () => {
-    if (!navigator.geolocation) return toast('المتصفح لا يدعم تحديد الموقع الجغرافي', 'info', { id: 'sos-locate' })
-    setLocating(true)
-    navigator.geolocation.getCurrentPosition(
-      pos => {
-        setCoords({ latitude: pos.coords.latitude.toFixed(6), longitude: pos.coords.longitude.toFixed(6) })
-        setLocating(false)
-        setError('')
-        toast('تم تحديد موقعك الحالي', 'success', { id: 'sos-locate' })
-      },
-      () => {
-        setLocating(false)
-        toast('تعذر تحديد موقعك تلقائياً. أدخل الإحداثيات يدوياً.', 'error', { id: 'sos-locate' })
-      },
-      { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 },
-    )
-  }
 
   const submit = async e => {
     e.preventDefault()
@@ -60,14 +42,14 @@ export function SosAlertForm({ hasContacts, onSent }) {
   }
 
   return (
-    <form onSubmit={submit} noValidate className={cn(cardClass, 'grid gap-4 border-[#D93E39]/30 bg-[#FFF8F6] p-5 sm:p-6')} aria-labelledby='sos-title'>
+    <form onSubmit={submit} noValidate className={cn(cardClass, 'grid gap-4 border-danger/30 bg-peach-faint p-5 sm:p-6')} aria-labelledby='sos-title'>
       <div className='flex items-center gap-3'>
-        <span className='flex size-11 items-center justify-center rounded-xl bg-[#FDEDE7] text-[#C8401A]'>
+        <span className='flex size-11 items-center justify-center rounded-xl bg-peach text-clay'>
           <Siren className='size-6' aria-hidden='true' />
         </span>
         <div>
-          <h2 id='sos-title' className='text-[20px] font-semibold text-[#172B2C]'>إرسال نداء طوارئ الآن</h2>
-          <p className='text-[14px] text-[#595959]'>يُرسل التنبيه مباشرة إلى جهات اتصال الطوارئ المسجلة لديك</p>
+          <h2 id='sos-title' className='text-[20px] font-semibold text-ink'>إرسال نداء طوارئ الآن</h2>
+          <p className='text-[14px] text-ink-muted'>يُرسل التنبيه مباشرة إلى جهات اتصال الطوارئ المسجلة لديك</p>
         </div>
       </div>
 
@@ -85,16 +67,18 @@ export function SosAlertForm({ hasContacts, onSent }) {
         />
       </Field>
 
-      <div className='grid gap-3 sm:grid-cols-2'>
-        <Input dir='ltr' inputMode='decimal' value={coords.latitude} onChange={e => { setCoords(c => ({ ...c, latitude: e.target.value })); setError('') }} placeholder='خط العرض (Latitude)' aria-label='خط العرض' className='text-end' />
-        <Input dir='ltr' inputMode='decimal' value={coords.longitude} onChange={e => { setCoords(c => ({ ...c, longitude: e.target.value })); setError('') }} placeholder='خط الطول (Longitude)' aria-label='خط الطول' className='text-end' />
-      </div>
+      <fieldset className='grid gap-2'>
+        <legend className='mb-2 text-[14px] font-medium text-ink'>موقعك الآن</legend>
+        <LocationPicker
+          idBase='sos'
+          value={coords.latitude !== '' ? { lat: Number(coords.latitude), lng: Number(coords.longitude) } : null}
+          onChange={p => { setCoords(p ? { latitude: String(p.lat), longitude: String(p.lng) } : { latitude: '', longitude: '' }); setError('') }}
+          onError={msg => toast(msg, 'error', { id: 'sos-locate' })}
+          height={220}
+        />
+      </fieldset>
 
       <div className='flex flex-wrap gap-2'>
-        <Button type='button' variant='outline' loading={locating} onClick={detectLocation}>
-          {!locating && <MapPin className='size-4' aria-hidden='true' />}
-          {locating ? 'جارٍ تحديد الموقع…' : 'تحديد موقعي الحالي'}
-        </Button>
         <Button type='submit' variant='destructive' size='lg' loading={sending}>
           {!sending && <Siren className='size-4' aria-hidden='true' />}
           {sending ? 'جارٍ الإرسال…' : 'إرسال نداء الطوارئ'}

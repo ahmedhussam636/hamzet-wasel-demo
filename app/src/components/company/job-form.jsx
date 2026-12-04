@@ -52,8 +52,8 @@ export function JobForm({ job, onDone }) {
   return (
     <form onSubmit={submit} className={`${cardClass} enter grid gap-6 p-6`} aria-labelledby={titleId} aria-busy={saving || undefined}>
       <div>
-        <h2 id={titleId} className='text-[20px] font-semibold text-[#172B2C]'>{editing ? 'تعديل الوظيفة' : 'وظيفة جديدة'}</h2>
-        <p className='mt-1 text-[14px] text-[#595959]'>تُحسب نسبة توافق الوظيفة مع كل باحث من التسهيلات التي تختارها هنا</p>
+        <h2 id={titleId} className='text-[20px] font-semibold text-ink'>{editing ? 'تعديل الوظيفة' : 'وظيفة جديدة'}</h2>
+        <p className='mt-1 text-[14px] text-ink-muted'>تُحسب نسبة توافق الوظيفة مع كل باحث من التسهيلات التي تختارها هنا</p>
       </div>
       <Field>
         <FieldLabel htmlFor='jt' className={labelClass}>المسمى الوظيفي</FieldLabel>
@@ -108,7 +108,7 @@ export function JobForm({ job, onDone }) {
         <Input id='ja' maxLength={1000} placeholder='مثال: المقر مزود بمصعد ومنحدر، والمقابلات متاحة عبر الإنترنت' value={f.accessibility_information} onChange={e => set({ accessibility_information: e.target.value })} />
       </Field>
       {error && <Alert tone='error'>{error}</Alert>}
-      <div className='flex flex-wrap items-center gap-2 border-t border-[#172B2C]/10 pt-5'>
+      <div className='flex flex-wrap items-center gap-2 border-t border-ink/10 pt-5'>
         <Button type='submit' size='lg' loading={saving} className='h-10 px-4 text-[15px]'>
           {saving ? 'جارٍ الحفظ…' : editing ? 'حفظ التعديلات' : 'نشر الوظيفة'}
         </Button>

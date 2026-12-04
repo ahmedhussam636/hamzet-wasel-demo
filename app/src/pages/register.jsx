@@ -26,14 +26,14 @@ const FLOWS = {
 function RoleRail() {
   return (
     <div>
-      <h2 className='text-[20px] font-semibold leading-[1.4] text-[#172B2C]'>حساب جديد</h2>
-      <p className='mt-2 text-[14px] leading-[1.7] text-[#595959]'>
+      <h2 className='text-[20px] font-semibold leading-[1.4] text-ink'>حساب جديد</h2>
+      <p className='mt-2 text-[14px] leading-[1.7] text-ink-muted'>
         همزة وصل تربط أصحاب الإعاقة في مصر بوظائف مهيأة لاحتياجاتهم، وبمتطوعين موثقين يساعدونهم في المهام اليومية.
       </p>
-      <p className='mt-4 text-[14px] leading-[1.7] text-[#595959]'>
+      <p className='mt-4 text-[14px] leading-[1.7] text-ink-muted'>
         تنضم الشركات والجمعيات والمتاجر بعد مراجعة مستنداتها من فريق المنصة.
       </p>
-      <p className='mt-8 border-t border-[#172B2C]/10 pt-6 text-[14px] leading-[1.7] text-[#172B2C]'>
+      <p className='mt-8 border-t border-ink/10 pt-6 text-[14px] leading-[1.7] text-ink'>
         يمكنك تكبير الخط أو تشغيل قارئ الشاشة في أي وقت من زر «الإتاحة» أسفل الصفحة.
       </p>
     </div>
@@ -57,8 +57,8 @@ export default function Register() {
   return (
     <OnboardingFrame rail={<RoleRail />}>
       <div className='enter'>
-        <h1 className='text-[26px] font-semibold leading-[1.35] text-[#172B2C] sm:text-[30px]'>كيف ستستخدم همزة وصل؟</h1>
-        <p className='mt-2 max-w-[52ch] text-[16px] leading-[1.7] text-[#595959]'>اختر نوع حسابك، ولكل نوع خطوات تسجيل خاصة به.</p>
+        <h1 className='text-[26px] font-semibold leading-[1.35] text-ink sm:text-[30px]'>كيف ستستخدم همزة وصل؟</h1>
+        <p className='mt-2 max-w-[52ch] text-[16px] leading-[1.7] text-ink-muted'>اختر نوع حسابك، ولكل نوع خطوات تسجيل خاصة به.</p>
 
         <ul className='mt-8 grid gap-3'>
           {PUBLIC_ROLES.map(r => {
@@ -68,17 +68,17 @@ export default function Register() {
                 <button
                   type='button'
                   onClick={() => setActiveFlow(r.id)}
-                  className='group flex min-h-[88px] w-full items-center gap-4 rounded-2xl border border-[#172B2C]/14 bg-white p-4 text-start transition-colors hover:border-[#174B4E]/50 hover:bg-[#F4F9F9] sm:p-5'
+                  className='group flex min-h-[88px] w-full items-center gap-4 rounded-2xl border border-ink/14 bg-surface p-4 text-start transition-colors hover:border-brand/50 hover:bg-sky-faint sm:p-5'
                 >
-                  <span className='flex size-11 shrink-0 items-center justify-center rounded-xl bg-[#E3EFEF] text-[#174B4E]'>
+                  <span className='flex size-11 shrink-0 items-center justify-center rounded-xl bg-mint text-brand'>
                     <Icon className='size-5' aria-hidden='true' />
                   </span>
                   <span className='min-w-0 flex-1'>
-                    <span className='block text-[17px] font-semibold text-[#172B2C]'>{r.label}</span>
-                    <span className='mt-0.5 block text-[14px] leading-[1.6] text-[#595959]'>{r.desc}</span>
+                    <span className='block text-[17px] font-semibold text-ink'>{r.label}</span>
+                    <span className='mt-0.5 block text-[14px] leading-[1.6] text-ink-muted'>{r.desc}</span>
                   </span>
-                  <span className='hidden shrink-0 text-[13px] tabular-nums text-[#595959] sm:block'>{r.steps} خطوات</span>
-                  <ChevronLeft className='size-5 shrink-0 text-[#595959] transition-colors group-hover:text-[#174B4E]' aria-hidden='true' />
+                  <span className='hidden shrink-0 text-[13px] tabular-nums text-ink-muted sm:block'>{r.steps} خطوات</span>
+                  <ChevronLeft className='size-5 shrink-0 text-ink-muted transition-colors group-hover:text-brand' aria-hidden='true' />
                 </button>
               </li>
             )

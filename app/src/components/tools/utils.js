@@ -19,8 +19,8 @@ export const toPhrase = (p, i) => ({
 })
 
 export const phraseButtonClass = active => [
-  'flex min-h-11 w-full items-center justify-between gap-3 rounded-xl border px-4 py-2.5 text-start text-[15px] leading-[1.6] transition-colors focus-visible:ring-3 focus-visible:ring-[#174B4E]/25',
+  'flex min-h-11 w-full items-center justify-between gap-3 rounded-xl border px-4 py-2.5 text-start text-[15px] leading-[1.6] transition-colors focus-visible:ring-3 focus-visible:ring-brand/25',
   active
-    ? 'border-[#174B4E] bg-[#F4F9F9] text-[#172B2C] ring-1 ring-[#174B4E]'
-    : 'border-[#172B2C]/14 bg-white text-[#172B2C] hover:border-[#174B4E]/50',
+    ? 'border-brand bg-sky-faint text-ink ring-1 ring-brand'
+    : 'border-ink/14 bg-surface text-ink hover:border-brand/50',
 ].join(' ')

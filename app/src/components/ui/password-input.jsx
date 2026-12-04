@@ -1,40 +1,45 @@
-import { useState } from 'react'
-import { Eye, EyeOff } from 'lucide-react'
-import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group'
+import { PasswordField } from '@/components/arc/password-field/password-field'
+import { PasswordStrength, createPasswordRules } from '@/components/arc/password-strength/password-strength'
+import { MIN_PASSWORD } from '@/lib/api/normalize'
 import { cn } from '@/lib/utils'
 
-// Password field built from coss InputGroup: the input plus a show/hide toggle addon.
+// App-facing password fields on the uiarc components. Forms label them from outside
+// (FieldLabel htmlFor={id}), so the arc components' own empty <label> is hidden.
 // Pass `shown`/`onShownChange` to share visibility between a password and its confirmation.
-export function PasswordInput({ shown, onShownChange, showToggle = true, className, groupClassName, size, ...props }) {
-  const [localShown, setLocalShown] = useState(false)
-  const visible = shown ?? localShown
-  const setVisible = onShownChange ?? setLocalShown
 
+// Typing an existing password (login, confirmation, current password)
+export function PasswordInput({ shown, onShownChange, showToggle = true, className, groupClassName, size: _size, ...props }) {
   return (
-    <InputGroup className={groupClassName}>
-      <InputGroupInput
-        type={visible ? 'text' : 'password'}
-        dir='ltr'
+    <div className={cn('[&_label:empty]:hidden', groupClassName)}>
+      <PasswordField
         maxLength={128}
-        size={size}
-        className={cn('text-end', className)}
+        visible={shown}
+        onVisibleChange={onShownChange}
+        showToggle={showToggle}
+        className={className}
         {...props}
       />
-      {showToggle && (
-        <InputGroupAddon align='inline-end'>
-          <button
-            type='button'
-            onClick={() => setVisible(!visible)}
-            aria-pressed={visible}
-            aria-controls={props.id}
-            aria-label={visible ? 'إخفاء كلمة المرور' : 'إظهار كلمة المرور'}
-            disabled={props.disabled}
-            className='flex size-9 items-center justify-center rounded-md text-[#595959] transition-colors hover:bg-[#E3EFEF]/70 hover:text-[#174B4E] focus-visible:ring-3 focus-visible:ring-[#174B4E]/25 disabled:opacity-50'
-          >
-            {visible ? <EyeOff className='size-[18px]' aria-hidden='true' /> : <Eye className='size-[18px]' aria-hidden='true' />}
-          </button>
-        </InputGroupAddon>
-      )}
-    </InputGroup>
+    </div>
+  )
+}
+
+// The backend only requires the length; the other rules are guidance shown as the person types
+const RULES = createPasswordRules({ minLength: MIN_PASSWORD })
+
+// Creating a password: strength meter plus the requirements list
+export function NewPasswordInput({ shown, onShownChange, error, className, groupClassName, size: _size, ...props }) {
+  return (
+    <div className={cn('[&_label:empty]:hidden', groupClassName)}>
+      <PasswordStrength
+        maxLength={128}
+        rules={RULES}
+        shortLength={MIN_PASSWORD}
+        revealed={shown}
+        onRevealedChange={onShownChange}
+        error={error}
+        className={className}
+        {...props}
+      />
+    </div>
   )
 }

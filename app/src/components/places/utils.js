@@ -58,20 +58,41 @@ const toNumber = v => {
 export function parseCoords(latitude, longitude) {
   const lat = toNumber(latitude)
   const lng = toNumber(longitude)
-  if (!Number.isFinite(lat) || !Number.isFinite(lng)) return { error: 'أدخل خط العرض وخط الطول أرقاماً، أو استخدم موقعك الحالي' }
+  if (!Number.isFinite(lat) || !Number.isFinite(lng)) return { error: 'حدد الموقع على الخريطة، أو استخدم موقعك الحالي' }
   if (lat < -90 || lat > 90) return { error: 'خط العرض يجب أن يكون بين -90 و 90' }
   if (lng < -180 || lng > 180) return { error: 'خط الطول يجب أن يكون بين -180 و 180' }
   return { latitude: lat, longitude: lng }
 }
 
-// Asks the browser for the position; only ever called from a button press
+// Asks the browser for the position; falls back from high-accuracy GPS to standard Wi-Fi/OS location
 export function locate() {
   return new Promise((resolve, reject) => {
     if (!navigator.geolocation) return reject(new Error('المتصفح لا يدعم تحديد الموقع الجغرافي'))
+
+    const onSuccess = pos => resolve({
+      latitude: pos.coords.latitude.toFixed(6),
+      longitude: pos.coords.longitude.toFixed(6),
+    })
+
+    const onFinalError = err => {
+      if (err?.code === 1) return reject(new Error('تم رفض إذن الموقع. فعّل إذن الموقع من إعدادات المتصفح ثم أعد المحاولة'))
+      if (err?.code === 3) return reject(new Error('انتهت مهلة تحديد الموقع. تأكد من تفعيل خدمة الموقع على جهازك'))
+      return reject(new Error('تعذر تحديد موقعك تلقائياً. تأكد من تفعيل الموقع في النظام أو أدخل الإحداثيات يدوياً'))
+    }
+
     navigator.geolocation.getCurrentPosition(
-      pos => resolve({ latitude: pos.coords.latitude.toFixed(6), longitude: pos.coords.longitude.toFixed(6) }),
-      () => reject(new Error('تعذر تحديد موقعك تلقائياً. أدخل الإحداثيات يدوياً')),
-      { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 },
+      onSuccess,
+      err => {
+        // Permission denied: do not retry
+        if (err?.code === 1) return onFinalError(err)
+        // Fallback to faster network/Wi-Fi location (works reliably on Windows/desktop)
+        navigator.geolocation.getCurrentPosition(
+          onSuccess,
+          onFinalError,
+          { enableHighAccuracy: false, timeout: 12000, maximumAge: 60000 },
+        )
+      },
+      { enableHighAccuracy: true, timeout: 6000, maximumAge: 15000 },
     )
   })
 }

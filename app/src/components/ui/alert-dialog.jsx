@@ -49,7 +49,7 @@ function AlertDialogPopup({ className, children, ...props }) {
         <AlertDialogPrimitive.Popup
           data-slot='alert-dialog-popup'
           className={cn(
-            'relative grid w-full max-w-[440px] gap-4 overflow-hidden rounded-2xl border border-[#172B2C]/14 bg-white p-6 text-start text-[#172B2C] shadow-[0_20px_50px_rgba(23,43,44,0.2)] transition-[opacity,transform] duration-200 outline-none',
+            'relative grid w-full max-w-[440px] gap-4 overflow-hidden rounded-2xl border border-ink/14 bg-surface p-6 text-start text-ink shadow-[0_20px_50px_rgba(23,43,44,0.2)] transition-[opacity,transform] duration-200 outline-none',
             'data-[starting-style]:scale-95 data-[starting-style]:opacity-0',
             'data-[ending-style]:scale-95 data-[ending-style]:opacity-0',
             className,
@@ -80,7 +80,7 @@ function AlertDialogFooter({ className, variant = 'default', ...props }) {
       data-variant={variant}
       className={cn(
         'flex flex-wrap items-center justify-end gap-2',
-        variant === 'default' && '-mx-6 -mb-6 mt-2 border-t border-[#172B2C]/10 bg-[#FAF6F2]/70 px-6 py-3.5',
+        variant === 'default' && '-mx-6 -mb-6 mt-2 border-t border-ink/10 bg-sand/70 px-6 py-3.5',
         variant === 'bare' && 'pt-2',
         className,
       )}
@@ -93,7 +93,7 @@ function AlertDialogTitle({ className, ...props }) {
   return (
     <AlertDialogPrimitive.Title
       data-slot='alert-dialog-title'
-      className={cn('text-[18px] font-semibold leading-[1.35] text-[#172B2C]', className)}
+      className={cn('text-[18px] font-semibold leading-[1.35] text-ink', className)}
       {...props}
     />
   )
@@ -103,7 +103,7 @@ function AlertDialogDescription({ className, ...props }) {
   return (
     <AlertDialogPrimitive.Description
       data-slot='alert-dialog-description'
-      className={cn('text-[14px] leading-[1.65] text-[#595959]', className)}
+      className={cn('text-[14px] leading-[1.65] text-ink-muted', className)}
       {...props}
     />
   )

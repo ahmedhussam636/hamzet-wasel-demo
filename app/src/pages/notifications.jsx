@@ -36,7 +36,7 @@ export default function Notifications() {
     <div className='grid gap-5'>
       <header>
         <h1 className='text-[26px] font-semibold'>الإشعارات</h1>
-        <p className='mt-1 text-[15px] text-[#595959]'>آخر تحديثات حسابك والطلبات والردود</p>
+        <p className='mt-1 text-[15px] text-ink-muted'>آخر تحديثات حسابك والطلبات والردود</p>
       </header>
       <AsyncState state={state} empty='لا توجد إشعارات جديدة' isEmpty={d => !d?.list.length} loadingLabel='جارٍ تحميل الإشعارات'>
         {data => (
