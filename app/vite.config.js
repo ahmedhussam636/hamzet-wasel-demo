@@ -41,7 +41,7 @@ function securityHeaders(env) {
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, import.meta.dirname, '')
   const backend = env.VITE_API_PROXY_TARGET || originOf(env.VITE_API_BASE_URL)
-  const base = env.VITE_APP_BASE || '/hamzet-wasel-demo/'
+  const base = process.env.VERCEL ? '/' : (env.VITE_APP_BASE || '/hamzet-wasel-demo/')
   const proxyTarget = { target: backend, changeOrigin: true, secure: true, timeout: 65000, proxyTimeout: 65000 }
   const proxy = backend
     ? { '/api': proxyTarget, '/media': proxyTarget, '/uploads': proxyTarget }
