@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
   Ban, Bookmark, EyeOff, Flag, Link2, MoreHorizontal, Share2, UserMinus, UserPlus, X,
 } from 'lucide-react'
+import { Popover, PopoverPopup, PopoverTrigger } from '@/components/ui/popover'
 import { cn } from '@/lib/utils'
 
 const FALLBACK_MEDIA = import.meta.env.VITE_FALLBACK_MEDIA_URL || ''
@@ -118,90 +119,75 @@ function MenuItem({ icon: Icon, label, onClick, danger = false }) {
 
 function PostActionsMenu({ menu }) {
   const [open, setOpen] = useState(false)
-  const ref = useRef(null)
-
-  useEffect(() => {
-    if (!open) return undefined
-    const onOutside = e => { if (ref.current && !ref.current.contains(e.target)) setOpen(false) }
-    const onKey = e => { if (e.key === 'Escape') setOpen(false) }
-    document.addEventListener('mousedown', onOutside)
-    window.addEventListener('keydown', onKey)
-    return () => {
-      document.removeEventListener('mousedown', onOutside)
-      window.removeEventListener('keydown', onKey)
-    }
-  }, [open])
 
   if (!menu) return null
   const run = fn => () => { setOpen(false); fn?.() }
 
   return (
-    <div ref={ref} className='relative'>
-      <button
-        type='button'
+    <Popover open={open} onOpenChange={setOpen}>
+      <PopoverTrigger
         aria-haspopup='menu'
-        aria-expanded={open}
         aria-label='خيارات المنشور'
-        onClick={() => setOpen(o => !o)}
         className='flex size-9 items-center justify-center rounded-full text-[#595959] transition-colors hover:bg-[#FAF6F2] hover:text-[#172B2C] focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#174B4E]/25'
       >
         <MoreHorizontal className='size-5' aria-hidden='true' />
-      </button>
+      </PopoverTrigger>
 
-      {open && (
-        <div
-          role='menu'
-          className='enter absolute end-0 top-10 z-30 grid w-52 gap-0.5 rounded-2xl border border-[#172B2C]/14 bg-white p-1.5 shadow-[0_12px_32px_rgba(23,43,44,0.12)]'
-        >
-          {/* Group 1: Save, Copy Link, Share Via */}
-          {menu.onSave && (
-            <MenuItem
-              icon={Bookmark}
-              label={menu.saved ? 'إزالة من المحفوظات' : 'حفظ المنشور'}
-              onClick={run(menu.onSave)}
-            />
-          )}
-          {menu.onCopyLink && (
-            <MenuItem icon={Link2} label='نسخ الرابط' onClick={run(menu.onCopyLink)} />
-          )}
-          {menu.onShareVia && (
-            <MenuItem icon={Share2} label='مشاركة عبر…' onClick={run(menu.onShareVia)} />
-          )}
+      <PopoverPopup
+        align='end'
+        side='bottom'
+        sideOffset={6}
+        role='menu'
+        className='grid w-52 gap-0.5 p-1.5'
+      >
+        {/* Group 1: Save, Copy Link, Share Via */}
+        {menu.onSave && (
+          <MenuItem
+            icon={Bookmark}
+            label={menu.saved ? 'إزالة من المحفوظات' : 'حفظ المنشور'}
+            onClick={run(menu.onSave)}
+          />
+        )}
+        {menu.onCopyLink && (
+          <MenuItem icon={Link2} label='نسخ الرابط' onClick={run(menu.onCopyLink)} />
+        )}
+        {menu.onShareVia && (
+          <MenuItem icon={Share2} label='مشاركة عبر…' onClick={run(menu.onShareVia)} />
+        )}
 
-          {/* Group 2: Not interested */}
-          {menu.onNotInterested && (
-            <>
-              <div className='my-1 h-px bg-[#172B2C]/10' role='separator' />
-              <MenuItem icon={EyeOff} label='غير مهتم' onClick={run(menu.onNotInterested)} />
-            </>
-          )}
+        {/* Group 2: Not interested */}
+        {menu.onNotInterested && (
+          <>
+            <div className='my-1 h-px bg-[#172B2C]/10' role='separator' />
+            <MenuItem icon={EyeOff} label='غير مهتم' onClick={run(menu.onNotInterested)} />
+          </>
+        )}
 
-          {/* Group 3: Follow / Unfollow / Block */}
-          {!menu.isMine && (menu.onFollow || menu.onUnfollow || menu.onBlock) && (
-            <>
-              <div className='my-1 h-px bg-[#172B2C]/10' role='separator' />
-              {!menu.following && menu.onFollow && (
-                <MenuItem icon={UserPlus} label='متابعة' onClick={run(menu.onFollow)} />
-              )}
-              {menu.following && menu.onUnfollow && (
-                <MenuItem icon={UserMinus} label='إلغاء المتابعة' onClick={run(menu.onUnfollow)} />
-              )}
-              {menu.onBlock && (
-                <MenuItem icon={Ban} label='حظر المستخدم' onClick={run(menu.onBlock)} />
-              )}
-            </>
-          )}
+        {/* Group 3: Follow / Unfollow / Block */}
+        {!menu.isMine && (menu.onFollow || menu.onUnfollow || menu.onBlock) && (
+          <>
+            <div className='my-1 h-px bg-[#172B2C]/10' role='separator' />
+            {!menu.following && menu.onFollow && (
+              <MenuItem icon={UserPlus} label='متابعة' onClick={run(menu.onFollow)} />
+            )}
+            {menu.following && menu.onUnfollow && (
+              <MenuItem icon={UserMinus} label='إلغاء المتابعة' onClick={run(menu.onUnfollow)} />
+            )}
+            {menu.onBlock && (
+              <MenuItem icon={Ban} label='حظر المستخدم' onClick={run(menu.onBlock)} />
+            )}
+          </>
+        )}
 
-          {/* Group 4: Report post */}
-          {menu.onReport && (
-            <>
-              <div className='my-1 h-px bg-[#172B2C]/10' role='separator' />
-              <MenuItem icon={Flag} label='الإبلاغ عن المنشور' danger onClick={run(menu.onReport)} />
-            </>
-          )}
-        </div>
-      )}
-    </div>
+        {/* Group 4: Report post */}
+        {menu.onReport && (
+          <>
+            <div className='my-1 h-px bg-[#172B2C]/10' role='separator' />
+            <MenuItem icon={Flag} label='الإبلاغ عن المنشور' danger onClick={run(menu.onReport)} />
+          </>
+        )}
+      </PopoverPopup>
+    </Popover>
   )
 }
 
