@@ -21,7 +21,7 @@ export function CancelRequestButton({ pending, onConfirm }) {
             <Button
               variant='destructive'
               size='lg'
-              disabled={pending}
+              loading={pending}
               onClick={async () => { if (await onConfirm()) setOpen(false) }}
             >
               {pending ? 'جارٍ الإلغاء…' : 'إلغاء الطلب'}

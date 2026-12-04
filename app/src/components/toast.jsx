@@ -1,54 +1,83 @@
-import { createContext, useCallback, useContext, useState } from 'react'
-import { CheckCircle2, Info, X, XCircle } from 'lucide-react'
-import { cn } from '@/lib/utils'
+import { useMemo } from 'react'
+import {
+  AnchoredToastProvider,
+  ToastProvider as BaseToastProvider,
+  anchoredToastManager,
+  toastManager,
+} from '@/components/ui/toast'
 
-const ToastCtx = createContext(null)
-
-export function ToastProvider({ children }) {
-  const [items, setItems] = useState([])
-
-  const push = useCallback((message, tone = 'success') => {
-    const id = Math.random().toString(36).slice(2, 8)
-    setItems(prev => [...prev.slice(-2), { id, message, tone }])
-    setTimeout(() => {
-      setItems(prev => prev.filter(x => x.id !== id))
-    }, 3200)
-  }, [])
-
-  const dismiss = id => setItems(prev => prev.filter(x => x.id !== id))
-
+// App-wide providers: coss stacked toasts + anchored toasts (tooltip-like, next to a control)
+export function ToastProvider({ children, position = 'bottom-left', timeout = 4000 }) {
   return (
-    <ToastCtx.Provider value={{ toast: push }}>
-      {children}
-      <div
-        aria-live='polite'
-        className='pointer-events-none fixed bottom-20 end-4 z-50 flex w-full max-w-xs flex-col gap-2 md:bottom-5 md:end-5'
-      >
-        {items.map(item => {
-          const Icon = item.tone === 'error' ? XCircle : item.tone === 'info' ? Info : CheckCircle2
-          const styles = item.tone === 'error'
-            ? 'border-[#D93E39]/35 bg-[#D93E39] text-white'
-            : item.tone === 'info'
-              ? 'border-[#237272]/35 bg-[#237272] text-white'
-              : 'border-[#174B4E]/35 bg-[#174B4E] text-white'
-          return (
-            <div
-              key={item.id}
-              className={cn('enter pointer-events-auto flex items-center justify-between gap-3 rounded-xl border px-4 py-3 text-[14px] font-medium shadow-[0_8px_24px_rgba(23,43,44,0.12)]', styles)}
-            >
-              <span className='flex items-center gap-2'>
-                <Icon className='size-4 shrink-0' />
-                <span>{item.message}</span>
-              </span>
-              <button type='button' onClick={() => dismiss(item.id)} aria-label='إغلاق الإشعار' className='opacity-80 hover:opacity-100'>
-                <X className='size-4' />
-              </button>
-            </div>
-          )
-        })}
-      </div>
-    </ToastCtx.Provider>
+    <BaseToastProvider position={position} timeout={timeout}>
+      <AnchoredToastProvider>{children}</AnchoredToastProvider>
+    </BaseToastProvider>
   )
 }
 
-export const useToast = () => useContext(ToastCtx)
+// toast(message, tone?, options?)  tone: success | error | info | warning | loading
+//   options.id        → upsert: a toast with the same id is updated in place instead of stacking
+//   options.description, options.actionProps ({ children, onClick }), options.timeout
+// toast(objectOptions) passes straight to toastManager.add
+function show(message, tone = 'success', options = {}) {
+  if (typeof message === 'object' && message !== null && !(message instanceof Error)) {
+    return toastManager.add(message)
+  }
+  const { id, ...rest } = options
+  const payload = { title: String(message ?? ''), type: tone, ...rest }
+  if (id) {
+    // Base UI add() with an existing id updates it in place and bumps updateKey (re-notify pulse)
+    return toastManager.add({ id, ...payload })
+  }
+  return toastManager.add(payload)
+}
+
+// toast.promise(promise, { loading, success, error }) — one toast that moves loading → success/error
+function promise(p, { loading = 'جارٍ التنفيذ…', success = 'تم بنجاح', error = 'حدث خطأ، حاول مرة أخرى' } = {}) {
+  const asOptions = (v, type) => (data) => {
+    const value = typeof v === 'function' ? v(data) : v
+    return typeof value === 'object' && value !== null ? { type, ...value } : { title: value, type }
+  }
+  return toastManager.promise(p, {
+    loading: { title: loading, type: 'loading' },
+    success: asOptions(success, 'success'),
+    error: asOptions(error, 'error'),
+  })
+}
+
+// Small tooltip-style confirmation anchored to the control that triggered it (e.g. "تم النسخ")
+function anchored(anchor, title, { tooltip = true, type, id } = {}) {
+  if (!anchor) return show(title, type || 'success', id ? { id } : {})
+  return anchoredToastManager.add({
+    id,
+    title,
+    type,
+    positionerProps: { anchor },
+    data: { tooltipStyle: tooltip },
+  })
+}
+
+// Copy text and confirm next to the button; falls back to a stacked toast on failure
+async function copy(text, anchor, { success = 'تم النسخ', failure = 'تعذر النسخ، انسخ النص يدوياً' } = {}) {
+  try {
+    await navigator.clipboard.writeText(text)
+    anchored(anchor, success, { id: 'copy-feedback' })
+    return true
+  } catch {
+    show(failure, 'error', { id: 'copy-failed' })
+    return false
+  }
+}
+
+export function useToast() {
+  return useMemo(() => {
+    const toast = (message, tone, options) => show(message, tone, options)
+    toast.promise = promise
+    toast.anchored = anchored
+    toast.copy = copy
+    toast.dismiss = id => toastManager.close(id)
+    return { toast, promise, anchored, copy, toastManager, anchoredToastManager }
+  }, [])
+}
+
+export { toastManager, anchoredToastManager }

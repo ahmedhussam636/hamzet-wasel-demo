@@ -4,10 +4,21 @@ import { help } from '@/lib/api/endpoints'
 import { useAction } from '@/lib/async'
 import { useLookups } from '@/lib/lookups'
 import { HELP_MODES } from '@/lib/constants'
-import { Alert, Checkbox, Chip, cardClass, fieldClass } from '@/components/kit'
+import { Alert, Checkbox, Chip, cardClass } from '@/components/kit'
 import { Button } from '@/components/ui/button'
-import { cn } from '@/lib/utils'
+import { Field, FieldError, FieldLabel, FieldOptional } from '@/components/ui/field'
+import { Input } from '@/components/ui/input'
+import { NativeSelect } from '@/components/ui/native-select'
+import { Textarea } from '@/components/ui/textarea'
+import { DateTimePicker } from '@/components/ui/date-picker'
 import { CATEGORIES, LIMITS, localToIso } from './utils'
+
+// Current local time as 'YYYY-MM-DDTHH:mm', the lower bound for the preferred time
+function nowLocal() {
+  const d = new Date()
+  const pad = n => String(n).padStart(2, '0')
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`
+}
 
 const BLANK = { category: '', skillId: '', helpMode: 'online', area: '', scheduledAt: '', urgency: 'normal', description: '' }
 
@@ -58,29 +69,27 @@ export function NewRequestForm({ onCreated }) {
     }
   }
 
-  const errorText = key => errors[key] && <p id={`req-${key}-err`} className='text-[13px] text-[#D93E39]'>{errors[key]}</p>
-
   return (
     <form onSubmit={submit} noValidate className={`${cardClass} grid gap-5 p-5 sm:p-6 lg:sticky lg:top-22`} aria-labelledby='new-req-title'>
       <h2 id='new-req-title' className='text-[20px] font-semibold leading-[1.4] text-[#172B2C]'>طلب مساعدة جديد</h2>
 
-      <div className='grid gap-2'>
-        <label htmlFor='req-category' className='text-[14px] font-medium text-[#172B2C]'>نوع المساعدة</label>
-        <select id='req-category' value={form.category} onChange={e => set({ category: e.target.value })} aria-invalid={!!errors.category} aria-describedby={errors.category ? 'req-category-err' : undefined} className={cn(fieldClass, 'min-h-11')}>
+      <Field invalid={!!errors.category}>
+        <FieldLabel htmlFor='req-category'>نوع المساعدة</FieldLabel>
+        <NativeSelect id='req-category' value={form.category} onChange={e => set({ category: e.target.value })}>
           <option value=''>اختر نوع المساعدة</option>
           {Object.entries(CATEGORIES).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-        </select>
-        {errorText('category')}
-      </div>
+        </NativeSelect>
+        <FieldError match={!!errors.category}>{errors.category}</FieldError>
+      </Field>
 
       {skills.length > 0 && (
-        <div className='grid gap-2'>
-          <label htmlFor='req-skill' className='text-[14px] font-medium text-[#172B2C]'>المهارة المطلوبة (اختياري)</label>
-          <select id='req-skill' value={form.skillId} onChange={e => set({ skillId: e.target.value })} className={cn(fieldClass, 'min-h-11')}>
+        <Field>
+          <FieldLabel htmlFor='req-skill'>المهارة المطلوبة <FieldOptional>(اختياري)</FieldOptional></FieldLabel>
+          <NativeSelect id='req-skill' value={form.skillId} onChange={e => set({ skillId: e.target.value })}>
             <option value=''>بدون تحديد</option>
             {skills.filter(s => s.id !== undefined && s.id !== null).map(s => <option key={s.id} value={s.id}>{s.name}</option>)}
-          </select>
-        </div>
+          </NativeSelect>
+        </Field>
       )}
 
       <fieldset className='grid gap-2'>
@@ -90,40 +99,44 @@ export function NewRequestForm({ onCreated }) {
         </div>
       </fieldset>
 
-      <div className='grid grid-cols-2 gap-3'>
-        <div className='grid gap-2'>
-          <label htmlFor='req-area' className='text-[14px] font-medium text-[#172B2C]'>المنطقة التقريبية</label>
+      <div className='grid gap-3 sm:grid-cols-2'>
+        <Field invalid={!!errors.area}>
+          <FieldLabel htmlFor='req-area'>المنطقة التقريبية</FieldLabel>
           {cities.length > 0 ? (
-            <select id='req-area' value={form.area} onChange={e => set({ area: e.target.value })} aria-invalid={!!errors.area} aria-describedby={errors.area ? 'req-area-err' : undefined} className={cn(fieldClass, 'min-h-11')}>
+            <NativeSelect id='req-area' value={form.area} onChange={e => set({ area: e.target.value })}>
               <option value=''>اختر</option>
               {cities.map(c => <option key={c.key || c.name} value={c.name}>{c.name}</option>)}
-            </select>
+            </NativeSelect>
           ) : (
-            <input id='req-area' value={form.area} maxLength={120} onChange={e => set({ area: e.target.value })} aria-invalid={!!errors.area} aria-describedby={errors.area ? 'req-area-err' : undefined} className={fieldClass} />
+            <Input id='req-area' value={form.area} maxLength={120} onChange={e => set({ area: e.target.value })} />
           )}
-          {errorText('area')}
-        </div>
-        <div className='grid gap-2'>
-          <label htmlFor='req-when' className='text-[14px] font-medium text-[#172B2C]'>الموعد المفضل (اختياري)</label>
-          <input id='req-when' type='datetime-local' value={form.scheduledAt} onChange={e => set({ scheduledAt: e.target.value })} aria-invalid={!!errors.scheduledAt} aria-describedby={errors.scheduledAt ? 'req-scheduledAt-err' : undefined} className={cn(fieldClass, 'min-h-11')} />
-          {errorText('scheduledAt')}
-        </div>
+          <FieldError match={!!errors.area}>{errors.area}</FieldError>
+        </Field>
+        <Field invalid={!!errors.scheduledAt}>
+          <FieldLabel htmlFor='req-when'>الموعد المفضل <FieldOptional>(اختياري)</FieldOptional></FieldLabel>
+          <DateTimePicker
+            id='req-when'
+            value={form.scheduledAt}
+            onChange={v => set({ scheduledAt: v })}
+            min={nowLocal()}
+            invalid={!!errors.scheduledAt}
+            aria-describedby={errors.scheduledAt ? 'req-scheduledAt-err' : undefined}
+          />
+          <FieldError id='req-scheduledAt-err' match={!!errors.scheduledAt}>{errors.scheduledAt}</FieldError>
+        </Field>
       </div>
 
-      <div className='grid gap-2'>
-        <label htmlFor='req-desc' className='text-[14px] font-medium text-[#172B2C]'>ماذا تحتاج</label>
-        <textarea
+      <Field invalid={!!errors.description}>
+        <FieldLabel htmlFor='req-desc'>ماذا تحتاج</FieldLabel>
+        <Textarea
           id='req-desc' rows={4}
           maxLength={LIMITS.descriptionMax}
           placeholder='مثال: أحتاج مساعدة في قراءة وتلخيص محاضرة PDF مدتها 30 دقيقة'
           value={form.description}
           onChange={e => set({ description: e.target.value })}
-          aria-invalid={!!errors.description}
-          aria-describedby={errors.description ? 'req-desc-err' : undefined}
-          className={cn(fieldClass, 'leading-[1.7]')}
         />
-        {errors.description && <div id='req-desc-err'><Alert tone='error'>{errors.description}</Alert></div>}
-      </div>
+        <FieldError match={!!errors.description}>{errors.description}</FieldError>
+      </Field>
 
       <Checkbox
         id='req-urgent'
@@ -137,7 +150,7 @@ export function NewRequestForm({ onCreated }) {
         لا يظهر للمتطوعين رقم هاتفك أو عنوانك الدقيق، بل المنطقة التقريبية فقط
       </p>
       {errors.form && <Alert tone='error'>{errors.form}</Alert>}
-      <Button type='submit' size='lg' className='w-full' disabled={pending}>{pending ? 'جارٍ النشر…' : 'نشر الطلب'}</Button>
+      <Button type='submit' size='lg' className='w-full' loading={pending}>{pending ? 'جارٍ النشر…' : 'نشر الطلب'}</Button>
     </form>
   )
 }

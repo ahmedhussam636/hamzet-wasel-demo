@@ -1,11 +1,14 @@
-// Label + control + inline error; the control gets aria wiring through errProps(id, error)
+import { Field as CossField, FieldError, FieldLabel } from '@/components/ui/field'
+
+// Label + control + inline error on the coss Field: the control inside gets aria-invalid and
+// aria-describedby from the Field automatically
 export function Field({ id, label, error, className = 'grid min-w-0 gap-1.5', children }) {
   return (
-    <div className={className}>
-      <label htmlFor={id} className='text-[15px] font-medium'>{label}</label>
+    <CossField invalid={!!error} className={className}>
+      <FieldLabel htmlFor={id} className='text-[15px] font-medium'>{label}</FieldLabel>
       {children}
-      {error && <p id={`${id}-error`} className='text-[13px] text-[#D93E39]'>{error}</p>}
-    </div>
+      <FieldError match={!!error}>{error}</FieldError>
+    </CossField>
   )
 }
 

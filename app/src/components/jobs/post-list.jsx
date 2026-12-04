@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Loader2 } from 'lucide-react'
+import { Spinner } from '@/components/ui/spinner'
 import { UserPostCard } from './user-post-card'
 
 // Continuous single-page posts feed (no pagination buttons).
@@ -60,8 +60,8 @@ export function PostList({
       </ul>
 
       {(loading || loadingMore) && (
-        <div className='flex items-center justify-center gap-2 py-3 text-[14px] text-[#595959]'>
-          <Loader2 className='size-4 animate-spin text-[#174B4E]' aria-hidden='true' />
+        <div role='status' className='flex items-center justify-center gap-2 py-3 text-[14px] text-[#595959]'>
+          <Spinner className='text-[#174B4E]' aria-hidden='true' />
           <span>جارٍ تحميل المنشورات…</span>
         </div>
       )}

@@ -1,7 +1,9 @@
 import { Alert } from '@/components/kit'
+import { Field, FieldLabel } from '@/components/ui/field'
+import { NativeSelect } from '@/components/ui/native-select'
 import { useLookups } from '@/lib/lookups'
 import { StepHeading } from './step-heading'
-import { INTERVIEW_TIMES, bigField, timeLabel } from './utils'
+import { INTERVIEW_TIMES, timeLabel } from './utils'
 
 // Step 9: preferred interview day and time (the team confirms the exact slot)
 export function StepInterview({ form, set }) {
@@ -11,20 +13,20 @@ export function StepInterview({ form, set }) {
       <StepHeading title='تحديد موعد المقابلة الشخصية'>اختر اليوم والوقت المناسبين لإجراء مقابلة قصيرة عبر الإنترنت مع فريق همزة وصل.</StepHeading>
 
       <div className='grid gap-4 sm:grid-cols-2'>
-        <div className='grid gap-1.5'>
-          <label htmlFor='v-iday' className='text-[15px] font-medium'>اليوم المناسب</label>
-          <select id='v-iday' value={form.interviewDay} onChange={e => set({ interviewDay: e.target.value })} className={bigField}>
+        <Field className='gap-1.5'>
+          <FieldLabel htmlFor='v-iday' className='text-[15px] font-medium'>اليوم المناسب</FieldLabel>
+          <NativeSelect id='v-iday' size='lg' value={form.interviewDay} onChange={e => set({ interviewDay: e.target.value })}>
             <option value=''>اختر اليوم المناسب</option>
             {days.map(d => <option key={d.key} value={d.key}>{d.name}</option>)}
-          </select>
-        </div>
-        <div className='grid gap-1.5'>
-          <label htmlFor='v-itime' className='text-[15px] font-medium'>الوقت المناسب</label>
-          <select id='v-itime' value={form.interviewTime} onChange={e => set({ interviewTime: e.target.value })} className={bigField}>
+          </NativeSelect>
+        </Field>
+        <Field className='gap-1.5'>
+          <FieldLabel htmlFor='v-itime' className='text-[15px] font-medium'>الوقت المناسب</FieldLabel>
+          <NativeSelect id='v-itime' size='lg' value={form.interviewTime} onChange={e => set({ interviewTime: e.target.value })}>
             <option value=''>اختر الوقت المناسب</option>
             {INTERVIEW_TIMES.map(t => <option key={t.value} value={t.value}>{t.label}</option>)}
-          </select>
-        </div>
+          </NativeSelect>
+        </Field>
       </div>
 
       {form.interviewDay && form.interviewTime && (

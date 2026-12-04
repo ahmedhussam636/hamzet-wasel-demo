@@ -1,7 +1,7 @@
 import { useLookups } from '@/lib/lookups'
+import { Textarea } from '@/components/ui/textarea'
 import { CatalogSelect } from '../org/CatalogSelect'
 import { Field, StepHeading } from '../org/Field'
-import { bigField, errProps } from '../org/utils'
 import { ASSOC_FIELDS } from './constants'
 
 const FIELDS_CATALOG = { list: ASSOC_FIELDS, loading: false, error: null, reload: () => {} }
@@ -21,7 +21,7 @@ export function AssociationProfileStep({ values, errors, onChange }) {
       </div>
 
       <Field id='a-about' label='نبذة عن الجمعية' error={errors.about} className='grid gap-1.5'>
-        <textarea id='a-about' rows={4} maxLength={2000} value={values.about} onChange={e => onChange('about', e.target.value)} placeholder='نقدم برامج تدريبية واستشارات وخدمات دعم مجتمعي لأصحاب الإعاقة...' className={bigField} {...errProps('a-about', errors.about)} />
+        <Textarea id='a-about' rows={4} maxLength={2000} value={values.about} onChange={e => onChange('about', e.target.value)} placeholder='نقدم برامج تدريبية واستشارات وخدمات دعم مجتمعي لأصحاب الإعاقة...' />
       </Field>
     </div>
   )

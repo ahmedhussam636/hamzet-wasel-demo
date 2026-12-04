@@ -1,8 +1,5 @@
-import { fieldClass } from '@/components/kit'
 import { pick, isEgyptMobile, normalizeEgyptPhone, MIN_PASSWORD } from '@/lib/api/normalize'
-import { cn } from '@/lib/utils'
 
-export const bigField = cn(fieldClass, 'min-h-12 text-[16px]')
 export const stepTitle = 'text-[26px] font-semibold leading-[1.35] text-[#172B2C] sm:text-[30px]'
 export const stepLead = 'mt-2 max-w-[52ch] text-[16px] leading-[1.7] text-[#595959]'
 

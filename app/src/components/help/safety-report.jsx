@@ -1,8 +1,10 @@
 import { useState } from 'react'
 import { help } from '@/lib/api/endpoints'
 import { useAction } from '@/lib/async'
-import { Alert, PopUp, fieldClass } from '@/components/kit'
+import { Alert, PopUp } from '@/components/kit'
 import { Button } from '@/components/ui/button'
+import { Field, FieldError } from '@/components/ui/field'
+import { Textarea } from '@/components/ui/textarea'
 import { LIMITS } from './utils'
 
 // "Report a safety issue" link + dialog: POST /help/requests/{id}/safety-report
@@ -49,26 +51,24 @@ export function SafetyReport({ requestId }) {
         description='يصل البلاغ مباشرة إلى فريق الإدارة لمراجعته فوراً، ويمكن تعليق الحساب المخالف'
         actions={
           <>
-            <Button variant='destructive' size='lg' disabled={pending || !text.trim()} onClick={submit}>
+            <Button variant='destructive' size='lg' loading={pending} disabled={!text.trim()} onClick={submit}>
               {pending ? 'جارٍ الإرسال…' : 'إرسال البلاغ'}
             </Button>
             <Button variant='outline' size='lg' disabled={pending} onClick={close}>إلغاء</Button>
           </>
         }
       >
-        <div className='grid gap-3'>
-          <textarea
+        <Field invalid={!!error} className='gap-3'>
+          <Textarea
             rows={4}
             aria-label='تفاصيل البلاغ'
             placeholder='اشرح ما حدث بوضوح'
             maxLength={LIMITS.report}
             value={text}
             onChange={e => { setText(e.target.value); setError('') }}
-            aria-invalid={!!error}
-            className={fieldClass}
           />
-          {error && <Alert tone='error'>{error}</Alert>}
-        </div>
+          <FieldError match={!!error}>{error}</FieldError>
+        </Field>
       </PopUp>
     </div>
   )

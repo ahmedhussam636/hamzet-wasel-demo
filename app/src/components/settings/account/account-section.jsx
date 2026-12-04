@@ -2,14 +2,16 @@ import { useState } from 'react'
 import { Alert } from '@/components/kit'
 import { useToast } from '@/components/toast'
 import { Button } from '@/components/ui/button'
+import { Field, FieldDescription, FieldLabel } from '@/components/ui/field'
+import { Input } from '@/components/ui/input'
+import { NativeSelect } from '@/components/ui/native-select'
 import { profile as profileApi } from '@/lib/api/endpoints'
 import { errorMessage } from '@/lib/api/client'
 import { pick } from '@/lib/api/normalize'
 import { useLookups } from '@/lib/lookups'
 import { useStore } from '@/lib/store'
-import { cn } from '@/lib/utils'
 import { SectionActions, SettingsSection } from '../settings-section'
-import { field, labelClass } from '../utils'
+import { labelClass } from '../utils'
 import { AvatarPicker } from './avatar-picker'
 
 const VISIBILITY = { public: 'للجميع', followers: 'للمتابعين فقط', private: 'لي فقط' }
@@ -49,29 +51,29 @@ export function AccountSection() {
       <AvatarPicker onError={setError} />
 
       <div className='grid gap-5 sm:grid-cols-2'>
-        <div className='grid gap-2'>
-          <label htmlFor='acc-name' className={labelClass}>{isOrg ? 'اسم مسؤول الحساب' : 'الاسم'}</label>
-          <input id='acc-name' autoComplete='name' maxLength={100} value={name} onChange={e => setName(e.target.value)} className={field} />
-        </div>
-        <div className='grid gap-2'>
-          <label htmlFor='acc-city' className={labelClass}>المدينة</label>
-          <select id='acc-city' value={city} onChange={e => setCity(e.target.value)} className={field}>
+        <Field>
+          <FieldLabel htmlFor='acc-name' className={labelClass}>{isOrg ? 'اسم مسؤول الحساب' : 'الاسم'}</FieldLabel>
+          <Input id='acc-name' autoComplete='name' maxLength={100} value={name} onChange={e => setName(e.target.value)} />
+        </Field>
+        <Field>
+          <FieldLabel htmlFor='acc-city' className={labelClass}>المدينة</FieldLabel>
+          <NativeSelect id='acc-city' value={city} onChange={e => setCity(e.target.value)}>
             <option value=''>اختر المدينة</option>
             {city && !cityNames.includes(city) && <option value={city}>{city}</option>}
             {cityNames.map(c => <option key={c} value={c}>{c}</option>)}
-          </select>
-        </div>
-        <div className='grid gap-2'>
-          <label htmlFor='acc-email' className={labelClass}>البريد الإلكتروني</label>
-          <input id='acc-email' type='email' dir='ltr' readOnly aria-describedby='acc-email-hint' value={me.email || ''} className={cn(field, 'bg-[#172B2C]/4 text-end')} />
-          <p id='acc-email-hint' className='text-[13px] text-[#595959]'>البريد هو اسم الدخول ولا يمكن تغييره من هنا.</p>
-        </div>
-        <div className='grid gap-2'>
-          <label htmlFor='acc-visibility' className={labelClass}>من يرى ملفك</label>
-          <select id='acc-visibility' value={visibility} onChange={e => setVisibility(e.target.value)} className={field}>
+          </NativeSelect>
+        </Field>
+        <Field>
+          <FieldLabel htmlFor='acc-email' className={labelClass}>البريد الإلكتروني</FieldLabel>
+          <Input id='acc-email' type='email' dir='ltr' readOnly value={me.email || ''} className='text-end' />
+          <FieldDescription>البريد هو اسم الدخول ولا يمكن تغييره من هنا.</FieldDescription>
+        </Field>
+        <Field>
+          <FieldLabel htmlFor='acc-visibility' className={labelClass}>من يرى ملفك</FieldLabel>
+          <NativeSelect id='acc-visibility' value={visibility} onChange={e => setVisibility(e.target.value)}>
             {Object.entries(VISIBILITY).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-          </select>
-        </div>
+          </NativeSelect>
+        </Field>
       </div>
 
       {error && <Alert tone='error'>{error}</Alert>}

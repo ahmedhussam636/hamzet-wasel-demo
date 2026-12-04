@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { AsyncState } from '@/components/async-state'
-import { fieldClass } from '@/components/kit'
 import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
 import { cn } from '@/lib/utils'
 import { UserAvatar } from '@/components/user-avatar'
 
@@ -47,15 +47,15 @@ export function CommentThread({ comments, inputLabel }) {
         )}
       </AsyncState>
       <form className='flex gap-2' onSubmit={onSubmit}>
-        <input
+        <Input
           aria-label={inputLabel}
           placeholder='اكتب تعليقك'
           value={text}
           maxLength={2000}
           onChange={e => setText(e.target.value)}
-          className={cn(fieldClass, 'min-h-10 min-w-0 flex-1')}
+          className='h-10 flex-1'
         />
-        <Button type='submit' disabled={busy || !text.trim()} className='h-10 px-4'>
+        <Button type='submit' loading={busy} disabled={!text.trim()} className='h-10 px-4'>
           {busy ? 'جارٍ النشر…' : 'نشر التعليق'}
         </Button>
       </form>

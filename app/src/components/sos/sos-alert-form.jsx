@@ -2,9 +2,12 @@ import { useState } from 'react'
 import { MapPin, Siren } from 'lucide-react'
 import { sos } from '@/lib/api/endpoints'
 import { useAction } from '@/lib/async'
-import { Alert, cardClass, fieldClass } from '@/components/kit'
+import { Alert, cardClass } from '@/components/kit'
 import { useToast } from '@/components/toast'
 import { Button } from '@/components/ui/button'
+import { Field, FieldLabel, FieldOptional } from '@/components/ui/field'
+import { Input } from '@/components/ui/input'
+import { Textarea } from '@/components/ui/textarea'
 import { cn } from '@/lib/utils'
 import { LIMITS, parseCoords } from './utils'
 
@@ -21,18 +24,18 @@ export function SosAlertForm({ hasContacts, onSent }) {
   const sending = isPending('alert')
 
   const detectLocation = () => {
-    if (!navigator.geolocation) return toast('المتصفح لا يدعم تحديد الموقع الجغرافي', 'info')
+    if (!navigator.geolocation) return toast('المتصفح لا يدعم تحديد الموقع الجغرافي', 'info', { id: 'sos-locate' })
     setLocating(true)
     navigator.geolocation.getCurrentPosition(
       pos => {
         setCoords({ latitude: pos.coords.latitude.toFixed(6), longitude: pos.coords.longitude.toFixed(6) })
         setLocating(false)
         setError('')
-        toast('تم تحديد موقعك الحالي')
+        toast('تم تحديد موقعك الحالي', 'success', { id: 'sos-locate' })
       },
       () => {
         setLocating(false)
-        toast('تعذر تحديد موقعك تلقائياً. أدخل الإحداثيات يدوياً.', 'error')
+        toast('تعذر تحديد موقعك تلقائياً. أدخل الإحداثيات يدوياً.', 'error', { id: 'sos-locate' })
       },
       { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 },
     )
@@ -70,31 +73,30 @@ export function SosAlertForm({ hasContacts, onSent }) {
 
       {hasContacts === false && <Alert tone='warning'>لم تُضف جهات اتصال طوارئ بعد، فلن يصل النداء إلى أحد. أضف جهة اتصال أولاً</Alert>}
 
-      <div className='grid gap-2'>
-        <label htmlFor='sos-msg' className='text-[14px] font-medium text-[#172B2C]'>رسالة قصيرة (اختياري)</label>
-        <textarea
+      <Field>
+        <FieldLabel htmlFor='sos-msg'>رسالة قصيرة <FieldOptional>(اختياري)</FieldOptional></FieldLabel>
+        <Textarea
           id='sos-msg'
           rows={3}
           maxLength={LIMITS.message}
           value={message}
           onChange={e => setMessage(e.target.value)}
           placeholder='مثال: أحتاج مساعدة عاجلة عند محطة المترو'
-          className={fieldClass}
         />
-      </div>
+      </Field>
 
       <div className='grid gap-3 sm:grid-cols-2'>
-        <input dir='ltr' inputMode='decimal' value={coords.latitude} onChange={e => { setCoords(c => ({ ...c, latitude: e.target.value })); setError('') }} placeholder='خط العرض (Latitude)' aria-label='خط العرض' className={cn(fieldClass, 'text-end')} />
-        <input dir='ltr' inputMode='decimal' value={coords.longitude} onChange={e => { setCoords(c => ({ ...c, longitude: e.target.value })); setError('') }} placeholder='خط الطول (Longitude)' aria-label='خط الطول' className={cn(fieldClass, 'text-end')} />
+        <Input dir='ltr' inputMode='decimal' value={coords.latitude} onChange={e => { setCoords(c => ({ ...c, latitude: e.target.value })); setError('') }} placeholder='خط العرض (Latitude)' aria-label='خط العرض' className='text-end' />
+        <Input dir='ltr' inputMode='decimal' value={coords.longitude} onChange={e => { setCoords(c => ({ ...c, longitude: e.target.value })); setError('') }} placeholder='خط الطول (Longitude)' aria-label='خط الطول' className='text-end' />
       </div>
 
       <div className='flex flex-wrap gap-2'>
-        <Button type='button' variant='outline' disabled={locating} onClick={detectLocation}>
-          <MapPin className='size-4' aria-hidden='true' />
+        <Button type='button' variant='outline' loading={locating} onClick={detectLocation}>
+          {!locating && <MapPin className='size-4' aria-hidden='true' />}
           {locating ? 'جارٍ تحديد الموقع…' : 'تحديد موقعي الحالي'}
         </Button>
-        <Button type='submit' variant='destructive' size='lg' disabled={sending}>
-          <Siren className='size-4' aria-hidden='true' />
+        <Button type='submit' variant='destructive' size='lg' loading={sending}>
+          {!sending && <Siren className='size-4' aria-hidden='true' />}
           {sending ? 'جارٍ الإرسال…' : 'إرسال نداء الطوارئ'}
         </Button>
       </div>

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { Loader2 } from 'lucide-react'
 import { Empty, cardClass } from '@/components/kit'
+import { Spinner } from '@/components/ui/spinner'
 import { JobCard } from './job-card'
 
 // Continuous single-page ranked job list with IntersectionObserver infinite scroll (no pagination buttons).
@@ -31,8 +31,8 @@ export function JobList({
 
   if (loading && jobs.length === 0) {
     return (
-      <div className='flex items-center justify-center gap-2 py-8 text-[14px] text-[#595959]'>
-        <Loader2 className='size-5 animate-spin text-[#174B4E]' aria-hidden='true' />
+      <div role='status' className='flex items-center justify-center gap-2 py-8 text-[14px] text-[#595959]'>
+        <Spinner className='size-5 text-[#174B4E]' aria-hidden='true' />
         <span>جارٍ تحميل الوظائف…</span>
       </div>
     )
@@ -68,8 +68,8 @@ export function JobList({
       </ol>
 
       {loadingMore && (
-        <div className='flex items-center justify-center gap-2 py-3 text-[14px] text-[#595959]'>
-          <Loader2 className='size-4 animate-spin text-[#174B4E]' aria-hidden='true' />
+        <div role='status' className='flex items-center justify-center gap-2 py-3 text-[14px] text-[#595959]'>
+          <Spinner className='text-[#174B4E]' aria-hidden='true' />
           <span>جارٍ تحميل المزيد من الوظائف…</span>
         </div>
       )}

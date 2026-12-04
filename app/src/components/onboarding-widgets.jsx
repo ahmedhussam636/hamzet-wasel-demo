@@ -3,6 +3,7 @@ import { Camera, Check, Crosshair, FileText, MapPin, RefreshCw, Upload, X } from
 import { Link } from 'react-router-dom'
 import Logo from '@/components/shadcn-studio/logo'
 import { Button } from '@/components/ui/button'
+import { Progress, ProgressIndicator, ProgressLabel, ProgressTrack, ProgressValue } from '@/components/ui/progress'
 import { cn } from '@/lib/utils'
 
 // 1. Onboarding page frame: a sand step rail at the start edge, the form column beside it
@@ -70,20 +71,22 @@ function StepRail({ steps, current, title, intro }) {
   )
 }
 
-// Compact progress for small screens; segments fill from the start (right) edge
+// Compact progress for small screens: coss Progress, filling from the start (right) edge
 function StepProgress({ steps, current }) {
   const s = steps.find(x => x.id === current)
+  const step = Math.min(current, steps.length)
+  const done = Math.min(100, Math.round(((s ? current : steps.length) / steps.length) * 100))
   return (
     <div className='border-b border-[#172B2C]/10 px-4 py-3 sm:px-8 lg:hidden'>
-      <div className='flex items-baseline justify-between gap-3 text-[14px]'>
-        <span className='font-semibold text-[#172B2C]'>{s ? s.label : 'اكتمل التسجيل'}</span>
-        <span className='shrink-0 tabular-nums text-[#595959]'>الخطوة {Math.min(current, steps.length)} من {steps.length}</span>
-      </div>
-      <div className='mt-2 flex gap-1' aria-hidden='true'>
-        {steps.map(x => (
-          <span key={x.id} className={cn('h-1 flex-1 rounded-full transition-colors', x.id <= current ? 'bg-[#174B4E]' : 'bg-[#172B2C]/12')} />
-        ))}
-      </div>
+      <Progress value={done} aria-label='مراحل إنشاء الحساب' aria-valuetext={`الخطوة ${step} من ${steps.length}`} className='gap-2'>
+        <div className='flex items-baseline justify-between gap-3 text-[14px]'>
+          <ProgressLabel className='text-[14px] font-semibold text-[#172B2C]'>{s ? s.label : 'اكتمل التسجيل'}</ProgressLabel>
+          <ProgressValue className='shrink-0 text-[14px] font-normal text-[#595959]'>{() => `الخطوة ${step} من ${steps.length}`}</ProgressValue>
+        </div>
+        <ProgressTrack className='h-1.5'>
+          <ProgressIndicator />
+        </ProgressTrack>
+      </Progress>
     </div>
   )
 }

@@ -1,10 +1,11 @@
 import { useState } from 'react'
 import { Button } from '@/components/ui/button'
+import { Field, FieldLabel } from '@/components/ui/field'
+import { Input } from '@/components/ui/input'
+import { PasswordInput } from '@/components/ui/password-input'
 import { auth as authApi } from '@/lib/api/endpoints'
 import { errorMessage } from '@/lib/api/client'
 import { pick } from '@/lib/api/normalize'
-import { cn } from '@/lib/utils'
-import { field } from '../../utils'
 
 // Turn 2FA off, or issue new recovery codes; both need the password and a current code
 export function TwoFactorManage({ codesLeft, onDisabled, onCodes, onError }) {
@@ -38,14 +39,14 @@ export function TwoFactorManage({ codesLeft, onDisabled, onCodes, onError }) {
         {typeof codesLeft === 'number' && <> المتبقي من رموز الاسترداد: <span className='font-semibold tabular-nums text-[#172B2C]'>{codesLeft}</span>.</>}
       </p>
       <div className='grid gap-3 sm:grid-cols-2'>
-        <div className='grid gap-1.5'>
-          <label htmlFor='2fa-password' className='text-[14px] font-medium text-[#172B2C]'>كلمة المرور</label>
-          <input id='2fa-password' type='password' dir='ltr' autoComplete='current-password' value={password} onChange={e => setPassword(e.target.value)} className={cn(field, 'text-end')} />
-        </div>
-        <div className='grid gap-1.5'>
-          <label htmlFor='2fa-code' className='text-[14px] font-medium text-[#172B2C]'>رمز التحقق</label>
-          <input id='2fa-code' dir='ltr' inputMode='numeric' autoComplete='one-time-code' maxLength={8} value={code} onChange={e => setCode(e.target.value.replace(/\D/g, ''))} className={cn(field, 'text-center tracking-widest')} />
-        </div>
+        <Field className='gap-1.5'>
+          <FieldLabel htmlFor='2fa-password'>كلمة المرور</FieldLabel>
+          <PasswordInput id='2fa-password' autoComplete='current-password' value={password} onChange={e => setPassword(e.target.value)} />
+        </Field>
+        <Field className='gap-1.5'>
+          <FieldLabel htmlFor='2fa-code'>رمز التحقق</FieldLabel>
+          <Input id='2fa-code' dir='ltr' inputMode='numeric' autoComplete='one-time-code' maxLength={8} value={code} onChange={e => setCode(e.target.value.replace(/\D/g, ''))} className='text-center tracking-widest' />
+        </Field>
       </div>
       <div className='flex flex-wrap gap-2'>
         <Button type='button' variant='outline' loading={busy === 'codes'} disabled={!!busy} onClick={regenerate}>إصدار رموز استرداد جديدة</Button>

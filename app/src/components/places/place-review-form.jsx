@@ -1,9 +1,11 @@
 import { useState } from 'react'
 import { places } from '@/lib/api/endpoints'
 import { useAction } from '@/lib/async'
-import { Alert, fieldClass } from '@/components/kit'
+import { Alert } from '@/components/kit'
 import { Button } from '@/components/ui/button'
-import { cn } from '@/lib/utils'
+import { Field, FieldLabel } from '@/components/ui/field'
+import { Input } from '@/components/ui/input'
+import { NativeSelect } from '@/components/ui/native-select'
 import { LIMITS } from './utils'
 
 // PUT /places/{id}/review — adds or updates my review; resolves with the updated place
@@ -32,20 +34,22 @@ export function PlaceReviewForm({ placeId, onSaved }) {
   return (
     <form onSubmit={submit} noValidate className='grid gap-2' aria-label='قيّم هذا المكان'>
       <div className='flex flex-wrap items-center gap-2'>
-        <label htmlFor={`${idBase}-rating`} className='sr-only'>التقييم</label>
-        <select id={`${idBase}-rating`} value={rating} onChange={e => { setRating(e.target.value); setError('') }} className={cn(fieldClass, 'min-h-11 w-28 shrink-0')}>
-          <option value=''>التقييم</option>
-          {[5, 4, 3, 2, 1].map(n => <option key={n} value={n}>{n} من 5</option>)}
-        </select>
-        <input
+        <Field className='w-28 shrink-0'>
+          <FieldLabel htmlFor={`${idBase}-rating`} className='sr-only'>التقييم</FieldLabel>
+          <NativeSelect id={`${idBase}-rating`} value={rating} onChange={e => { setRating(e.target.value); setError('') }}>
+            <option value=''>التقييم</option>
+            {[5, 4, 3, 2, 1].map(n => <option key={n} value={n}>{n} من 5</option>)}
+          </NativeSelect>
+        </Field>
+        <Input
           aria-label='تعليق اختياري على المكان'
           placeholder='تعليق اختياري عن مستوى الإتاحة'
           maxLength={LIMITS.comment}
           value={comment}
           onChange={e => { setComment(e.target.value); setError('') }}
-          className={cn(fieldClass, 'min-h-11 w-auto min-w-[160px] flex-1')}
+          className='w-auto min-w-[160px] flex-1'
         />
-        <Button type='submit' variant='outline' size='lg' disabled={pending || !rating}>{pending ? 'جارٍ الحفظ…' : 'حفظ التقييم'}</Button>
+        <Button type='submit' variant='outline' size='lg' loading={pending} disabled={!rating}>{pending ? 'جارٍ الحفظ…' : 'حفظ التقييم'}</Button>
       </div>
       {error && <Alert tone='error'>{error}</Alert>}
     </form>

@@ -1,13 +1,14 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Alert, Chip, fieldClass } from '@/components/kit'
+import { Alert, Chip } from '@/components/kit'
 import { useToast } from '@/components/toast'
 import { Button } from '@/components/ui/button'
+import { Field, FieldDescription, FieldLabel } from '@/components/ui/field'
+import { Textarea } from '@/components/ui/textarea'
 import { me as meApi, profile as profileApi } from '@/lib/api/endpoints'
 import { errorMessage } from '@/lib/api/client'
 import { HOME } from '@/lib/routes'
 import { useStore } from '@/lib/store'
-import { cn } from '@/lib/utils'
 import { SectionActions, SettingsSection } from './settings-section'
 import { SkillsEditor } from './skills-editor'
 import { hintClass, legendClass, toggle } from './utils'
@@ -54,21 +55,20 @@ export function ProfileSection({ lookups }) {
       title='الملف الشخصي'
       purpose='نبذة قصيرة عنك والمجالات التي تهمك ومهاراتك، ونعتمد عليها في ترشيح ما يناسبك'
     >
-      <div className='grid gap-2'>
+      <Field>
         <div className='flex items-baseline justify-between gap-3'>
-          <label htmlFor='acc-bio' className={legendClass}>نبذة عنك</label>
-          <span className='text-[13px] tabular-nums text-[#595959]'>{bio.length} من {BIO_MAX}</span>
+          <FieldLabel htmlFor='acc-bio' className={legendClass}>نبذة عنك</FieldLabel>
+          <FieldDescription className='tabular-nums'>{bio.length} من {BIO_MAX}</FieldDescription>
         </div>
-        <textarea
+        <Textarea
           id='acc-bio'
           rows={4}
           maxLength={BIO_MAX}
           value={bio}
           onChange={e => setBio(e.target.value)}
           placeholder='اكتب في سطرين من أنت وما الذي تبحث عنه على همزة وصل'
-          className={cn(fieldClass, 'leading-[1.7]')}
         />
-      </div>
+      </Field>
 
       <fieldset>
         <legend className={legendClass}>المجالات التي تهمك</legend>

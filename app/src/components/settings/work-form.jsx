@@ -1,7 +1,9 @@
 import { useState } from 'react'
-import { Alert, Checkbox, Chip, fieldClass } from '@/components/kit'
+import { Alert, Checkbox, Chip } from '@/components/kit'
 import { useToast } from '@/components/toast'
 import { Button } from '@/components/ui/button'
+import { Field, FieldLabel, FieldOptional } from '@/components/ui/field'
+import { Textarea } from '@/components/ui/textarea'
 import { employment as employmentApi } from '@/lib/api/endpoints'
 import { errorMessage } from '@/lib/api/client'
 import { EMPLOYMENT_TYPES, WORK_ARRANGEMENTS } from '@/lib/constants'
@@ -73,18 +75,17 @@ export function WorkForm({ lookups, initial, onSaved }) {
         </div>
       </fieldset>
 
-      <div className='grid gap-2'>
-        <label htmlFor='work-extra' className={legendClass}>تسهيلات أخرى (اختياري)</label>
-        <textarea
+      <Field>
+        <FieldLabel htmlFor='work-extra' className={legendClass}>تسهيلات أخرى <FieldOptional>(اختياري)</FieldOptional></FieldLabel>
+        <Textarea
           id='work-extra'
           rows={2}
           maxLength={EXTRA_MAX}
           value={extra}
           onChange={e => setExtra(e.target.value)}
           placeholder='اكتب أي تسهيل آخر تحتاجه في مكان العمل'
-          className={cn(fieldClass, 'leading-[1.7]')}
         />
-      </div>
+      </Field>
 
       <div className='grid gap-8 sm:grid-cols-2 sm:gap-6'>
         <ChoiceChips legend='نظام العمل المفضل' options={WORK_ARRANGEMENTS} value={arrangement} onChange={setArrangement} />

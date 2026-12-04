@@ -1,7 +1,7 @@
-import { Alert, fieldClass } from '@/components/kit'
+import { Alert } from '@/components/kit'
 import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
 import { landing as landingApi } from '@/lib/api/endpoints'
-import { cn } from '@/lib/utils'
 import { isEmail } from './constants'
 import { Honeypot } from './honeypot'
 import { usePublicForm } from './hooks'
@@ -21,7 +21,7 @@ export function NewsletterForm() {
           <p className='mt-1 text-[14px] text-[#595959]'>تصلك آخر الوظائف المهيأة وأخبار المبادرات</p>
         </div>
         <div className='flex min-w-[260px] max-w-md flex-1 gap-2'>
-          <input type='email' dir='ltr' value={f.values.email} onChange={f.set('email')} maxLength={150} autoComplete='email' placeholder='name@example.com' aria-label='البريد الإلكتروني للاشتراك' className={cn(fieldClass, 'bg-white text-end')} />
+          <Input type='email' dir='ltr' value={f.values.email} onChange={f.set('email')} maxLength={150} autoComplete='email' placeholder='name@example.com' aria-label='البريد الإلكتروني للاشتراك' className='text-end' />
           <Button type='submit' size='lg' loading={f.busy} disabled={!f.values.email.trim()}>اشتراك</Button>
         </div>
       </div>

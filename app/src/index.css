@@ -33,6 +33,13 @@
   --color-sky: #E5F2F2;
   --color-line: #172B2C24;
   --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --animate-cell-ripple: cell-ripple var(--duration, 200ms) ease-out var(--delay, 0ms) 1;
+
+  @keyframes cell-ripple {
+    0% { opacity: 0.4; }
+    50% { opacity: 0.85; }
+    100% { opacity: 0.4; }
+  }
 }
 
 @theme inline {
@@ -182,4 +189,11 @@ html.lt [class*="gap-2"]:has(> button) { gap: 12px; }
   0% { transform: translateX(120%); }
   50% { transform: translateX(-20%); }
   100% { transform: translateX(-160%); }
+}
+
+/* coss toast: short pulse when a toast with the same id is updated in place (upsert) */
+@keyframes toast-renotify {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.025); }
+  100% { transform: scale(1); }
 }

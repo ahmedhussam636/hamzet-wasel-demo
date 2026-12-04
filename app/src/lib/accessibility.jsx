@@ -3,7 +3,6 @@ import { MotionConfig } from 'motion/react'
 import { Accessibility, RotateCcw, Volume2, VolumeX, X } from 'lucide-react'
 import { Stepper, Toggle } from '@/components/kit'
 import { resolvePreset } from './match.js'
-import { cn } from '@/lib/utils'
 
 const A11y = createContext(null)
 const KEY = 'hw-a11y-v3'
@@ -57,12 +56,6 @@ export function AccessibilityProvider({ children }) {
   })
   const [open, setOpen] = useState(false)
   // Inside the signed-in app the top bar carries its own screen reader toggle
-  const [inApp, setInApp] = useState(() => !/^#\/(login|register|verify)?$/.test(window.location.hash || '#/'))
-  useEffect(() => {
-    const sync = () => setInApp(!/^#\/(login|register|verify)?$/.test(window.location.hash || '#/'))
-    window.addEventListener('hashchange', sync)
-    return () => window.removeEventListener('hashchange', sync)
-  }, [])
   const lastSpoken = useRef('')
 
   useEffect(() => {
@@ -135,8 +128,15 @@ export function AccessibilityProvider({ children }) {
               </button>
             </div>
             <div className='grid gap-3.5 text-[14px]'>
-              <div className='rounded-xl border border-[#172B2C]/12 bg-[#F5E8DF4D] p-3'>
-                <Toggle id='a11y-sr' label='قارئ الشاشة التلقائي' checked={prefs.screenReader} onChange={toggleScreenReader} />
+              <div className='rounded-xl border border-[#172B2C]/12 bg-[#F5E8DF4D] px-3 py-1.5'>
+                <div className='flex items-center gap-2'>
+                  {prefs.screenReader
+                    ? <Volume2 className='size-4 shrink-0 text-[#174B4E]' aria-hidden='true' />
+                    : <VolumeX className='size-4 shrink-0 text-[#595959]' aria-hidden='true' />}
+                  <div className='flex-1'>
+                    <Toggle id='a11y-sr' label='قارئ الشاشة التلقائي' checked={prefs.screenReader} onChange={toggleScreenReader} />
+                  </div>
+                </div>
               </div>
               <Stepper
                 label='حجم الخط'
@@ -162,34 +162,16 @@ export function AccessibilityProvider({ children }) {
           </div>
         )}
 
-        <div className='flex items-center gap-2'>
-          <button
-            type='button'
-            onClick={() => setOpen(o => !o)}
-            aria-expanded={open}
-            aria-label='إعدادات الإتاحة'
-            className='flex h-11 items-center gap-2 rounded-full bg-[#C8401A] px-4 text-[14px] font-medium text-white shadow-[0_4px_12px_rgba(23,43,44,0.16)] transition-[transform,background-color] hover:bg-[#A93514] active:scale-[0.97]'
-          >
-            <Accessibility className='size-5' aria-hidden='true' />
-            <span className='hidden sm:inline'>الإتاحة</span>
-          </button>
-
-          {!inApp && (
-          <button
-            type='button'
-            onClick={toggleScreenReader}
-            aria-pressed={prefs.screenReader}
-            aria-label={prefs.screenReader ? 'إغلاق قارئ الشاشة' : 'تشغيل قارئ الشاشة'}
-            className={cn(
-              'flex h-11 items-center gap-2 rounded-full border px-3.5 text-[13px] font-medium shadow-md transition-colors',
-              prefs.screenReader ? 'border-primary/30 bg-white text-primary hover:bg-warm' : 'border-line bg-warm text-muted-foreground hover:bg-white',
-            )}
-          >
-            {prefs.screenReader ? <Volume2 className='size-4' /> : <VolumeX className='size-4' />}
-            <span>{prefs.screenReader ? 'إغلاق قارئ الشاشة' : 'تشغيل قارئ الشاشة'}</span>
-          </button>
-          )}
-        </div>
+        <button
+          type='button'
+          onClick={() => setOpen(o => !o)}
+          aria-expanded={open}
+          aria-label='إعدادات الإتاحة'
+          className='flex h-11 items-center gap-2 rounded-full bg-[#C8401A] px-4 text-[14px] font-medium text-white shadow-[0_4px_12px_rgba(23,43,44,0.16)] transition-[transform,background-color] hover:bg-[#A93514] active:scale-[0.97]'
+        >
+          <Accessibility className='size-5' aria-hidden='true' />
+          <span className='hidden sm:inline'>الإتاحة</span>
+        </button>
       </div>
     </A11y.Provider>
   )

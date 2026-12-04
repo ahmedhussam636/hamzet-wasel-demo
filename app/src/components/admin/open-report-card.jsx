@@ -1,8 +1,8 @@
 import { useState } from 'react'
-import { fieldClass } from '@/components/kit'
 import { Button } from '@/components/ui/button'
+import { Field, FieldDescription, FieldLabel } from '@/components/ui/field'
+import { Input } from '@/components/ui/input'
 import { prettyDate } from '@/lib/api/normalize'
-import { cn } from '@/lib/utils'
 import { useReportDetail } from './hooks'
 import { ReportDescription } from './report-description'
 import { DEFAULT_RESOLUTION, actionBtn } from './utils'
@@ -24,16 +24,16 @@ export function OpenReportCard({ report, pending, onResolve, onSuspend }) {
         <span className='inline-flex items-center rounded-md bg-[#D93E39]/10 px-2 py-0.5 text-[13px] font-medium text-[#D93E39]'>مفتوح</span>
       </div>
       <ReportDescription state={detail} />
-      <div className='grid gap-2 border-t border-[#172B2C]/10 pt-4'>
-        <label htmlFor={`res-${id}`} className='text-[14px] font-medium text-[#172B2C]'>قرار المعالجة</label>
+      <Field className='border-t border-[#172B2C]/10 pt-4'>
+        <FieldLabel htmlFor={`res-${id}`} className='text-[14px] font-medium text-[#172B2C]'>قرار المعالجة</FieldLabel>
         <div className='flex flex-wrap gap-2'>
-          <input
+          <Input
             id={`res-${id}`}
             placeholder='مثال: تحذير المتطوع وإغلاق البلاغ'
             value={text}
             maxLength={1000}
             onChange={e => setText(e.target.value)}
-            className={cn(fieldClass, 'min-h-10 w-auto min-w-50 flex-1')}
+            className='w-auto min-w-50 flex-1'
           />
           <Button className={actionBtn} loading={pending === 'resolve'} disabled={!!pending} onClick={() => onResolve(report, text.trim() || DEFAULT_RESOLUTION)}>
             إغلاق البلاغ
@@ -42,8 +42,8 @@ export function OpenReportCard({ report, pending, onResolve, onSuspend }) {
             تعليق حساب {reported}
           </Button>
         </div>
-        <p className='text-[13px] text-[#595959]'>إذا تركت القرار فارغا يُسجل «{DEFAULT_RESOLUTION}»</p>
-      </div>
+        <FieldDescription>إذا تركت القرار فارغا يُسجل «{DEFAULT_RESOLUTION}»</FieldDescription>
+      </Field>
     </article>
   )
 }

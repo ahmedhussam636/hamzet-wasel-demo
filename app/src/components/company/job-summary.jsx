@@ -1,15 +1,14 @@
-import { useState } from 'react'
 import { Archive, Check, Lock, Pencil } from 'lucide-react'
 import { Tag, cardClass } from '@/components/kit'
 import { Button } from '@/components/ui/button'
+import { ConfirmDialog } from '@/components/confirm-dialog'
 import { EMPLOYMENT_TYPES, WORK_ARRANGEMENTS } from '@/lib/constants'
 import { useLookups } from '@/lib/lookups'
 import { JOB_STATUS_LABELS, isOpenJob } from './utils'
 
-// Selected job: terms, accommodations, and edit / close actions (closing asks for a second click)
+// Selected job: terms, accommodations, and edit / close actions (closing asks for confirmation)
 export function JobSummary({ job, archiving, onEdit, onArchive }) {
   const { accName, skillName } = useLookups()
-  const [confirming, setConfirming] = useState(false)
   const open = isOpenJob(job)
   const terms = [EMPLOYMENT_TYPES[job.employmentType] || job.employmentType, WORK_ARRANGEMENTS[job.workArrangement] || job.workArrangement].filter(Boolean).join('، ')
   const skills = job.skills.map(s => (s && typeof s === 'object' ? s.name || skillName(s.skillId) : skillName(s))).filter(Boolean)
@@ -57,18 +56,18 @@ export function JobSummary({ job, archiving, onEdit, onArchive }) {
           <Button type='button' variant='outline' className='h-10 px-4' onClick={onEdit} disabled={archiving}>
             <Pencil className='size-4' aria-hidden='true' /> تعديل
           </Button>
-          {confirming ? (
-            <>
-              <Button type='button' variant='destructive' className='h-10 px-4' disabled={archiving} onClick={async () => { await onArchive(); setConfirming(false) }}>
-                {archiving ? 'جارٍ الإغلاق…' : 'تأكيد إغلاق الوظيفة'}
+          <ConfirmDialog
+            trigger={
+              <Button type='button' variant='ghost' className='h-10 px-4' disabled={archiving}>
+                <Archive className='size-4' aria-hidden='true' /> إغلاق الوظيفة
               </Button>
-              <Button type='button' variant='ghost' className='h-10 px-4' disabled={archiving} onClick={() => setConfirming(false)}>تراجع</Button>
-            </>
-          ) : (
-            <Button type='button' variant='ghost' className='h-10 px-4' onClick={() => setConfirming(true)}>
-              <Archive className='size-4' aria-hidden='true' /> إغلاق الوظيفة
-            </Button>
-          )}
+            }
+            title='إغلاق الوظيفة؟'
+            description='لن تظهر الوظيفة للباحثين عن عمل بعد إغلاقها.'
+            confirmLabel='تأكيد إغلاق الوظيفة'
+            pendingLabel='جارٍ الإغلاق…'
+            onConfirm={onArchive}
+          />
         </div>
       )}
     </div>

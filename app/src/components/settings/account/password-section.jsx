@@ -1,13 +1,14 @@
 import { useState } from 'react'
-import { Alert } from '@/components/kit'
+import { Alert, Checkbox } from '@/components/kit'
 import { useToast } from '@/components/toast'
 import { Button } from '@/components/ui/button'
+import { Field, FieldLabel } from '@/components/ui/field'
+import { PasswordInput } from '@/components/ui/password-input'
 import { auth as authApi } from '@/lib/api/endpoints'
 import { errorMessage } from '@/lib/api/client'
 import { MIN_PASSWORD } from '@/lib/api/normalize'
-import { cn } from '@/lib/utils'
 import { SectionActions, SettingsSection } from '../settings-section'
-import { field, labelClass } from '../utils'
+import { labelClass } from '../utils'
 
 const EMPTY = { current: '', next: '', confirm: '' }
 
@@ -40,31 +41,27 @@ export function PasswordSection() {
     }
   }
 
-  const type = show ? 'text' : 'password'
   const input = (id, key, autoComplete) => (
-    <input id={id} type={type} dir='ltr' autoComplete={autoComplete} value={pw[key]} onChange={set(key)} className={cn(field, 'text-end')} />
+    <PasswordInput id={id} autoComplete={autoComplete} value={pw[key]} onChange={set(key)} shown={show} onShownChange={setShow} showToggle={false} />
   )
 
   return (
     <SettingsSection as='form' id='security' onSubmit={save} title='كلمة المرور' purpose={`استخدم ${MIN_PASSWORD} أحرف على الأقل، ولا تشاركها مع أحد`}>
       <div className='grid gap-5 sm:grid-cols-3'>
-        <div className='grid gap-2'>
-          <label htmlFor='pw-current' className={labelClass}>الحالية</label>
+        <Field>
+          <FieldLabel htmlFor='pw-current' className={labelClass}>الحالية</FieldLabel>
           {input('pw-current', 'current', 'current-password')}
-        </div>
-        <div className='grid gap-2'>
-          <label htmlFor='pw-new' className={labelClass}>الجديدة</label>
+        </Field>
+        <Field>
+          <FieldLabel htmlFor='pw-new' className={labelClass}>الجديدة</FieldLabel>
           {input('pw-new', 'next', 'new-password')}
-        </div>
-        <div className='grid gap-2'>
-          <label htmlFor='pw-confirm' className={labelClass}>تأكيد الجديدة</label>
+        </Field>
+        <Field>
+          <FieldLabel htmlFor='pw-confirm' className={labelClass}>تأكيد الجديدة</FieldLabel>
           {input('pw-confirm', 'confirm', 'new-password')}
-        </div>
+        </Field>
       </div>
-      <label className='flex min-h-10 w-fit cursor-pointer items-center gap-2 text-[14px] text-[#172B2C]'>
-        <input type='checkbox' checked={show} onChange={e => setShow(e.target.checked)} className='size-5 accent-[#174B4E]' />
-        إظهار كلمات المرور
-      </label>
+      <Checkbox id='pw-show' checked={show} onChange={setShow} label='إظهار كلمات المرور' className='min-h-10 w-fit items-center' />
 
       {error && <Alert tone='error'>{error}</Alert>}
 

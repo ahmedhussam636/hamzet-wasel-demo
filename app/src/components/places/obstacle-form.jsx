@@ -2,9 +2,11 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { places as placesApi } from '@/lib/api/endpoints'
 import { useAction } from '@/lib/async'
-import { Alert, cardClass, fieldClass } from '@/components/kit'
+import { Alert, cardClass } from '@/components/kit'
 import { Button } from '@/components/ui/button'
-import { cn } from '@/lib/utils'
+import { Field, FieldLabel } from '@/components/ui/field'
+import { NativeSelect } from '@/components/ui/native-select'
+import { Textarea } from '@/components/ui/textarea'
 import { CoordinatesFields } from './coordinates-fields'
 import { LIMITS, parseCoords } from './utils'
 
@@ -50,25 +52,25 @@ export function ObstacleForm({ places, signedIn, onReported }) {
         </p>
       ) : (
         <form className='mt-5 grid gap-4' onSubmit={submit} noValidate>
-          <div className='grid gap-2'>
-            <label htmlFor='ob-place' className='text-[14px] font-medium text-[#172B2C]'>المكان</label>
-            <select id='ob-place' value={placeId} onChange={e => { setPlaceId(e.target.value); setError(''); setSent(false) }} className={cn(fieldClass, 'min-h-11')}>
+          <Field>
+            <FieldLabel htmlFor='ob-place'>المكان</FieldLabel>
+            <NativeSelect id='ob-place' value={placeId} onChange={e => { setPlaceId(e.target.value); setError(''); setSent(false) }}>
               <option value=''>طريق عام خارج الأماكن المسجلة</option>
               {places.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}
-            </select>
-          </div>
+            </NativeSelect>
+          </Field>
           {!place && (
             <fieldset className='grid gap-2'>
               <legend className='mb-2 text-[14px] font-medium text-[#172B2C]'>موقع العائق</legend>
               <CoordinatesFields idBase='ob' value={coords} onChange={v => { setCoords(v); setError('') }} onError={setError} />
             </fieldset>
           )}
-          <div className='grid gap-2'>
-            <label htmlFor='ob-desc' className='text-[14px] font-medium text-[#172B2C]'>وصف العائق</label>
-            <textarea id='ob-desc' rows={4} maxLength={LIMITS.obstacle} placeholder='ما العائق، وأين يقع تقريباً' value={desc} onChange={e => { setDesc(e.target.value); setSent(false); setError('') }} className={cn(fieldClass, 'leading-[1.7]')} required />
-          </div>
+          <Field>
+            <FieldLabel htmlFor='ob-desc'>وصف العائق</FieldLabel>
+            <Textarea id='ob-desc' rows={4} maxLength={LIMITS.obstacle} placeholder='ما العائق، وأين يقع تقريباً' value={desc} onChange={e => { setDesc(e.target.value); setSent(false); setError('') }} required />
+          </Field>
           {error && <Alert tone='error'>{error}</Alert>}
-          <Button type='submit' size='lg' className='w-full' disabled={pending}>{pending ? 'جارٍ الإرسال…' : 'إرسال البلاغ'}</Button>
+          <Button type='submit' size='lg' className='w-full' loading={pending}>{pending ? 'جارٍ الإرسال…' : 'إرسال البلاغ'}</Button>
           {sent && <Alert tone='success'>تم إرسال البلاغ، ويظهر للمستخدمين بعد مراجعته</Alert>}
         </form>
       )}

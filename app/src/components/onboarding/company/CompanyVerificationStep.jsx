@@ -20,7 +20,7 @@ export function CompanyVerificationStep({ files, errors, onFile, onFileError, ag
       ))}
 
       <div className='grid gap-1'>
-        <Checkbox id='c-terms' checked={agreedTerms} onChange={onAgree} label='أؤكد صحة المستندات المرفوعة وأوافق على شروط الاستخدام وسياسة الخصوصية' />
+        <Checkbox id='c-terms' checked={agreedTerms} invalid={!!errors.terms} onChange={onAgree} label='أؤكد صحة المستندات المرفوعة وأوافق على شروط الاستخدام وسياسة الخصوصية' />
         {errors.terms && <p role='alert' className='text-[13px] text-[#D93E39]'>{errors.terms}</p>}
       </div>
     </div>

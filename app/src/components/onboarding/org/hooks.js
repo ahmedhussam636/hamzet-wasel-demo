@@ -78,7 +78,7 @@ export function useOrgSignup({ register, serverKeys }) {
     setError('')
     try {
       await authApi.registerResend(ticket)
-      toast('تم إعادة إرسال رمز التحقق')
+      toast('تم إعادة إرسال رمز التحقق', 'success', { id: 'otp-resend' })
     } catch (err) {
       setError(errorMessage(err))
     } finally {

@@ -2,8 +2,9 @@ import { useState } from 'react'
 import { Plus } from 'lucide-react'
 import { assist } from '@/lib/api/endpoints'
 import { useAction } from '@/lib/async'
-import { Alert, fieldClass } from '@/components/kit'
+import { Alert } from '@/components/kit'
 import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
 import { PHRASE_MAX, PHRASES_LIMIT } from './utils'
 
 // POST /tools/phrases
@@ -31,16 +32,15 @@ export function CustomPhraseForm({ count, existing, onAdded }) {
   return (
     <form onSubmit={submit} noValidate className='mt-4 grid gap-2'>
       <div className='flex gap-2'>
-        <input
+        <Input
           value={text}
           maxLength={PHRASE_MAX}
           onChange={e => { setText(e.target.value); setError('') }}
           placeholder='أضف عبارتك المخصصة لحفظها في حسابك'
           aria-label='عبارة مخصصة جديدة'
-          className={fieldClass}
         />
-        <Button type='submit' variant='outline' disabled={pending || !text.trim() || full}>
-          <Plus className='size-4' aria-hidden='true' />
+        <Button type='submit' variant='outline' loading={pending} disabled={!text.trim() || full}>
+          {!pending && <Plus className='size-4' aria-hidden='true' />}
           {pending ? 'جارٍ الحفظ…' : 'حفظ'}
         </Button>
       </div>

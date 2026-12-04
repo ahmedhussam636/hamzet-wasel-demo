@@ -1,4 +1,5 @@
 import { Trash2 } from 'lucide-react'
+import { ConfirmDialog } from '@/components/confirm-dialog'
 import { Button } from '@/components/ui/button'
 
 export function ContactRow({ contact, deleting, onDelete }) {
@@ -8,17 +9,25 @@ export function ContactRow({ contact, deleting, onDelete }) {
         <p className='font-medium text-[#172B2C]'>{contact.name}</p>
         <p dir='ltr' className='text-end text-[13px] text-[#595959]'>{contact.destination}</p>
       </div>
-      <Button
-        type='button'
-        size='icon'
-        variant='ghost'
-        aria-label={`حذف جهة الاتصال ${contact.name}`}
-        className='text-[#D93E39]'
-        disabled={deleting}
-        onClick={() => onDelete(contact)}
-      >
-        <Trash2 className='size-4' aria-hidden='true' />
-      </Button>
+      <ConfirmDialog
+        trigger={
+          <Button
+            type='button'
+            size='icon'
+            variant='ghost'
+            aria-label={`حذف جهة الاتصال ${contact.name}`}
+            className='text-[#D93E39]'
+            disabled={deleting}
+          >
+            <Trash2 className='size-4' aria-hidden='true' />
+          </Button>
+        }
+        title='حذف جهة الاتصال؟'
+        description={`لن يصل نداء الاستغاثة إلى «${contact.name}» بعد الحذف.`}
+        confirmLabel='حذف'
+        pendingLabel='جارٍ الحذف…'
+        onConfirm={() => onDelete(contact)}
+      />
     </li>
   )
 }

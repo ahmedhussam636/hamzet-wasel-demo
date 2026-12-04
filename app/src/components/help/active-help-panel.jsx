@@ -16,7 +16,7 @@ export function ActiveHelpPanel({ requestId, volunteerName, completing, onComple
           <MessageCircle className='size-[18px]' strokeWidth={1.75} aria-hidden='true' />
           فتح المحادثة
         </Link>
-        <Button variant='outline' size='lg' disabled={completing} onClick={onComplete}>
+        <Button variant='outline' size='lg' loading={completing} onClick={onComplete}>
           {completing ? 'جارٍ الإنهاء…' : 'إنهاء المساعدة'}
         </Button>
       </div>

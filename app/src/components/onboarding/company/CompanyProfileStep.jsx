@@ -1,9 +1,9 @@
 import { useLookups } from '@/lib/lookups'
 import { meta } from '@/lib/api/endpoints'
+import { Textarea } from '@/components/ui/textarea'
 import { CatalogSelect } from '../org/CatalogSelect'
 import { Field, StepHeading } from '../org/Field'
 import { useCatalog } from '../org/hooks'
-import { bigField, errProps } from '../org/utils'
 
 // Step 2: business field, headquarters city, team size and a short description
 export function CompanyProfileStep({ values, errors, onChange }) {
@@ -23,7 +23,7 @@ export function CompanyProfileStep({ values, errors, onChange }) {
       </div>
 
       <Field id='c-about' label='نبذة عن الشركة' error={errors.about} className='grid gap-1.5'>
-        <textarea id='c-about' rows={4} maxLength={2000} value={values.about} onChange={e => onChange('about', e.target.value)} placeholder='شركة متخصصة في تطوير البرمجيات وتوفير بيئة عمل دامجة ومرنة...' className={bigField} {...errProps('c-about', errors.about)} />
+        <Textarea id='c-about' rows={4} maxLength={2000} value={values.about} onChange={e => onChange('about', e.target.value)} placeholder='شركة متخصصة في تطوير البرمجيات وتوفير بيئة عمل دامجة ومرنة...' />
       </Field>
     </div>
   )

@@ -4,14 +4,17 @@ import { auth as authApi } from '@/lib/api/endpoints'
 import { errorMessage, fieldErrors } from '@/lib/api/client'
 import { normalizeEgyptPhone, pick } from '@/lib/api/normalize'
 import { resolvePreset, useA11y } from '@/lib/accessibility'
+import { useLookups } from '@/lib/lookups'
+import { saveOnboardingSnapshot } from '@/lib/onboarding-prefs'
 import { useStore } from '@/lib/store'
 import { DONE_STEP, EMPTY_FORM, MANUAL_DISPLAY } from './constants'
-import { savePreferences, registerDisabledUser } from './signup'
+import { resolveOnboardingAccommodationIds, savePreferences, registerDisabledUser } from './signup'
 import { validateStep } from './utils'
 
 // The wizard's state and its server calls: register (step 3) → confirm code (step 4) → done
 export function useDisabledSignup() {
-  const { signInApi } = useStore()
+  const { signInApi, patchMe, refreshMe } = useStore()
+  const lookups = useLookups()
   const { setNeeds, setManual } = useA11y()
   const { toast } = useToast()
   const [step, setStep] = useState(1)
@@ -29,10 +32,27 @@ export function useDisabledSignup() {
   const set = patch => { setForm(f => ({ ...f, ...patch })); setError('') }
 
   const finish = async authResponse => {
-    await signInApi(authResponse)
-    setFailedSaves(await savePreferences(form, preset))
+    const user = await signInApi(authResponse)
+    const accList = lookups.accommodations || []
+    const accommodationIds = resolveOnboardingAccommodationIds(form, accList)
+
+    // Keep an in-session snapshot so Account Settings immediately matches onboarding choices
+    saveOnboardingSnapshot(user?.user_id, {
+      needTypes: form.needTypes,
+      workArrangement: form.workArr[0] || null,
+      employmentType: form.empTypes[0] || null,
+      accommodationIds,
+    })
+
+    patchMe({
+      ...(form.name.trim() ? { display_name: form.name.trim() } : {}),
+      ...(form.city ? { city: form.city } : {}),
+    })
+
+    setFailedSaves(await savePreferences(form, preset, accList))
     setNeeds(form.needTypes)
     if (form.manualMode) setManual(MANUAL_DISPLAY)
+    refreshMe().catch(() => {})
     // The password is not needed any more
     setForm(f => ({ ...f, password: '', confirmPassword: '' }))
     setOtpCode('')
@@ -90,7 +110,7 @@ export function useDisabledSignup() {
     setResending(true); setError('')
     try {
       await authApi.registerResend(ticket)
-      toast('تم إعادة إرسال رمز التحقق')
+      toast('تم إعادة إرسال رمز التحقق', 'success', { id: 'otp-resend' })
     } catch (err) { setError(errorMessage(err)) } finally { setResending(false) }
   }
 

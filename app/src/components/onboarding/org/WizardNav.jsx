@@ -20,7 +20,7 @@ export function WizardNav({ done, onBack, nextLabel, busy, busyLabel, homeLabel,
         <ChevronRight className='size-4' />
         السابق
       </Button>
-      <Button type='submit' disabled={busy} aria-busy={busy || undefined}>
+      <Button type='submit' loading={busy}>
         {busy ? busyLabel : nextLabel}
         {!busy && <ChevronLeft className='size-4' />}
       </Button>

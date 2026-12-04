@@ -3,6 +3,7 @@ import { Camera } from 'lucide-react'
 import { UserAvatar } from '@/components/kit'
 import { useToast } from '@/components/toast'
 import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
 import { profile as profileApi } from '@/lib/api/endpoints'
 import { errorMessage, safeUrl } from '@/lib/api/client'
 import { pick } from '@/lib/api/normalize'
@@ -42,7 +43,7 @@ export function AvatarPicker({ onError }) {
           {me.avatar ? 'تغيير الصورة' : 'إضافة صورة'}
         </Button>
         <p className='text-[13px] text-[#595959]'>JPG أو PNG أو WEBP، حتى 5 ميجابايت</p>
-        <input ref={fileRef} type='file' accept={IMAGE_ACCEPT} onChange={onPick} className='sr-only' aria-label='اختيار صورة الحساب' tabIndex={-1} />
+        <Input nativeInput ref={fileRef} type='file' accept={IMAGE_ACCEPT} onChange={onPick} className='sr-only' aria-label='اختيار صورة الحساب' tabIndex={-1} />
       </div>
     </div>
   )

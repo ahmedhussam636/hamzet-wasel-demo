@@ -1,8 +1,10 @@
 import { useState } from 'react'
-import { Eye, EyeOff } from 'lucide-react'
+import { Field, FieldDescription, FieldLabel } from '@/components/ui/field'
+import { Input } from '@/components/ui/input'
+import { NativeSelect } from '@/components/ui/native-select'
+import { PasswordInput } from '@/components/ui/password-input'
 import { MIN_PASSWORD } from '@/lib/api/normalize'
-import { cn } from '@/lib/utils'
-import { bigField, headingClass, introClass, labelClass } from './utils'
+import { headingClass, introClass, labelClass } from './utils'
 
 export function StepAccount({ form, set, cities }) {
   const [showPass, setShowPass] = useState(false)
@@ -18,45 +20,40 @@ export function StepAccount({ form, set, cities }) {
 
       <div className='grid gap-5'>
         <div className='grid gap-5 sm:grid-cols-2'>
-          <div className='grid gap-2'>
-            <label htmlFor='du-name' className={labelClass}>الاسم الكامل</label>
-            <input id='du-name' autoComplete='name' maxLength={100} {...bind('name')} placeholder='الاسم كما تحب أن يظهر' className={bigField} />
-          </div>
-          <div className='grid gap-2'>
-            <label htmlFor='du-city' className={labelClass}>المدينة</label>
-            <select id='du-city' {...bind('city')} className={bigField}>
+          <Field>
+            <FieldLabel htmlFor='du-name' className={labelClass}>الاسم الكامل</FieldLabel>
+            <Input id='du-name' size='lg' autoComplete='name' maxLength={100} {...bind('name')} placeholder='الاسم كما تحب أن يظهر' />
+          </Field>
+          <Field>
+            <FieldLabel htmlFor='du-city' className={labelClass}>المدينة</FieldLabel>
+            <NativeSelect id='du-city' size='lg' {...bind('city')}>
               <option value=''>اختر المدينة</option>
               {cityNames.map(c => <option key={c} value={c}>{c}</option>)}
-            </select>
-          </div>
+            </NativeSelect>
+          </Field>
         </div>
 
         <div className='grid gap-5 sm:grid-cols-2'>
-          <div className='grid gap-2'>
-            <label htmlFor='du-email' className={labelClass}>البريد الإلكتروني</label>
-            <input id='du-email' type='email' autoComplete='email' dir='ltr' maxLength={150} {...bind('email')} placeholder='name@example.com' className={cn(bigField, 'text-end')} />
-          </div>
-          <div className='grid gap-2'>
-            <label htmlFor='du-phone' className={labelClass}>رقم الهاتف (مصر)</label>
-            <input id='du-phone' type='tel' autoComplete='tel' dir='ltr' maxLength={16} {...bind('phone')} placeholder='01xxxxxxxxx' className={cn(bigField, 'text-end')} />
-          </div>
+          <Field>
+            <FieldLabel htmlFor='du-email' className={labelClass}>البريد الإلكتروني</FieldLabel>
+            <Input id='du-email' size='lg' type='email' autoComplete='email' dir='ltr' maxLength={150} {...bind('email')} placeholder='name@example.com' className='text-end' />
+          </Field>
+          <Field>
+            <FieldLabel htmlFor='du-phone' className={labelClass}>رقم الهاتف (مصر)</FieldLabel>
+            <Input id='du-phone' size='lg' type='tel' autoComplete='tel' dir='ltr' maxLength={16} {...bind('phone')} placeholder='01xxxxxxxxx' className='text-end' />
+          </Field>
         </div>
 
         <div className='grid gap-5 sm:grid-cols-2'>
-          <div className='grid gap-2'>
-            <label htmlFor='du-pass' className={labelClass}>كلمة المرور</label>
-            <div className='relative'>
-              <input id='du-pass' aria-describedby='du-pass-hint' autoComplete='new-password' type={showPass ? 'text' : 'password'} dir='ltr' {...bind('password')} className={cn(bigField, 'pl-12 text-end')} />
-              <button type='button' onClick={() => setShowPass(s => !s)} aria-pressed={showPass} aria-label={showPass ? 'إخفاء كلمة المرور' : 'إظهار كلمة المرور'} className='absolute inset-y-0 left-0 flex w-12 items-center justify-center rounded-s-lg text-[#595959] hover:text-[#172B2C]'>
-                {showPass ? <EyeOff className='size-[18px]' /> : <Eye className='size-[18px]' />}
-              </button>
-            </div>
-            <p id='du-pass-hint' className='text-[13px] text-[#595959]'>{MIN_PASSWORD} أحرف على الأقل</p>
-          </div>
-          <div className='grid content-start gap-2'>
-            <label htmlFor='du-pass2' className={labelClass}>تأكيد كلمة المرور</label>
-            <input id='du-pass2' autoComplete='new-password' type={showPass ? 'text' : 'password'} dir='ltr' {...bind('confirmPassword')} className={cn(bigField, 'text-end')} />
-          </div>
+          <Field>
+            <FieldLabel htmlFor='du-pass' className={labelClass}>كلمة المرور</FieldLabel>
+            <PasswordInput id='du-pass' size='lg' shown={showPass} onShownChange={setShowPass} autoComplete='new-password' {...bind('password')} />
+            <FieldDescription>{MIN_PASSWORD} أحرف على الأقل</FieldDescription>
+          </Field>
+          <Field className='justify-start'>
+            <FieldLabel htmlFor='du-pass2' className={labelClass}>تأكيد كلمة المرور</FieldLabel>
+            <PasswordInput id='du-pass2' size='lg' shown={showPass} onShownChange={setShowPass} showToggle={false} autoComplete='new-password' {...bind('confirmPassword')} />
+          </Field>
         </div>
       </div>
     </div>

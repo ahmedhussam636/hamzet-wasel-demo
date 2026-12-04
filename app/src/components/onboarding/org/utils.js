@@ -1,10 +1,6 @@
 // Shared validation and server-error helpers for the company and association sign-up wizards.
-import { fieldClass } from '@/components/kit'
 import { fieldErrors } from '@/lib/api/client'
 import { MIN_PASSWORD, isEgyptMobile } from '@/lib/api/normalize'
-import { cn } from '@/lib/utils'
-
-export const bigField = cn(fieldClass, 'min-h-12 text-[16px]')
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 export const isEmail = v => EMAIL_RE.test(String(v || '').trim())
@@ -51,9 +47,3 @@ export function mapServerErrors(err, extraKeys = {}) {
   })
   return out
 }
-
-// aria wiring for an input and its error line
-export const errProps = (id, error) => ({
-  'aria-invalid': error ? true : undefined,
-  'aria-describedby': error ? `${id}-error` : undefined,
-})

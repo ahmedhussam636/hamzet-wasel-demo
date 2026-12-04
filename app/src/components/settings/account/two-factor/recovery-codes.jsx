@@ -1,15 +1,15 @@
 import { useState } from 'react'
 import { Copy } from 'lucide-react'
+import { useToast } from '@/components/toast'
 import { Button } from '@/components/ui/button'
 
 // Shown once, right after the server issues them; never stored anywhere
 export function RecoveryCodes({ codes, onDone }) {
+  const { toast } = useToast()
   const [copied, setCopied] = useState(false)
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(codes.join('\n'))
-      setCopied(true)
-    } catch { /* clipboard blocked: the codes stay visible to copy by hand */ }
+  // On failure an error toast shows and the codes stay visible to copy by hand
+  const copy = async e => {
+    if (await toast.copy(codes.join('\n'), e.currentTarget, { success: 'تم النسخ' })) setCopied(true)
   }
   return (
     <div role='region' aria-label='رموز الاسترداد' className='grid gap-3 rounded-xl border border-[#174B4E]/25 bg-[#F4F9F9] p-4'>

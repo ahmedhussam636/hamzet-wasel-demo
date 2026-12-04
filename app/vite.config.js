@@ -3,24 +3,22 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import path from 'node:path'
 
-const DEFAULT_BACKEND = 'https://hamzet-wasl-backend.onrender.com'
-
-function originOf(url, fallback) {
-  try { return new URL(url).origin } catch { return fallback }
+function originOf(url) {
+  try { return url ? new URL(url).origin : '' } catch { return '' }
 }
 
 // Production-only security headers as <meta> tags (static hosting cannot set response headers).
 // The dev server is left alone because Vite's HMR client relies on inline scripts.
 function securityHeaders(env) {
-  const apiOrigin = originOf(env.VITE_API_BASE_URL || `${DEFAULT_BACKEND}/api/v1`, DEFAULT_BACKEND)
+  const apiOrigin = originOf(env.VITE_API_BASE_URL || env.VITE_API_PROXY_TARGET)
   const google = 'https://accounts.google.com'
   const csp = [
     "default-src 'self'",
     `script-src 'self' ${google}/gsi/client`,
     `style-src 'self' 'unsafe-inline' ${google}/gsi/style`,
-    `connect-src 'self' ${apiOrigin} ${google}/gsi/`,
+    `connect-src 'self' ${apiOrigin} ${google}/gsi/`.replace(/\s+/g, ' '),
     "img-src 'self' data: blob: https:",
-    `media-src 'self' blob: ${apiOrigin} https:`,
+    `media-src 'self' blob: ${apiOrigin} https:`.replace(/\s+/g, ' '),
     "font-src 'self' data:",
     `frame-src ${google}/gsi/`,
     "object-src 'none'",
@@ -42,10 +40,12 @@ function securityHeaders(env) {
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, import.meta.dirname, '')
-  const backend = env.VITE_API_PROXY_TARGET || DEFAULT_BACKEND
+  const backend = env.VITE_API_PROXY_TARGET || originOf(env.VITE_API_BASE_URL)
   const base = env.VITE_APP_BASE || '/hamzet-wasel-demo/'
   const proxyTarget = { target: backend, changeOrigin: true, secure: true, timeout: 65000, proxyTimeout: 65000 }
-  const proxy = { '/api': proxyTarget, '/media': proxyTarget, '/uploads': proxyTarget }
+  const proxy = backend
+    ? { '/api': proxyTarget, '/media': proxyTarget, '/uploads': proxyTarget }
+    : undefined
   const httpHeaders = {
     'X-Content-Type-Options': 'nosniff',
     'X-Frame-Options': 'DENY',

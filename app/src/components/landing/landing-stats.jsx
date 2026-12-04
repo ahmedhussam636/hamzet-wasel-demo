@@ -1,23 +1,24 @@
 import { RefreshCw } from 'lucide-react'
-import { Loader } from '@/components/kit'
+import { Spinner } from '@/components/ui/spinner'
 
-// Public numbers under the hero. Quiet on purpose: a failed load only offers a retry.
+// Public numbers at the foot of the hero band. Quiet on purpose: one line, and a failed load only offers a retry.
 export function LandingStats({ state }) {
   const { data, loading, error, reload } = state
+  const row = 'flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-white/20 pt-6 text-[14px] text-[#E3EFEF]'
 
   if (data === undefined && loading) {
     return (
-      <p role='status' className='mt-4 flex items-center gap-2 border-t border-[#172B2C]/10 pt-6 text-[14px] text-[#595959]'>
-        <Loader size='sm' className='text-[#174B4E]' label='جاري تحميل الأرقام' />
+      <p role='status' className={row}>
+        <Spinner className='size-4 text-white' aria-hidden='true' />
         جاري تحميل أرقام المنصة
       </p>
     )
   }
   if (data === undefined && error) {
     return (
-      <div className='mt-4 flex flex-wrap items-center gap-3 border-t border-[#172B2C]/10 pt-6 text-[14px] text-[#595959]'>
+      <div className={row}>
         <span>تعذر تحميل أرقام المنصة الآن.</span>
-        <button type='button' onClick={reload} className='inline-flex min-h-10 items-center gap-1.5 font-medium text-[#174B4E] underline underline-offset-4'>
+        <button type='button' onClick={reload} className='inline-flex min-h-10 items-center gap-1.5 font-medium text-white underline underline-offset-4'>
           <RefreshCw className='size-3.5' aria-hidden='true' />
           إعادة المحاولة
         </button>
@@ -27,11 +28,11 @@ export function LandingStats({ state }) {
   if (!data?.length) return null
 
   return (
-    <dl className='mt-4 grid gap-4 border-t border-[#172B2C]/10 pt-6 sm:grid-cols-2 lg:grid-cols-4'>
+    <dl className='grid grid-cols-2 gap-x-8 gap-y-5 border-t border-white/20 pt-6 sm:flex sm:flex-wrap sm:gap-x-12'>
       {data.map(st => (
-        <div key={st.key} className='rounded-2xl bg-white p-4'>
-          <dt className='text-[13px] text-[#595959]'>{st.label}</dt>
-          <dd className='mt-1 text-[26px] font-semibold tabular-nums text-[#174B4E]'>{st.value.toLocaleString('ar-EG')}</dd>
+        <div key={st.key} className='flex flex-col-reverse gap-0.5'>
+          <dt className='text-[14px] text-[#E3EFEF]'>{st.label}</dt>
+          <dd className='text-[24px] font-semibold tabular-nums'>{st.value.toLocaleString('ar-EG')}</dd>
         </div>
       ))}
     </dl>

@@ -1,8 +1,7 @@
 import { useState } from 'react'
 import { Lock, Send } from 'lucide-react'
-import { fieldClass } from '@/components/kit'
 import { Button } from '@/components/ui/button'
-import { cn } from '@/lib/utils'
+import { Input } from '@/components/ui/input'
 import { LIMITS } from './utils'
 
 // onSend(text) resolves true when the message was delivered
@@ -19,16 +18,17 @@ export function MessageComposer({ sending, onSend }) {
   return (
     <div className='border-t border-[#172B2C]/10 p-4 sm:px-6'>
       <form className='flex gap-2' onSubmit={submit}>
-        <input
+        <Input
           aria-label='اكتب رسالتك'
           placeholder='اكتب رسالتك'
           maxLength={LIMITS.message}
           value={text}
           onChange={e => setText(e.target.value)}
-          className={cn(fieldClass, 'min-h-12 min-w-0 flex-1 text-[16px]')}
+          size='lg'
+          className='flex-1'
         />
-        <Button type='submit' size='lg' className='h-12 px-5' disabled={sending || !text.trim()}>
-          <Send className='size-[18px] -scale-x-100' strokeWidth={1.75} aria-hidden='true' />
+        <Button type='submit' size='lg' className='h-12 px-5' loading={sending} disabled={!text.trim()}>
+          {!sending && <Send className='size-[18px] -scale-x-100' strokeWidth={1.75} aria-hidden='true' />}
           {sending ? 'جارٍ الإرسال…' : 'إرسال'}
         </Button>
       </form>

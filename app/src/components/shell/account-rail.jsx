@@ -2,6 +2,7 @@ import { NavLink, useNavigate } from 'react-router-dom'
 import { Bell, Plus, Search, X } from 'lucide-react'
 import Logo from '@/components/shadcn-studio/logo'
 import { UserAvatar } from '@/components/kit'
+import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group'
 import { pick } from '@/lib/api/normalize'
 import { useStore } from '@/lib/store'
 import { cn } from '@/lib/utils'
@@ -114,32 +115,32 @@ export function AccountRail({ me, items = [], unread = 0 }) {
           </div>
 
           {/* Search box */}
-          <div className='relative'>
-            <Search
-              className='pointer-events-none absolute inset-y-0 start-3 my-auto size-4 text-[#595959]'
-              strokeWidth={1.75}
-              aria-hidden='true'
-            />
-            <input
+          <InputGroup className='border-[#172B2C]/14'>
+            <InputGroupAddon align='inline-start'>
+              <Search strokeWidth={1.75} aria-hidden='true' />
+            </InputGroupAddon>
+            <InputGroupInput
               type='text'
               aria-label='بحث'
               placeholder='بحث'
               maxLength={100}
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
-              className='h-10 w-full rounded-xl border border-[#172B2C]/14 bg-white pe-8 ps-9 text-[14px] text-[#172B2C] placeholder:text-[#595959] transition-colors focus:border-[#174B4E] focus:outline-none focus:ring-2 focus:ring-[#174B4E]/15'
+              className='px-1.5'
             />
             {searchQuery && (
-              <button
-                type='button'
-                onClick={() => setSearchQuery('')}
-                aria-label='مسح البحث'
-                className='absolute inset-y-0 end-2 my-auto flex size-6 items-center justify-center rounded-full text-[#595959] hover:bg-[#172B2C]/8 hover:text-[#172B2C]'
-              >
-                <X className='size-3.5' aria-hidden='true' />
-              </button>
+              <InputGroupAddon align='inline-end'>
+                <button
+                  type='button'
+                  onClick={() => setSearchQuery('')}
+                  aria-label='مسح البحث'
+                  className='flex size-6 items-center justify-center rounded-full text-[#595959] transition-colors hover:bg-[#172B2C]/8 hover:text-[#172B2C]'
+                >
+                  <X className='size-3.5' aria-hidden='true' />
+                </button>
+              </InputGroupAddon>
             )}
-          </div>
+          </InputGroup>
         </div>
 
         {/* Scrollable Grouped Navigation */}

@@ -1,12 +1,14 @@
 import { useRef, useState } from 'react'
 import { FileText, Image, Video } from 'lucide-react'
-import { cardClass, fieldClass } from '@/components/kit'
+import { cardClass } from '@/components/kit'
 import { useToast } from '@/components/toast'
 import { Button } from '@/components/ui/button'
+import { Field, FieldDescription, FieldLabel } from '@/components/ui/field'
+import { Input } from '@/components/ui/input'
+import { Textarea } from '@/components/ui/textarea'
 import { feed as feedApi, social as socialApi } from '@/lib/api/endpoints'
 import { errorMessage } from '@/lib/api/client'
 import { pick } from '@/lib/api/normalize'
-import { cn } from '@/lib/utils'
 import { UserAvatar } from '@/components/user-avatar'
 import { useStore } from '@/lib/store'
 import { IMAGE_TYPES, VIDEO_TYPES, actionClass } from './utils'
@@ -50,7 +52,7 @@ export function PostComposer({ authorName, onPosted, onOptimisticStart, onOptimi
     e.preventDefault()
     if (!body.trim() || busy.current) return
     const problem = validate()
-    if (problem) return toast(problem, 'error')
+    if (problem) return toast(problem, 'error', { id: 'post-composer' })
 
     busy.current = true
     setPosting(true)
@@ -116,7 +118,7 @@ export function PostComposer({ authorName, onPosted, onOptimisticStart, onOptimi
     <form onSubmit={submit} className={`${cardClass} grid gap-4 p-4 sm:p-5`} aria-busy={posting || undefined}>
       <div className='flex items-start gap-3'>
         <UserAvatar userId={me?.user_id} name={authorName} />
-        <textarea
+        <Textarea
           id='post-composer-input'
           rows={2}
           aria-label='نص المنشور'
@@ -124,7 +126,7 @@ export function PostComposer({ authorName, onPosted, onOptimisticStart, onOptimi
           value={body}
           maxLength={5000}
           onChange={e => setBody(e.target.value)}
-          className={cn(fieldClass, 'min-h-12 leading-[1.7]')}
+          className='min-h-12'
         />
       </div>
 
@@ -133,19 +135,19 @@ export function PostComposer({ authorName, onPosted, onOptimisticStart, onOptimi
           <label className={fileLabelClass}>
             <Image className='size-4 text-[#174B4E]' aria-hidden='true' />
             {file ? file.name : 'اختر صورة (JPG / PNG / WebP)'}
-            <input type='file' accept={IMAGE_TYPES.join(',')} className='sr-only' onChange={e => setFile(e.target.files?.[0] || null)} />
+            <Input nativeInput type='file' accept={IMAGE_TYPES.join(',')} className='sr-only' onChange={e => setFile(e.target.files?.[0] || null)} />
           </label>
-          <label htmlFor='post-alt' className='text-[14px] font-medium text-[#172B2C]'>وصف نصي للصورة</label>
-          <input
-            id='post-alt'
-            aria-describedby='post-alt-hint'
-            value={alt}
-            maxLength={500}
-            onChange={e => setAlt(e.target.value)}
-            placeholder='مثال: صورة لمساحة العمل المهيأة'
-            className={cn(fieldClass, 'min-h-10')}
-          />
-          <p id='post-alt-hint' className='text-[13px] text-[#595959]'>يقرؤه مستخدمو قارئ الشاشة بدلاً من الصورة</p>
+          <Field>
+            <FieldLabel htmlFor='post-alt'>وصف نصي للصورة</FieldLabel>
+            <Input
+              id='post-alt'
+              value={alt}
+              maxLength={500}
+              onChange={e => setAlt(e.target.value)}
+              placeholder='مثال: صورة لمساحة العمل المهيأة'
+            />
+            <FieldDescription>يقرؤه مستخدمو قارئ الشاشة بدلاً من الصورة</FieldDescription>
+          </Field>
         </div>
       )}
 
@@ -154,19 +156,19 @@ export function PostComposer({ authorName, onPosted, onOptimisticStart, onOptimi
           <label className={fileLabelClass}>
             <Video className='size-4 text-[#174B4E]' aria-hidden='true' />
             {file ? file.name : 'اختر فيديو (MP4 / WebM)'}
-            <input type='file' accept={VIDEO_TYPES.join(',')} className='sr-only' onChange={e => setFile(e.target.files?.[0] || null)} />
+            <Input nativeInput type='file' accept={VIDEO_TYPES.join(',')} className='sr-only' onChange={e => setFile(e.target.files?.[0] || null)} />
           </label>
-          <label htmlFor='post-transcript' className='text-[14px] font-medium text-[#172B2C]'>نص الترجمة أو التفريغ للفيديو</label>
-          <input
-            id='post-transcript'
-            aria-describedby='post-transcript-hint'
-            value={transcript}
-            maxLength={5000}
-            onChange={e => setTranscript(e.target.value)}
-            placeholder='اكتب ملخص أو تفريغ الكلام في الفيديو'
-            className={cn(fieldClass, 'min-h-10')}
-          />
-          <p id='post-transcript-hint' className='text-[13px] text-[#595959]'>يتيح المحتوى للصم وضعاف السمع</p>
+          <Field>
+            <FieldLabel htmlFor='post-transcript'>نص الترجمة أو التفريغ للفيديو</FieldLabel>
+            <Input
+              id='post-transcript'
+              value={transcript}
+              maxLength={5000}
+              onChange={e => setTranscript(e.target.value)}
+              placeholder='اكتب ملخص أو تفريغ الكلام في الفيديو'
+            />
+            <FieldDescription>يتيح المحتوى للصم وضعاف السمع</FieldDescription>
+          </Field>
         </div>
       )}
 
@@ -188,7 +190,7 @@ export function PostComposer({ authorName, onPosted, onOptimisticStart, onOptimi
             )
           })}
         </div>
-        <Button type='submit' disabled={posting || !body.trim()} className='h-10 px-5'>
+        <Button type='submit' loading={posting} disabled={!body.trim()} className='h-10 px-5'>
           {posting ? 'جارٍ النشر…' : 'نشر'}
         </Button>
       </div>

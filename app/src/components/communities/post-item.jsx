@@ -7,6 +7,7 @@ import { useAction } from '@/lib/async'
 import { prettyDateTime } from '@/lib/api/normalize'
 import { useToast } from '@/components/toast'
 import { Button } from '@/components/ui/button'
+import { ConfirmDialog } from '@/components/confirm-dialog'
 import { CommentsSection } from './comments-section'
 
 // One timeline post. Likes and reposts update optimistically and roll back on failure.
@@ -47,10 +48,8 @@ export function PostItem({ post, followed, followBusy, onFollow, onPatch, onRemo
     if (res.ok) onRemove(post.id)
   }
 
-  const share = () => {
-    navigator.clipboard?.writeText(post.body)
-      .then(() => toast('تم نسخ نص المنشور للمشاركة', 'info'))
-      .catch(() => toast('تعذر نسخ النص', 'error'))
+  const share = e => {
+    toast.copy(post.body, e?.currentTarget || null, { success: 'تم نسخ نص المنشور للمشاركة' })
   }
 
   const headerAction = (
@@ -62,9 +61,18 @@ export function PostItem({ post, followed, followBusy, onFollow, onPatch, onRemo
         </Button>
       )}
       {post.isMine ? (
-        <Button type='button' size='icon' variant='ghost' aria-label='حذف المنشور' className='text-[#D93E39]' disabled={isPending('delete')} onClick={remove}>
-          <Trash2 className='size-4' aria-hidden='true' />
-        </Button>
+        <ConfirmDialog
+          trigger={
+            <Button type='button' size='icon' variant='ghost' aria-label='حذف المنشور' className='text-[#D93E39]' disabled={isPending('delete')}>
+              <Trash2 className='size-4' aria-hidden='true' />
+            </Button>
+          }
+          title='حذف المنشور؟'
+          description='سيختفي المنشور من المجتمع ولن يظهر للأعضاء.'
+          confirmLabel='حذف'
+          pendingLabel='جارٍ الحذف…'
+          onConfirm={remove}
+        />
       ) : (
         <Button type='button' size='icon' variant='ghost' aria-label='إبلاغ عن المنشور' onClick={() => onReport({ kind: 'post', id: post.id })}>
           <Flag className='size-4' aria-hidden='true' />

@@ -1,8 +1,10 @@
 import { useState } from 'react'
 import { help } from '@/lib/api/endpoints'
 import { useAction } from '@/lib/async'
-import { Alert, fieldClass } from '@/components/kit'
+import { Alert } from '@/components/kit'
 import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { NativeSelect } from '@/components/ui/native-select'
 import { cn } from '@/lib/utils'
 import { LIMITS } from './utils'
 
@@ -38,19 +40,19 @@ export function FeedbackForm({ requestId, onSent, className }) {
     <form className={cn('grid gap-3', className)} onSubmit={submit} noValidate>
       <h3 className='text-[17px] font-semibold text-[#172B2C]'>تقييم المساعدة</h3>
       <div className='flex flex-wrap items-center gap-3'>
-        <select aria-label='التقييم' value={rating} onChange={e => { setRating(e.target.value); setError('') }} className={cn(fieldClass, 'min-h-11 w-28 shrink-0')}>
+        <NativeSelect aria-label='التقييم' value={rating} onChange={e => { setRating(e.target.value); setError('') }} wrapperClassName='w-28 shrink-0'>
           <option value=''>التقييم</option>
           {[5, 4, 3, 2, 1].map(n => <option key={n} value={n}>{n} من 5</option>)}
-        </select>
-        <input
+        </NativeSelect>
+        <Input
           aria-label='تعليق اختياري'
           placeholder='تعليق اختياري'
           maxLength={LIMITS.comment}
           value={comment}
           onChange={e => { setComment(e.target.value); setError('') }}
-          className={cn(fieldClass, 'min-h-11 w-auto min-w-[180px] flex-1')}
+          className='w-auto min-w-[180px] flex-1'
         />
-        <Button type='submit' size='lg' disabled={pending || !rating}>{pending ? 'جارٍ الإرسال…' : 'إرسال التقييم'}</Button>
+        <Button type='submit' size='lg' loading={pending} disabled={!rating}>{pending ? 'جارٍ الإرسال…' : 'إرسال التقييم'}</Button>
       </div>
       {error && <Alert tone='error'>{error}</Alert>}
     </form>

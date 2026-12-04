@@ -1,4 +1,4 @@
-// Every endpoint of the Hamzet Wasl API (https://hamzet-wasl-backend.onrender.com/swagger).
+// Every endpoint of the Hamzet Wasl API (base URL configured via .env.local).
 // Paths are relative to /api/v1. Path parameters are always URL-encoded.
 import { http } from './client'
 

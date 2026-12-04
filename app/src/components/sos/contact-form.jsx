@@ -2,9 +2,9 @@ import { useState } from 'react'
 import { Plus } from 'lucide-react'
 import { sos } from '@/lib/api/endpoints'
 import { useAction } from '@/lib/async'
-import { Alert, fieldClass } from '@/components/kit'
+import { Alert } from '@/components/kit'
 import { Button } from '@/components/ui/button'
-import { cn } from '@/lib/utils'
+import { Input } from '@/components/ui/input'
 import { LIMITS, parseDestination } from './utils'
 
 // POST /sos/contacts
@@ -38,10 +38,10 @@ export function ContactForm({ onAdded }) {
   return (
     <form onSubmit={submit} noValidate className='grid gap-3'>
       <div className='grid gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto]'>
-        <input value={name} maxLength={LIMITS.name} onChange={e => { setName(e.target.value); setError('') }} placeholder='الاسم (مثال: أخي أحمد)' aria-label='اسم جهة الاتصال' className={fieldClass} />
-        <input dir='ltr' value={destination} maxLength={LIMITS.destination} onChange={e => { setDestination(e.target.value); setError('') }} placeholder='01xxxxxxxxx أو بريد' aria-label='رقم الهاتف أو البريد' className={cn(fieldClass, 'text-end')} />
-        <Button type='submit' disabled={pending || !name.trim() || !destination.trim()}>
-          <Plus className='size-4' aria-hidden='true' />
+        <Input value={name} maxLength={LIMITS.name} onChange={e => { setName(e.target.value); setError('') }} placeholder='الاسم (مثال: أخي أحمد)' aria-label='اسم جهة الاتصال' />
+        <Input dir='ltr' value={destination} maxLength={LIMITS.destination} onChange={e => { setDestination(e.target.value); setError('') }} placeholder='01xxxxxxxxx أو بريد' aria-label='رقم الهاتف أو البريد' className='text-end' />
+        <Button type='submit' loading={pending} disabled={!name.trim() || !destination.trim()}>
+          {!pending && <Plus className='size-4' aria-hidden='true' />}
           {pending ? 'جارٍ الإضافة…' : 'إضافة'}
         </Button>
       </div>

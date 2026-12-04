@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { MailCheck, RefreshCw } from 'lucide-react'
-import { Alert, fieldClass } from '@/components/kit'
+import { Alert } from '@/components/kit'
 import { Button } from '@/components/ui/button'
-import { cn } from '@/lib/utils'
+import { Field, FieldLabel } from '@/components/ui/field'
+import { Input } from '@/components/ui/input'
 
 // Six-digit e-mail code, then the waiting identity photos are uploaded
 function EmailCodeForm({ uploads, email }) {
@@ -20,20 +21,22 @@ function EmailCodeForm({ uploads, email }) {
         <div><Button type='button' loading={uploads.sending} onClick={uploads.sendCode}><MailCheck className='size-4' aria-hidden='true' />إرسال رمز التأكيد إلى بريدي</Button></div>
       ) : (
         <form onSubmit={submit} className='grid gap-2'>
-          <label htmlFor='vol-email-code' className='text-[14px] font-medium text-[#172B2C]'>الرمز المرسل إلى بريدك</label>
-          <div className='flex flex-wrap gap-2'>
-            <input
-              id='vol-email-code'
-              inputMode='numeric'
-              autoComplete='one-time-code'
-              dir='ltr'
-              maxLength={6}
-              value={code}
-              onChange={e => setCode(e.target.value.replace(/\D/g, ''))}
-              className={cn(fieldClass, 'w-40 text-center tracking-[0.3em] tabular-nums')}
-            />
-            <Button type='submit' loading={uploads.verifying} disabled={code.length !== 6}>تأكيد وإرسال الصور</Button>
-          </div>
+          <Field className='gap-2'>
+            <FieldLabel htmlFor='vol-email-code' className='text-[14px] font-medium text-[#172B2C]'>الرمز المرسل إلى بريدك</FieldLabel>
+            <div className='flex flex-wrap gap-2'>
+              <Input
+                id='vol-email-code'
+                inputMode='numeric'
+                autoComplete='one-time-code'
+                dir='ltr'
+                maxLength={6}
+                value={code}
+                onChange={e => setCode(e.target.value.replace(/\D/g, ''))}
+                className='w-40 text-center tracking-[0.3em] tabular-nums'
+              />
+              <Button type='submit' loading={uploads.verifying} disabled={code.length !== 6}>تأكيد وإرسال الصور</Button>
+            </div>
+          </Field>
           <p className='text-[13px] text-[#595959]'>
             لم يصلك الرمز؟{' '}
             {uploads.resendSec > 0

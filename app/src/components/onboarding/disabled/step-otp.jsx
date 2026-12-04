@@ -1,7 +1,9 @@
 import { RefreshCw, ShieldCheck } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { Field, FieldLabel } from '@/components/ui/field'
+import { Input } from '@/components/ui/input'
 import { cn } from '@/lib/utils'
-import { bigField, digitsOnly, headingClass, introClass, labelClass } from './utils'
+import { digitsOnly, headingClass, introClass, labelClass } from './utils'
 
 export function StepOtp({ phone, code, onCode, resending, onResend }) {
   return (
@@ -14,18 +16,19 @@ export function StepOtp({ phone, code, onCode, resending, onResend }) {
         </p>
       </header>
 
-      <div className='grid gap-2'>
-        <label htmlFor='du-otp' className={labelClass}>رمز التحقق (OTP)</label>
-        <input
+      <Field>
+        <FieldLabel htmlFor='du-otp' className={labelClass}>رمز التحقق (OTP)</FieldLabel>
+        <Input
           id='du-otp'
+          size='lg'
           dir='ltr'
           inputMode='numeric'
           autoComplete='one-time-code'
           value={code}
           onChange={e => onCode(digitsOnly(e.target.value))}
-          className={cn(bigField, 'max-w-[240px] text-center text-[20px] tracking-widest')}
+          className='max-w-[240px] text-center text-[20px] tracking-widest'
         />
-      </div>
+      </Field>
 
       <div>
         <Button type='button' variant='outline' size='sm' loading={resending} onClick={onResend}>

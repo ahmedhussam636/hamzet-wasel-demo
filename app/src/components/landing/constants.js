@@ -1,6 +1,6 @@
 // Roles accepted by POST /landing/interest
 export const ROLES = [
-  { value: 'disabled_user', label: 'باحث عن عمل / صاحب إعاقة' },
+  { value: 'beneficiary', label: 'باحث عن عمل / صاحب إعاقة' },
   { value: 'volunteer', label: 'متطوع' },
   { value: 'company', label: 'شركة' },
   { value: 'association', label: 'جمعية أهلية' },

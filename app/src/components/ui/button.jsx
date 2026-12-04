@@ -1,6 +1,6 @@
 import { Button as ButtonPrimitive } from "@base-ui/react/button"
 import { cva } from "class-variance-authority"
-import { Loader } from "@/components/ds"
+import { Spinner } from "@/components/ui/spinner"
 import { cn } from "@/lib/utils"
 
 // Matches System Design Button.png (Giant, Large, Medium, Small, Tiny + Filled, Outline, Ghost)
@@ -47,10 +47,13 @@ function Button({
     <ButtonPrimitive
       data-slot="button"
       disabled={disabled || loading}
-      className={cn(buttonVariants({ variant, size, className }))}
+      aria-busy={loading || undefined}
+      data-loading={loading ? "" : undefined}
+      className={cn(buttonVariants({ variant, size, className }), loading && "cursor-progress")}
       {...props}
     >
-      {loading && <Loader size="sm" />}
+      {/* coss Button loading state: a Spinner before the label; the label can say what is happening */}
+      {loading && <Spinner aria-hidden="true" className="size-4" />}
       {children}
     </ButtonPrimitive>
   )

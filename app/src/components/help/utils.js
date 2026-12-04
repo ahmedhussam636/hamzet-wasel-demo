@@ -131,7 +131,7 @@ export function time(iso) {
   return Number.isNaN(d.getTime()) ? '' : timeFmt.format(d)
 }
 
-// <input type="datetime-local"> value → ISO string, or null when empty/invalid
+// DateTimePicker value ("YYYY-MM-DDTHH:mm", local time) → ISO string, or null when empty/invalid
 export function localToIso(value) {
   if (!value) return null
   const d = new Date(value)

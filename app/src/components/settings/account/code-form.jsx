@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { CheckCircle2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { cn } from '@/lib/utils'
-import { field } from '../utils'
+import { Field, FieldLabel } from '@/components/ui/field'
+import { Input } from '@/components/ui/input'
 
 const digitsOnly = v => v.replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))).replace(/\D/g, '').slice(0, 8)
 
@@ -16,20 +16,22 @@ export function CodeForm({ id, label, busy, onSubmit }) {
     if (ok) setCode('')
   }
   return (
-    <form onSubmit={submit} className='grid gap-2'>
-      <label htmlFor={id} className='text-[14px] font-medium text-[#172B2C]'>{label}</label>
-      <div className='flex gap-2'>
-        <input
-          id={id}
-          dir='ltr'
-          inputMode='numeric'
-          autoComplete='one-time-code'
-          value={code}
-          onChange={e => setCode(digitsOnly(e.target.value))}
-          className={cn(field, 'text-center tracking-widest')}
-        />
-        <Button type='submit' loading={busy} disabled={code.length < 4}>تأكيد</Button>
-      </div>
+    <form onSubmit={submit}>
+      <Field>
+        <FieldLabel htmlFor={id}>{label}</FieldLabel>
+        <div className='flex gap-2'>
+          <Input
+            id={id}
+            dir='ltr'
+            inputMode='numeric'
+            autoComplete='one-time-code'
+            value={code}
+            onChange={e => setCode(digitsOnly(e.target.value))}
+            className='text-center tracking-widest'
+          />
+          <Button type='submit' loading={busy} disabled={code.length < 4}>تأكيد</Button>
+        </div>
+      </Field>
     </form>
   )
 }

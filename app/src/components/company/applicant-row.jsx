@@ -1,4 +1,6 @@
-import { panelClass, cardClass, fieldClass } from '@/components/kit'
+import { panelClass, cardClass } from '@/components/kit'
+import { Field, FieldLabel } from '@/components/ui/field'
+import { NativeSelect } from '@/components/ui/native-select'
 import { APPLICATION_STATUS } from '@/lib/constants'
 import { prettyDate } from '@/lib/api/normalize'
 import { cn } from '@/lib/utils'
@@ -22,22 +24,22 @@ export function ApplicantRow({ app, pending, onStatus }) {
           </p>
         </div>
       </div>
-      <div className='grid gap-1.5'>
-        <label htmlFor={selectId} className='text-[13px] text-[#595959]'>حالة الطلب</label>
-        <select
+      <Field className='w-auto gap-1.5'>
+        <FieldLabel htmlFor={selectId} className='text-[13px] font-normal text-[#595959]'>حالة الطلب</FieldLabel>
+        <NativeSelect
           id={selectId}
           value={app.status}
           disabled={pending}
           aria-busy={pending || undefined}
           onChange={e => onStatus(e.target.value)}
-          className={cn(fieldClass, 'min-h-10 sm:w-44 disabled:opacity-60')}
+          wrapperClassName='sm:w-44'
         >
           {!SETTABLE_STATUSES.includes(app.status) && (
             <option value={app.status} disabled>{APPLICATION_STATUS[app.status] || app.status}</option>
           )}
           {SETTABLE_STATUSES.map(k => <option key={k} value={k}>{APPLICATION_STATUS[k]}</option>)}
-        </select>
-      </div>
+        </NativeSelect>
+      </Field>
     </li>
   )
 }

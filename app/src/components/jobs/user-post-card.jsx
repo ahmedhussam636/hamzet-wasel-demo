@@ -1,8 +1,9 @@
 import { useCallback, useState } from 'react'
 import { Activity } from '@/components/ui/activity-with-number-flow'
 import { PostCard } from '@/components/ui/post-card'
-import { PopUp, fieldClass } from '@/components/kit'
+import { PopUp } from '@/components/kit'
 import { Button } from '@/components/ui/button'
+import { Textarea } from '@/components/ui/textarea'
 import { useToast } from '@/components/toast'
 import { feed as feedApi, social as socialApi } from '@/lib/api/endpoints'
 import { errorMessage } from '@/lib/api/client'
@@ -34,7 +35,7 @@ export function UserPostCard({ post, onHidePost, onBlockAuthor }) {
     on: useCallback(() => socialApi.repost(post.id, ''), [post.id]),
     off: useCallback(() => socialApi.unrepost(post.id), [post.id]),
     failMessage: 'تعذر إعادة النشر',
-    onChange: useCallback(active => toast(active ? 'تمت إعادة نشر المنشور' : 'أُلغيت إعادة النشر', 'info'), [toast]),
+    onChange: useCallback(active => toast(active ? 'تمت إعادة نشر المنشور' : 'أُلغيت إعادة النشر', 'info', { id: `repost-post-${post.id}` }), [toast, post.id]),
   })
   const comments = useComments({
     open: commentsOpen,
@@ -46,26 +47,26 @@ export function UserPostCard({ post, onHidePost, onBlockAuthor }) {
   const postLink = `${window.location.origin}${window.location.pathname}#/jobs?post=${encodeURIComponent(post.id)}`
 
   const toggleSave = () => {
-    setSaved(s => {
-      toast(!s ? 'تم حفظ المنشور' : 'أُزيل المنشور من المحفوظات', 'info')
-      return !s
-    })
+    const next = !saved
+    setSaved(next)
+    toast(next ? 'تم حفظ المنشور' : 'أُزيل المنشور من المحفوظات', 'info', { id: `save-post-${post.id}` })
   }
 
+  // Triggered from the 3-dots menu, which closes, so there is no anchor to attach the tooltip to
   const copyLink = () => {
-    navigator.clipboard?.writeText(postLink).catch(() => {})
-    toast('تم نسخ رابط المنشور', 'info')
+    toast.copy(postLink, null, { success: 'تم نسخ رابط المنشور' })
   }
 
-  const shareVia = async () => {
+  // From the share button (event → anchored tooltip) or the menu (no event → stacked toast)
+  const shareVia = async e => {
+    const anchor = e?.currentTarget || null
     if (navigator.share) {
       try {
         await navigator.share({ title: post.authorName || 'منشور على همزة وصل', text: post.body, url: postLink })
         return
       } catch { /* user cancelled or unsupported */ }
     }
-    navigator.clipboard?.writeText(`${post.body}\n${postLink}`).catch(() => {})
-    toast('تم نسخ المنشور والرابط للمشاركة', 'info')
+    toast.copy(`${post.body}\n${postLink}`, anchor, { success: 'تم نسخ المنشور والرابط للمشاركة' })
   }
 
   const handleFollowToggle = async nextFollow => {
@@ -74,10 +75,10 @@ export function UserPostCard({ post, onHidePost, onBlockAuthor }) {
     try {
       if (nextFollow) await socialApi.followUser(post.authorId)
       else await socialApi.unfollowUser(post.authorId)
-      toast(nextFollow ? `تمت متابعة ${post.authorName}` : `تم إلغاء متابعة ${post.authorName}`, 'info')
+      toast(nextFollow ? `تمت متابعة ${post.authorName}` : `تم إلغاء متابعة ${post.authorName}`, 'info', { id: `follow-user-${post.authorId}` })
     } catch (err) {
       setFollowing(!nextFollow)
-      toast(errorMessage(err) || 'تعذر تحديث المتابعة', 'error')
+      toast(errorMessage(err) || 'تعذر تحديث المتابعة', 'error', { id: `follow-user-${post.authorId}` })
     }
   }
 
@@ -162,19 +163,19 @@ export function UserPostCard({ post, onHidePost, onBlockAuthor }) {
         description='أوضح سبب الإبلاغ ليراجعه فريق الأمان.'
         actions={
           <>
-            <Button variant='destructive' disabled={reporting || !reportReason.trim()} onClick={submitReport}>
+            <Button variant='destructive' loading={reporting} disabled={!reportReason.trim()} onClick={submitReport}>
               {reporting ? 'جارٍ الإرسال…' : 'إرسال البلاغ'}
             </Button>
             <Button variant='outline' onClick={() => { setReportOpen(false); setReportReason('') }}>إلغاء</Button>
           </>
         }
       >
-        <textarea
+        <Textarea
           rows={3}
+          aria-label='سبب الإبلاغ'
           value={reportReason}
           onChange={e => setReportReason(e.target.value)}
           placeholder='اكتب سبب الإبلاغ…'
-          className={fieldClass}
         />
       </PopUp>
     </>

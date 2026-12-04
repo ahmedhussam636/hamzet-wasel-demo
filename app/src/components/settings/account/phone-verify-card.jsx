@@ -1,12 +1,12 @@
 import { useState } from 'react'
 import { useToast } from '@/components/toast'
 import { Button } from '@/components/ui/button'
+import { Field, FieldLabel } from '@/components/ui/field'
+import { Input } from '@/components/ui/input'
 import { auth as authApi } from '@/lib/api/endpoints'
 import { errorMessage } from '@/lib/api/client'
 import { isEgyptMobile, normalizeEgyptPhone } from '@/lib/api/normalize'
 import { useStore } from '@/lib/store'
-import { cn } from '@/lib/utils'
-import { field } from '../utils'
 import { CodeForm, VerifiedBadge } from './code-form'
 
 // Verify the current number, or verify a new one to change it
@@ -51,9 +51,9 @@ export function PhoneVerifyCard({ onError }) {
           : <Button type='button' size='sm' variant='outline' loading={busy === 'send'} onClick={send}>{sentTo ? 'إعادة الإرسال' : 'إرسال الرمز'}</Button>}
       </div>
       {editing ? (
-        <div className='grid gap-2'>
-          <label htmlFor='verify-phone' className='text-[14px] font-medium text-[#172B2C]'>الرقم (مصر)</label>
-          <input
+        <Field>
+          <FieldLabel htmlFor='verify-phone'>الرقم (مصر)</FieldLabel>
+          <Input
             id='verify-phone'
             dir='ltr'
             type='tel'
@@ -62,9 +62,9 @@ export function PhoneVerifyCard({ onError }) {
             value={phone}
             onChange={e => { setPhone(e.target.value.replace(/[^\d+٠-٩ ]/g, '')); setSentTo('') }}
             placeholder='01xxxxxxxxx'
-            className={cn(field, 'text-end')}
+            className='text-end'
           />
-        </div>
+        </Field>
       ) : (
         <div className='flex items-center justify-between gap-2'>
           <bdi dir='ltr' className='text-[14px] text-[#595959]'>{me.phone}</bdi>

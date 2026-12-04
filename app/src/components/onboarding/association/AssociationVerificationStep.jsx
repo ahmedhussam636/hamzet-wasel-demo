@@ -15,7 +15,7 @@ export function AssociationVerificationStep({ files, errors, onFile, onFileError
       <Alert tone='info'>تبدأ الجمعية بحالة «قيد المراجعة» ولا تظهر في الدليل العام قبل اعتماد الإدارة.</Alert>
 
       <div className='grid gap-1'>
-        <Checkbox id='a-terms' checked={agreedTerms} onChange={onAgree} label='أؤكد صحة البيانات والمستندات وأوافق على شروط الاستخدام وسياسة الخصوصية' />
+        <Checkbox id='a-terms' checked={agreedTerms} invalid={!!errors.terms} onChange={onAgree} label='أؤكد صحة البيانات والمستندات وأوافق على شروط الاستخدام وسياسة الخصوصية' />
         {errors.terms && <p role='alert' className='text-[13px] text-[#D93E39]'>{errors.terms}</p>}
       </div>
     </div>

@@ -1,8 +1,5 @@
-import { fieldClass } from '@/components/kit'
 import { MIN_PASSWORD } from '@/lib/api/normalize'
-import { cn } from '@/lib/utils'
 
-export const inputClass = cn(fieldClass, 'min-h-12 text-end')
 export const labelClass = 'text-[15px] font-medium'
 
 export const isEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(v || '').trim())

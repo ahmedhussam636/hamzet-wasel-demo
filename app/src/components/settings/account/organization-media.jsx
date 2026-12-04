@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { ImageUp } from 'lucide-react'
 import { useToast } from '@/components/toast'
 import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
 import { organization as organizationApi } from '@/lib/api/endpoints'
 import { errorMessage, safeUrl } from '@/lib/api/client'
 import { pick } from '@/lib/api/normalize'
@@ -43,7 +44,7 @@ function MediaPicker({ kind, url, onUploaded, onError }) {
         <Button type='button' variant='outline' loading={busy} onClick={() => ref.current?.click()}>
           {src ? `تغيير ${k.label}` : `إضافة ${k.label}`}
         </Button>
-        <input ref={ref} type='file' accept={IMAGE_ACCEPT} onChange={onPick} className='sr-only' aria-label={`اختيار ${k.label}`} tabIndex={-1} />
+        <Input nativeInput ref={ref} type='file' accept={IMAGE_ACCEPT} onChange={onPick} className='sr-only' aria-label={`اختيار ${k.label}`} tabIndex={-1} />
       </div>
     </div>
   )

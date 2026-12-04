@@ -4,8 +4,12 @@ import { organization as orgApi } from '@/lib/api/endpoints'
 import { safeUrl } from '@/lib/api/client'
 import { useAction } from '@/lib/async'
 import { pick } from '@/lib/api/normalize'
-import { Alert, cardClass, fieldClass } from '@/components/kit'
+import { Alert, cardClass } from '@/components/kit'
 import { Button } from '@/components/ui/button'
+import { Field, FieldLabel } from '@/components/ui/field'
+import { Input } from '@/components/ui/input'
+import { NativeSelect } from '@/components/ui/native-select'
+import { Textarea } from '@/components/ui/textarea'
 import { cn } from '@/lib/utils'
 import { useGovernorateNames } from '@/components/shops/hooks'
 import { OrgImageUpload } from './org-image-upload'
@@ -56,10 +60,10 @@ export function ShopProfileForm({ org, review, onChanged }) {
   }
 
   const field = (id, key, text, props = {}) => (
-    <div className='grid gap-1.5'>
-      <label htmlFor={id} className={labelClass}>{text}</label>
-      <input id={id} value={form[key]} onChange={set(key)} className={fieldClass} {...props} />
-    </div>
+    <Field className='gap-1.5'>
+      <FieldLabel htmlFor={id} className={labelClass}>{text}</FieldLabel>
+      <Input id={id} value={form[key]} onChange={set(key)} {...props} />
+    </Field>
   )
 
   return (
@@ -74,8 +78,8 @@ export function ShopProfileForm({ org, review, onChanged }) {
             </p>
           )}
         </div>
-        <Button type='button' variant='outline' disabled={anyPending || canSubmit === false} onClick={submitForReview}>
-          <Send className='size-4' aria-hidden='true' />
+        <Button type='button' variant='outline' loading={isPending('submit')} disabled={anyPending || canSubmit === false} onClick={submitForReview}>
+          {!isPending('submit') && <Send className='size-4' aria-hidden='true' />}
           {isPending('submit') ? 'جارٍ الإرسال…' : 'إرسال للمراجعة'}
         </Button>
       </div>
@@ -89,32 +93,32 @@ export function ShopProfileForm({ org, review, onChanged }) {
       <div className='grid gap-4 sm:grid-cols-2'>
         {field('shop-name', 'name', 'اسم المتجر', { required: true, maxLength: 200 })}
         {field('shop-field', 'field', 'التخصص', { maxLength: 200 })}
-        <div className='grid gap-1.5'>
-          <label htmlFor='shop-gov' className={labelClass}>المحافظة</label>
-          <select id='shop-gov' value={form.governorate} onChange={set('governorate')} className={fieldClass}>
+        <Field className='gap-1.5'>
+          <FieldLabel htmlFor='shop-gov' className={labelClass}>المحافظة</FieldLabel>
+          <NativeSelect id='shop-gov' value={form.governorate} onChange={set('governorate')}>
             <option value=''>اختر المحافظة</option>
             {govOptions.map(name => <option key={name} value={name}>{name}</option>)}
-          </select>
-        </div>
+          </NativeSelect>
+        </Field>
         {field('shop-city', 'city', 'المدينة / المنطقة', { maxLength: 200 })}
-        {field('shop-web', 'website', 'الموقع الإلكتروني', { type: 'url', dir: 'ltr', className: cn(fieldClass, 'text-end'), placeholder: 'https://' })}
+        {field('shop-web', 'website', 'الموقع الإلكتروني', { type: 'url', dir: 'ltr', className: 'text-end', placeholder: 'https://' })}
         {field('shop-contact', 'contactInformation', 'بيانات التواصل', { maxLength: 300 })}
       </div>
 
-      <div className='grid gap-1.5'>
-        <label htmlFor='shop-desc' className={labelClass}>نبذة عن المتجر</label>
-        <textarea id='shop-desc' rows={3} value={form.description} onChange={set('description')} maxLength={2000} className={fieldClass} />
-      </div>
+      <Field className='gap-1.5'>
+        <FieldLabel htmlFor='shop-desc' className={labelClass}>نبذة عن المتجر</FieldLabel>
+        <Textarea id='shop-desc' rows={3} value={form.description} onChange={set('description')} maxLength={2000} />
+      </Field>
 
       <div className='flex flex-wrap gap-4'>
-        <OrgImageUpload label={isPending('logo') ? 'جارٍ الرفع…' : 'رفع شعار المتجر'} imageUrl={safeUrl(pick(org, 'logoUrl'))} imageAlt='شعار المتجر الحالي' disabled={anyPending} onUpload={f => upload('logo', f)} />
-        <OrgImageUpload label={isPending('cover') ? 'جارٍ الرفع…' : 'رفع صورة الغلاف'} imageUrl={safeUrl(pick(org, 'coverUrl'))} imageAlt='صورة الغلاف الحالية' disabled={anyPending} onUpload={f => upload('cover', f)} />
+        <OrgImageUpload label={isPending('logo') ? 'جارٍ الرفع…' : 'رفع شعار المتجر'} imageUrl={safeUrl(pick(org, 'logoUrl'))} imageAlt='شعار المتجر الحالي' disabled={anyPending} loading={isPending('logo')} onUpload={f => upload('logo', f)} />
+        <OrgImageUpload label={isPending('cover') ? 'جارٍ الرفع…' : 'رفع صورة الغلاف'} imageUrl={safeUrl(pick(org, 'coverUrl'))} imageAlt='صورة الغلاف الحالية' disabled={anyPending} loading={isPending('cover')} onUpload={f => upload('cover', f)} />
       </div>
 
       {error && <Alert tone='error'>{error}</Alert>}
 
       <div>
-        <Button type='submit' size='lg' disabled={anyPending}>
+        <Button type='submit' size='lg' loading={isPending('save')} disabled={anyPending}>
           {isPending('save') ? 'جارٍ الحفظ…' : 'حفظ بيانات المتجر'}
         </Button>
       </div>

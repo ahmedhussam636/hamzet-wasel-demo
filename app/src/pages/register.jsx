@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { Briefcase, Building2, ChevronLeft, HandHelping, Store, User } from 'lucide-react'
 import { OnboardingFrame } from '@/components/onboarding-widgets'
 import AssociationOnboarding from '@/pages/onboarding-association'
@@ -40,7 +41,12 @@ function RoleRail() {
 }
 
 export default function Register() {
-  const [activeFlow, setActiveFlow] = useState(null)
+  const [params] = useSearchParams()
+  // ?role= from the landing page opens that role's flow directly; anything else shows the picker
+  const [activeFlow, setActiveFlow] = useState(() => {
+    const r = params.get('role')
+    return FLOWS[r] || r === 'shop' ? r : null
+  })
 
   if (activeFlow === 'shop') {
     return <ApiRegisterFlow role='shop' onBackToRole={() => setActiveFlow(null)} />

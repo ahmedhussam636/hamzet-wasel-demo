@@ -1,19 +1,30 @@
-import { useEffect, useId } from 'react'
-import { AlertTriangle, Check, CheckCircle2, ChevronLeft, ChevronRight, Info, Minus, Plus, X, XCircle } from 'lucide-react'
+import { AlertTriangle, CheckCircle2, ChevronLeft, ChevronRight, Info, Minus, Plus, X, XCircle } from 'lucide-react'
+import {
+  AlertDialog,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogPopup,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog'
+import { Checkbox as BaseCheckbox } from '@/components/ui/checkbox'
+import {
+  Progress,
+  ProgressIndicator,
+  ProgressLabel,
+  ProgressTrack,
+  ProgressValue,
+} from '@/components/ui/progress'
+import { Spinner } from '@/components/ui/spinner'
 import { cn } from '@/lib/utils'
 
-// 1. Loader (Loader.png) — circular arc spinner in 5 sizes
+// 1. Loader — backed by Base UI / coss Spinner in 5 sizes
 export function Loader({ size = 'md', className, label = 'جاري التحميل' }) {
-  const sizes = { xs: 'size-3.5 border-[2px]', sm: 'size-4 border-[2px]', md: 'size-5 border-[2.5px]', lg: 'size-7 border-[3px]', xl: 'size-9 border-[3.5px]' }
+  const sizes = { xs: 'size-3.5', sm: 'size-4', md: 'size-5', lg: 'size-7', xl: 'size-9' }
   return (
-    <span
-      role='status'
+    <Spinner
       aria-label={label}
-      className={cn(
-        'inline-block shrink-0 animate-spin rounded-full border-current border-t-transparent',
-        sizes[size] || sizes.md,
-        className,
-      )}
+      className={cn(sizes[size] || sizes.md, className)}
     />
   )
 }
@@ -51,8 +62,10 @@ export function Alert({ tone = 'info', variant = 'soft', title, children, action
   )
 }
 
-// 3. Checkbox (Checkbox.png) — accessible custom checkbox with hover, focus halo, selected, disabled
-export function Checkbox({ id, checked, onChange, label, disabled = false, className }) {
+// 3. Checkbox — coss Checkbox (@base-ui/react/checkbox) with label, optional description,
+// and the checked / unchecked / indeterminate / disabled / invalid states
+export function Checkbox({ id, checked, indeterminate, onChange, label, description, disabled = false, invalid = false, required, name, className }) {
+  const descId = description && id ? `${id}-desc` : undefined
   return (
     <label
       htmlFor={id}
@@ -62,29 +75,24 @@ export function Checkbox({ id, checked, onChange, label, disabled = false, class
         className,
       )}
     >
-      <span className='relative mt-0.5 inline-flex size-5 shrink-0 items-center justify-center'>
-        <input
-          id={id}
-          type='checkbox'
-          checked={checked}
-          disabled={disabled}
-          onChange={e => onChange(e.target.checked)}
-          className='peer sr-only'
-        />
-        <span
-          aria-hidden='true'
-          className={cn(
-            'flex size-5 items-center justify-center rounded-[6px] border transition-colors',
-            'peer-focus-visible:ring-3 peer-focus-visible:ring-[#174B4E]/30',
-            checked
-              ? 'border-[#174B4E] bg-[#174B4E] text-white'
-              : 'border-[#172B2C]/35 bg-white peer-hover:border-[#174B4E] peer-hover:bg-[#E3EFEF]/50',
-          )}
-        >
-          {checked && <Check className='size-3.5' strokeWidth={2.6} />}
+      <BaseCheckbox
+        id={id}
+        name={name}
+        checked={checked}
+        indeterminate={indeterminate}
+        disabled={disabled}
+        required={required}
+        aria-invalid={invalid || undefined}
+        aria-describedby={descId}
+        onCheckedChange={next => onChange?.(Boolean(next))}
+        className='mt-0.5'
+      />
+      {(label || description) && (
+        <span className='grid gap-0.5'>
+          {label && <span className='leading-snug'>{label}</span>}
+          {description && <span id={descId} className='text-[13px] leading-[1.55] text-[#595959]'>{description}</span>}
         </span>
-      </span>
-      {label && <span className='leading-snug'>{label}</span>}
+      )}
     </label>
   )
 }
@@ -187,29 +195,24 @@ export function Stepper({ value, min = 0, max = 100, step = 1, onChange, label, 
   )
 }
 
-// 7. ProgressBar (Progress Bar.png) — rounded track with tabular percentage label
+// 7. ProgressBar — backed by @base-ui/react/progress
 export function ProgressBar({ value = 0, label, tone = 'primary', className }) {
   const pct = Math.max(0, Math.min(100, Math.round(value)))
   const bar = tone === 'copper' ? 'bg-[#E14A22]' : tone === 'error' ? 'bg-[#D93E39]' : 'bg-[#174B4E]'
   return (
-    <div className={cn('grid gap-1.5', className)}>
+    <Progress value={pct} aria-label={label || 'نسبة التقدم'} className={cn('gap-1.5', className)}>
       {label && (
-        <div className='flex items-center justify-between text-[12px]'>
-          <span className='text-[#595959]'>{label}</span>
-          <span className='font-semibold tabular-nums text-[#172B2C]'>{pct}٪</span>
+        <div className='flex items-center justify-between gap-2 text-[12px]'>
+          <ProgressLabel className='text-[12px] font-normal text-[#595959]'>{label}</ProgressLabel>
+          <ProgressValue className='text-[12px] font-semibold text-[#172B2C]'>
+            {() => `${pct}٪`}
+          </ProgressValue>
         </div>
       )}
-      <div
-        role='progressbar'
-        aria-valuenow={pct}
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-label={label || 'نسبة التقدم'}
-        className='h-2 w-full overflow-hidden rounded-full bg-[#172B2C]/12'
-      >
-        <div className={cn('h-full rounded-full transition-[width] duration-300 ease-out', bar)} style={{ width: `${pct}%` }} />
-      </div>
-    </div>
+      <ProgressTrack>
+        <ProgressIndicator className={bar} />
+      </ProgressTrack>
+    </Progress>
   )
 }
 
@@ -259,41 +262,26 @@ export function Pagination({ page, totalPages, onChange, className }) {
   )
 }
 
-// 9. PopUp (Pop-Up.png) — focused accessible modal dialog with Escape close
+// 9. PopUp — backed by @base-ui/react/alert-dialog
 export function PopUp({ open, onClose, title, description, children, actions }) {
-  const titleId = useId()
-  useEffect(() => {
-    if (!open) return
-    const onKey = e => { if (e.key === 'Escape') onClose() }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [open, onClose])
-
-  if (!open) return null
   return (
-    <div className='fixed inset-0 z-50 flex items-center justify-center p-4'>
-      <div className='fixed inset-0 bg-[#172B2C]/40 backdrop-blur-[2px]' onClick={onClose} aria-hidden='true' />
-      <div
-        role='dialog'
-        aria-modal='true'
-        aria-labelledby={titleId}
-        className='enter relative z-10 w-full max-w-md rounded-2xl border border-[#172B2C]/15 bg-white p-6 shadow-[0_16px_40px_rgba(23,43,44,0.12)]'
-      >
+    <AlertDialog open={Boolean(open)} onOpenChange={next => { if (!next) onClose?.() }}>
+      <AlertDialogPopup>
         <button
           type='button'
           onClick={onClose}
           aria-label='إغلاق النافذة'
           className='absolute end-4 top-4 rounded-lg p-1.5 text-[#595959] transition-colors hover:bg-[#FAF6F2] hover:text-[#172B2C]'
         >
-          <X className='size-4' />
+          <X className='size-4' aria-hidden='true' />
         </button>
-        <div className='text-center'>
-          <h2 id={titleId} className='text-[18px] font-semibold text-[#172B2C]'>{title}</h2>
-          {description && <p className='mt-2 text-[14px] leading-relaxed text-[#595959]'>{description}</p>}
-        </div>
-        {children && <div className='mt-4'>{children}</div>}
-        {actions && <div className='mt-5 flex flex-wrap justify-center gap-2.5'>{actions}</div>}
-      </div>
-    </div>
+        <AlertDialogHeader className='pe-7'>
+          <AlertDialogTitle>{title}</AlertDialogTitle>
+          {description && <AlertDialogDescription>{description}</AlertDialogDescription>}
+        </AlertDialogHeader>
+        {children && <div>{children}</div>}
+        {actions && <AlertDialogFooter>{actions}</AlertDialogFooter>}
+      </AlertDialogPopup>
+    </AlertDialog>
   )
 }

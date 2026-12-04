@@ -5,9 +5,6 @@ import { safeUrl } from '@/lib/api/client'
 
 export { Alert, Checkbox, Loader, Pagination, PopUp, ProgressBar, Radio, Stepper, Toggle } from './ds'
 
-export const fieldClass =
-  'min-h-11 w-full rounded-lg border border-[#172B2C]/20 bg-white px-3.5 py-2 text-[15px] text-[#172B2C] placeholder:text-[#595959] focus:border-[#174B4E] focus:outline-none focus:ring-3 focus:ring-[#174B4E]/15 transition-colors'
-
 // White surface with a hairline; the sand tint (#FAF6F2) is kept for quiet side panels only
 export const cardClass = 'rounded-2xl border border-[#172B2C]/12 bg-white'
 export const panelClass = 'rounded-2xl bg-[#FAF6F2]'

@@ -2,8 +2,8 @@ import { useState } from 'react'
 import { Send } from 'lucide-react'
 import { social as socialApi } from '@/lib/api/endpoints'
 import { useAction } from '@/lib/async'
-import { fieldClass } from '@/components/kit'
 import { Button } from '@/components/ui/button'
+import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group'
 
 // POST /social/posts/{id}/comments; onAdded receives the created CommentDto
 export function CommentForm({ postId, inputId, onAdded }) {
@@ -23,19 +23,22 @@ export function CommentForm({ postId, inputId, onAdded }) {
   }
 
   return (
-    <form onSubmit={submit} className='flex gap-2'>
-      <input
-        id={inputId}
-        value={text}
-        onChange={e => setText(e.target.value)}
-        maxLength={2000}
-        placeholder='أضف تعليقاً…'
-        aria-label='أضف تعليقاً'
-        className={fieldClass}
-      />
-      <Button type='submit' size='icon' variant='outline' disabled={busy || !text.trim()} aria-label='إرسال التعليق'>
-        <Send className='size-4' aria-hidden='true' />
-      </Button>
+    <form onSubmit={submit}>
+      <InputGroup>
+        <InputGroupInput
+          id={inputId}
+          value={text}
+          onChange={e => setText(e.target.value)}
+          maxLength={2000}
+          placeholder='أضف تعليقاً…'
+          aria-label='أضف تعليقاً'
+        />
+        <InputGroupAddon align='inline-end'>
+          <Button type='submit' size='icon' variant='ghost' loading={busy} disabled={!text.trim()} aria-label='إرسال التعليق'>
+            {!busy && <Send className='size-4' aria-hidden='true' />}
+          </Button>
+        </InputGroupAddon>
+      </InputGroup>
     </form>
   )
 }

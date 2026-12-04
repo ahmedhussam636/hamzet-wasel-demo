@@ -4,7 +4,7 @@ import {
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
-const FALLBACK_MEDIA = 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80'
+const FALLBACK_MEDIA = import.meta.env.VITE_FALLBACK_MEDIA_URL || ''
 
 export function PostCardSkeleton({ className, ...props }) {
   return (

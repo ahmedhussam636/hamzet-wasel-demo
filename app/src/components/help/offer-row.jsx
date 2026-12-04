@@ -42,7 +42,7 @@ export function OfferRow({ match, awaiting, pending, disabled, onSelect }) {
           : closed
             ? null
             : (
-              <Button size='lg' className='w-full sm:w-auto' disabled={disabled} onClick={() => onSelect(offer)}>
+              <Button size='lg' className='w-full sm:w-auto' disabled={disabled} loading={pending} onClick={() => onSelect(offer)}>
                 {pending ? 'جارٍ الاختيار…' : 'اختيار العرض'}
               </Button>
             )}

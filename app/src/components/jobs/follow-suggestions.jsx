@@ -4,6 +4,7 @@ import { Check, ChevronLeft, Plus } from 'lucide-react'
 import { AsyncState } from '@/components/async-state'
 import { panelClass } from '@/components/kit'
 import { useToast } from '@/components/toast'
+import { Spinner } from '@/components/ui/spinner'
 import { feed as feedApi } from '@/lib/api/endpoints'
 import { pick } from '@/lib/api/normalize'
 import { useAction } from '@/lib/async'
@@ -26,6 +27,7 @@ function SuggestionItem({ org, following, pending, onToggle }) {
           aria-pressed={following}
           aria-label={following ? `إلغاء متابعة ${org.name}` : `إضافة ${org.name} إلى موجزك`}
           disabled={pending}
+          aria-busy={pending || undefined}
           onClick={onToggle}
           className={cn(
             'inline-flex min-h-10 w-fit items-center gap-1.5 rounded-lg border px-3.5 text-[14px] font-medium transition-colors disabled:opacity-60',
@@ -35,7 +37,9 @@ function SuggestionItem({ org, following, pending, onToggle }) {
               : 'border-[#172B2C]/18 bg-white text-[#172B2C] hover:border-[#174B4E] hover:text-[#174B4E]',
           )}
         >
-          {following ? <><Check className='size-4' aria-hidden='true' /> في موجزك</> : <><Plus className='size-4' aria-hidden='true' /> إضافة</>}
+          {pending
+            ? <><Spinner className='size-4' aria-hidden='true' /> {following ? 'في موجزك' : 'إضافة'}</>
+            : following ? <><Check className='size-4' aria-hidden='true' /> في موجزك</> : <><Plus className='size-4' aria-hidden='true' /> إضافة</>}
         </button>
       </div>
     </li>
@@ -66,7 +70,7 @@ export function FollowSuggestions({ state }) {
       else next.delete(org.id)
       return next
     })
-    toast(active ? `تمت إضافة ${org.name} إلى موجزك` : `تمت إزالة ${org.name} من موجزك`, 'info')
+    toast(active ? `تمت إضافة ${org.name} إلى موجزك` : `تمت إزالة ${org.name} من موجزك`, 'info', { id: `follow-${org.id}` })
   }
 
   return (

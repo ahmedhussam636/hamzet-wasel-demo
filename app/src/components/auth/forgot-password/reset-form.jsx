@@ -1,10 +1,13 @@
 import { useState } from 'react'
 import { Alert } from '@/components/kit'
 import { Button } from '@/components/ui/button'
+import { Field, FieldDescription, FieldLabel } from '@/components/ui/field'
+import { Input } from '@/components/ui/input'
+import { PasswordInput } from '@/components/ui/password-input'
 import { auth as authApi } from '@/lib/api/endpoints'
 import { errorMessage } from '@/lib/api/client'
 import { MIN_PASSWORD } from '@/lib/api/normalize'
-import { inputClass, labelClass, resetProblem } from './utils'
+import { labelClass, resetProblem } from './utils'
 
 const EMPTY = { token: '', password: '', confirm: '' }
 
@@ -15,6 +18,7 @@ export function ResetForm({ email, onDone, onChangeEmail }) {
   const [resending, setResending] = useState(false)
   const [error, setError] = useState('')
   const [note, setNote] = useState('')
+  const [shown, setShown] = useState(false)
   const set = key => e => setForm(f => ({ ...f, [key]: e.target.value }))
 
   const reset = async e => {
@@ -48,19 +52,19 @@ export function ResetForm({ email, onDone, onChangeEmail }) {
       <p className='text-[15px] leading-[1.7] text-[#595959]'>
         أدخل الرمز المرسل إلى <bdi dir='ltr' className='font-medium text-[#172B2C]'>{email.trim()}</bdi> ثم اختر كلمة مرور جديدة.
       </p>
-      <div className='grid gap-2'>
-        <label htmlFor='reset-token' className={labelClass}>رمز التحقق</label>
-        <input id='reset-token' dir='ltr' autoComplete='one-time-code' maxLength={200} value={form.token} onChange={set('token')} className={inputClass} />
-      </div>
-      <div className='grid gap-2'>
-        <label htmlFor='reset-password' className={labelClass}>كلمة المرور الجديدة</label>
-        <input id='reset-password' type='password' dir='ltr' autoComplete='new-password' aria-describedby='reset-password-hint' value={form.password} onChange={set('password')} className={inputClass} />
-        <p id='reset-password-hint' className='text-[13px] text-[#595959]'>{MIN_PASSWORD} أحرف على الأقل</p>
-      </div>
-      <div className='grid gap-2'>
-        <label htmlFor='reset-confirm' className={labelClass}>تأكيد كلمة المرور</label>
-        <input id='reset-confirm' type='password' dir='ltr' autoComplete='new-password' value={form.confirm} onChange={set('confirm')} className={inputClass} />
-      </div>
+      <Field>
+        <FieldLabel htmlFor='reset-token' className={labelClass}>رمز التحقق</FieldLabel>
+        <Input id='reset-token' size='lg' dir='ltr' autoComplete='one-time-code' maxLength={200} value={form.token} onChange={set('token')} className='text-end' />
+      </Field>
+      <Field>
+        <FieldLabel htmlFor='reset-password' className={labelClass}>كلمة المرور الجديدة</FieldLabel>
+        <PasswordInput id='reset-password' size='lg' autoComplete='new-password' value={form.password} onChange={set('password')} shown={shown} onShownChange={setShown} />
+        <FieldDescription id='reset-password-hint'>{MIN_PASSWORD} أحرف على الأقل</FieldDescription>
+      </Field>
+      <Field>
+        <FieldLabel htmlFor='reset-confirm' className={labelClass}>تأكيد كلمة المرور</FieldLabel>
+        <PasswordInput id='reset-confirm' size='lg' autoComplete='new-password' value={form.confirm} onChange={set('confirm')} shown={shown} onShownChange={setShown} showToggle={false} />
+      </Field>
       {error && <Alert tone='error'>{error}</Alert>}
       {note && <Alert tone='success'>{note}</Alert>}
       <Button size='lg' type='submit' loading={busy}>{busy ? 'جارٍ التغيير…' : 'حفظ كلمة المرور الجديدة'}</Button>

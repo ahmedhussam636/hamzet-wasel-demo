@@ -1,7 +1,9 @@
 import { useId, useState } from 'react'
 import { Plus, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { field, hintClass, legendClass } from './utils'
+import { Field, FieldError, FieldLabel } from '@/components/ui/field'
+import { Input } from '@/components/ui/input'
+import { hintClass, legendClass } from './utils'
 
 // Skills picked from the server catalogue. value / onChange carry catalogue ids.
 export function SkillsEditor({ lookups, value, onChange }) {
@@ -47,28 +49,27 @@ export function SkillsEditor({ lookups, value, onChange }) {
         })}
       </div>
 
-      <label htmlFor='acc-skill' className='mt-5 block text-[14px] font-medium text-[#172B2C]'>أضف مهارة</label>
-      <div className='mt-2 flex gap-2'>
-        <input
-          id='acc-skill'
-          list={listId}
-          placeholder='اكتب مهارة ثم اضغط «إضافة»'
-          value={input}
-          maxLength={80}
-          aria-invalid={!!error}
-          aria-describedby={error ? 'acc-skill-error' : undefined}
-          onChange={e => { setInput(e.target.value); setError('') }}
-          onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); add(input) } }}
-          className={field}
-        />
-        <datalist id={listId}>
-          {lookups.skills.map(s => <option key={s.id ?? s.key} value={s.name} />)}
-        </datalist>
-        <Button type='button' variant='outline' size='lg' className='shrink-0' onClick={() => add(input)} disabled={!input.trim()}>
-          <Plus className='size-4' aria-hidden='true' /> إضافة
-        </Button>
-      </div>
-      {error && <p id='acc-skill-error' role='alert' className='mt-2 text-[13px] text-[#D93E39]'>{error}</p>}
+      <Field invalid={!!error} className='mt-5'>
+        <FieldLabel htmlFor='acc-skill'>أضف مهارة</FieldLabel>
+        <div className='flex gap-2'>
+          <Input
+            id='acc-skill'
+            list={listId}
+            placeholder='اكتب مهارة ثم اضغط «إضافة»'
+            value={input}
+            maxLength={80}
+            onChange={e => { setInput(e.target.value); setError('') }}
+            onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); add(input) } }}
+          />
+          <datalist id={listId}>
+            {lookups.skills.map(s => <option key={s.id ?? s.key} value={s.name} />)}
+          </datalist>
+          <Button type='button' variant='outline' size='lg' className='shrink-0' onClick={() => add(input)} disabled={!input.trim()}>
+            <Plus className='size-4' aria-hidden='true' /> إضافة
+          </Button>
+        </div>
+        <FieldError match={!!error}>{error}</FieldError>
+      </Field>
 
       {suggested.length > 0 && (
         <div className='mt-4'>

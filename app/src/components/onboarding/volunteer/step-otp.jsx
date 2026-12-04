@@ -1,5 +1,6 @@
 import { CheckCircle2, Mail, Phone } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { Spinner } from '@/components/ui/spinner'
 import { cn } from '@/lib/utils'
 import { OtpCodeInput } from './otp-code-input'
 import { StepHeading } from './step-heading'
@@ -63,8 +64,10 @@ export function StepOtp({ otp, targets, onEdit }) {
               type='button'
               disabled={otp.resendSec > 0 || otp.sending}
               onClick={() => otp.send(target)}
-              className='text-[13px] font-medium text-[#174B4E] underline underline-offset-4 disabled:cursor-not-allowed disabled:text-[#595959] disabled:no-underline'
+              className='inline-flex items-center gap-1.5 text-[13px] font-medium text-[#174B4E] underline underline-offset-4 disabled:cursor-not-allowed disabled:text-[#595959] disabled:no-underline'
+              aria-busy={otp.sending || undefined}
             >
+              {otp.sending && <Spinner className='size-3.5' aria-hidden='true' />}
               {otp.resendSec > 0 ? `إعادة الإرسال بعد ${otp.resendSec} ث` : 'إعادة إرسال الرمز'}
             </button>
           </div>

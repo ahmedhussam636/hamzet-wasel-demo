@@ -1,24 +1,28 @@
 import { useState } from 'react'
-import { Alert, fieldClass } from '@/components/kit'
+import { Alert } from '@/components/kit'
 import { useToast } from '@/components/toast'
 import { Button } from '@/components/ui/button'
+import { Field, FieldLabel } from '@/components/ui/field'
+import { Input } from '@/components/ui/input'
+import { NativeSelect } from '@/components/ui/native-select'
+import { Textarea } from '@/components/ui/textarea'
 import { organization as organizationApi } from '@/lib/api/endpoints'
 import { errorMessage } from '@/lib/api/client'
 import { pick } from '@/lib/api/normalize'
 import { cn } from '@/lib/utils'
 import { SectionActions } from '../settings-section'
-import { field, isWebsite, labelClass } from '../utils'
+import { isWebsite, labelClass } from '../utils'
 import { OrganizationMedia } from './organization-media'
 
 const STATUS = { approved: 'معتمدة من الإدارة', pending: 'قيد مراجعة الإدارة', rejected: 'رفضت الإدارة الطلب' }
 const text = (org, key) => pick(org, key) ?? ''
 
-function TextField({ id, label, className, ...props }) {
+function TextField({ id, label, className, inputClassName, ...props }) {
   return (
-    <div className={cn('grid gap-2', className)}>
-      <label htmlFor={id} className={labelClass}>{label}</label>
-      <input id={id} className={field} {...props} />
-    </div>
+    <Field className={className}>
+      <FieldLabel htmlFor={id} className={labelClass}>{label}</FieldLabel>
+      <Input id={id} className={inputClassName} {...props} />
+    </Field>
   )
 }
 
@@ -64,21 +68,21 @@ export function OrganizationForm({ org, isCompany, cities, onChange }) {
         <TextField id='org-name' label={isCompany ? 'اسم الشركة' : 'اسم الجمعية'} maxLength={150} value={form.name} onChange={set('name')} />
         <TextField id='org-field' label='المجال' maxLength={100} value={form.field} onChange={set('field')} />
         <TextField id='org-gov' label='المحافظة' maxLength={60} value={form.governorate} onChange={set('governorate')} />
-        <div className='grid gap-2'>
-          <label htmlFor='org-city' className={labelClass}>{isCompany ? 'مقر الشركة' : 'مقر الجمعية'}</label>
-          <select id='org-city' value={form.city} onChange={set('city')} className={field}>
+        <Field>
+          <FieldLabel htmlFor='org-city' className={labelClass}>{isCompany ? 'مقر الشركة' : 'مقر الجمعية'}</FieldLabel>
+          <NativeSelect id='org-city' value={form.city} onChange={set('city')}>
             <option value=''>اختر المدينة</option>
             {form.city && !cities.includes(form.city) && <option value={form.city}>{form.city}</option>}
             {cities.map(c => <option key={c} value={c}>{c}</option>)}
-          </select>
-        </div>
-        <TextField id='org-website' label='الموقع الإلكتروني' type='url' dir='ltr' inputMode='url' placeholder='https://' maxLength={200} value={form.website} onChange={set('website')} className='[&_input]:text-end' />
+          </NativeSelect>
+        </Field>
+        <TextField id='org-website' label='الموقع الإلكتروني' type='url' dir='ltr' inputMode='url' placeholder='https://' maxLength={200} value={form.website} onChange={set('website')} inputClassName='text-end' />
         <TextField id='org-contact' label='بيانات التواصل' maxLength={200} value={form.contactInformation} onChange={set('contactInformation')} />
       </div>
-      <div className='grid gap-2'>
-        <label htmlFor='org-about' className={labelClass}>نبذة</label>
-        <textarea id='org-about' rows={4} maxLength={1000} value={form.description} onChange={set('description')} className={cn(fieldClass, 'leading-[1.7]')} />
-      </div>
+      <Field>
+        <FieldLabel htmlFor='org-about' className={labelClass}>نبذة</FieldLabel>
+        <Textarea id='org-about' rows={4} maxLength={1000} value={form.description} onChange={set('description')} />
+      </Field>
 
       {error && <Alert tone='error'>{error}</Alert>}
 

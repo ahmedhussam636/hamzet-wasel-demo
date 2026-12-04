@@ -22,7 +22,7 @@ export function DeleteProductDialog({ product, onClose, onDeleted }) {
       description={`سيتم حذف «${product?.name || ''}» نهائياً من قائمة منتجاتك.`}
       actions={
         <>
-          <Button variant='destructive' disabled={busy} onClick={confirm}>{busy ? 'جارٍ الحذف…' : 'تأكيد الحذف'}</Button>
+          <Button variant='destructive' loading={busy} onClick={confirm}>{busy ? 'جارٍ الحذف…' : 'تأكيد الحذف'}</Button>
           <Button variant='outline' disabled={busy} onClick={onClose}>إلغاء</Button>
         </>
       }

@@ -46,9 +46,9 @@ const TwoFactorAuthenticationForm = ({ pendingToken, remember = false }) => {
     setResendSec(RESEND_SECONDS)
     try {
       await authApi.twoFactorResend(pendingToken)
-      toast('تم طلب رمز تحقق جديد', 'info')
+      toast('تم طلب رمز تحقق جديد', 'info', { id: 'two-factor-resend' })
     } catch (err) {
-      toast(errorMessage(err), 'error')
+      toast(errorMessage(err), 'error', { id: 'two-factor-resend' })
     }
   }
 
@@ -104,7 +104,7 @@ const TwoFactorAuthenticationForm = ({ pendingToken, remember = false }) => {
         {error && <div id='otp-error'><Alert tone='error'>{error}</Alert></div>}
       </div>
 
-      <Button size='lg' className='h-12 w-full text-[16px]' type='submit' disabled={code.length < 6 || submitting}>
+      <Button size='lg' className='h-12 w-full text-[16px]' type='submit' loading={submitting} disabled={code.length < 6 || submitting}>
         {submitting ? 'جارٍ التحقق…' : 'الدخول'}
       </Button>
 

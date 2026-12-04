@@ -1,9 +1,6 @@
 // Shared helpers for the settings screens
-import { fieldClass } from '@/components/kit'
 import { pick } from '@/lib/api/normalize'
-import { cn } from '@/lib/utils'
 
-export const field = cn(fieldClass, 'min-h-11')
 export const legendClass = 'text-[15px] font-semibold text-[#172B2C]'
 export const hintClass = 'mt-1 text-[14px] leading-[1.6] text-[#595959]'
 export const labelClass = 'text-[15px] font-medium text-[#172B2C]'

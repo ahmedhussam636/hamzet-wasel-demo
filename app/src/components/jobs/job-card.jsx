@@ -30,7 +30,7 @@ export function JobCard({ job, applicationStatus, open, onToggle, onApplied }) {
     on: useCallback(() => jobsApi.repost(job.id, ''), [job.id]),
     off: useCallback(() => jobsApi.unrepost(job.id), [job.id]),
     failMessage: 'تعذر إعادة النشر',
-    onChange: useCallback(active => toast(active ? 'تمت إعادة نشر الوظيفة' : 'أُلغيت إعادة النشر', 'info'), [toast]),
+    onChange: useCallback(active => toast(active ? 'تمت إعادة نشر الوظيفة' : 'أُلغيت إعادة النشر', 'info', { id: `repost-job-${job.id}` }), [toast, job.id]),
   })
   const comments = useComments({
     open: commentsOpen,
@@ -39,10 +39,9 @@ export function JobCard({ job, applicationStatus, open, onToggle, onApplied }) {
     initialCount: job.commentsCount,
   })
 
-  const share = () => {
+  const share = e => {
     const text = [job.title, job.orgName, job.location].filter(Boolean).join(' — ')
-    navigator.clipboard?.writeText(text).catch(() => {})
-    toast('تم نسخ تفاصيل الوظيفة للمشاركة', 'info')
+    toast.copy(text, e?.currentTarget || null, { success: 'تم نسخ تفاصيل الوظيفة للمشاركة' })
   }
 
   const titleId = `job-title-${job.id}`

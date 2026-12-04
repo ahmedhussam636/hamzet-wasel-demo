@@ -1,12 +1,13 @@
 import { InteractiveLocationMap } from '@/components/onboarding-widgets'
 import { ErrorBlock } from '@/components/async-state'
 import { Button } from '@/components/ui/button'
+import { Field, FieldLabel } from '@/components/ui/field'
+import { NativeSelect } from '@/components/ui/native-select'
 import { meta } from '@/lib/api/endpoints'
 import { useAsync } from '@/lib/async'
 import { label, pick } from '@/lib/api/normalize'
 import { useLookups } from '@/lib/lookups'
 import { StepHeading } from './step-heading'
-import { bigField } from './utils'
 
 // Step 3: governorate and city from the server catalogue, travel radius and map pin
 export function StepLocation({ form, set, onSkip }) {
@@ -29,20 +30,20 @@ export function StepLocation({ form, set, onSkip }) {
       {lookupsError && !governorates.length && <ErrorBlock error={lookupsError} onRetry={reloadLookups} title='تعذر تحميل قائمة المحافظات' />}
 
       <div className='grid gap-4 sm:grid-cols-2'>
-        <div className='grid gap-1.5'>
-          <label htmlFor='v-gov' className='text-[15px] font-medium'>المحافظة</label>
-          <select id='v-gov' value={form.governorate} disabled={!governorates.length} aria-busy={lookupsLoading} onChange={e => set({ governorate: e.target.value, city: '' })} className={bigField}>
+        <Field className='gap-1.5'>
+          <FieldLabel htmlFor='v-gov' className='text-[15px] font-medium'>المحافظة</FieldLabel>
+          <NativeSelect id='v-gov' size='lg' value={form.governorate} disabled={!governorates.length} aria-busy={lookupsLoading} onChange={e => set({ governorate: e.target.value, city: '' })}>
             <option value=''>{lookupsLoading && !governorates.length ? 'جاري التحميل…' : 'اختر المحافظة'}</option>
             {governorates.map(g => <option key={g.key} value={g.key}>{g.name}</option>)}
-          </select>
-        </div>
-        <div className='grid gap-1.5'>
-          <label htmlFor='v-city' className='text-[15px] font-medium'>المدينة</label>
-          <select id='v-city' value={form.city} disabled={!form.governorate || areas.loading || !areaList.length} aria-busy={areas.loading} onChange={e => set({ city: e.target.value })} className={bigField}>
+          </NativeSelect>
+        </Field>
+        <Field className='gap-1.5'>
+          <FieldLabel htmlFor='v-city' className='text-[15px] font-medium'>المدينة</FieldLabel>
+          <NativeSelect id='v-city' size='lg' value={form.city} disabled={!form.governorate || areas.loading || !areaList.length} aria-busy={areas.loading} onChange={e => set({ city: e.target.value })}>
             <option value=''>{areas.loading ? 'جاري تحميل المدن…' : 'اختر المدينة'}</option>
             {areaList.map(a => <option key={a.key} value={a.name}>{a.name}</option>)}
-          </select>
-        </div>
+          </NativeSelect>
+        </Field>
       </div>
       {areas.error && <ErrorBlock error={areas.error} onRetry={areas.reload} title='تعذر تحميل مدن المحافظة' />}
 

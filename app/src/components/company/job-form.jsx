@@ -1,12 +1,15 @@
 import { useRef, useState } from 'react'
-import { Alert, cardClass, fieldClass } from '@/components/kit'
+import { Alert, cardClass } from '@/components/kit'
 import { useToast } from '@/components/toast'
 import { Button } from '@/components/ui/button'
+import { Field, FieldLabel } from '@/components/ui/field'
+import { Input } from '@/components/ui/input'
+import { NativeSelect } from '@/components/ui/native-select'
+import { Textarea } from '@/components/ui/textarea'
 import { company as companyApi } from '@/lib/api/endpoints'
 import { errorMessage } from '@/lib/api/client'
 import { EMPLOYMENT_TYPES, WORK_ARRANGEMENTS } from '@/lib/constants'
 import { useLookups } from '@/lib/lookups'
-import { cn } from '@/lib/utils'
 import { CatalogueChecklist } from './catalogue-checklist'
 import { EMPTY_JOB_FORM, formToBody, jobToForm, labelClass, normalizeCompanyJob, validateJobForm } from './utils'
 
@@ -52,36 +55,36 @@ export function JobForm({ job, onDone }) {
         <h2 id={titleId} className='text-[20px] font-semibold text-[#172B2C]'>{editing ? 'تعديل الوظيفة' : 'وظيفة جديدة'}</h2>
         <p className='mt-1 text-[14px] text-[#595959]'>تُحسب نسبة توافق الوظيفة مع كل باحث من التسهيلات التي تختارها هنا</p>
       </div>
-      <div className='grid gap-2'>
-        <label htmlFor='jt' className={labelClass}>المسمى الوظيفي</label>
-        <input id='jt' maxLength={200} placeholder='مثال: أخصائي خدمة عملاء عن بعد' value={f.title} onChange={e => set({ title: e.target.value })} className={fieldClass} />
-      </div>
-      <div className='grid gap-2'>
-        <label htmlFor='jd' className={labelClass}>الوصف</label>
-        <textarea id='jd' rows={3} maxLength={5000} placeholder='مثال: الرد على استفسارات العملاء عبر البريد والمحادثة النصية' value={f.description} onChange={e => set({ description: e.target.value })} className={fieldClass} />
-      </div>
+      <Field>
+        <FieldLabel htmlFor='jt' className={labelClass}>المسمى الوظيفي</FieldLabel>
+        <Input id='jt' maxLength={200} placeholder='مثال: أخصائي خدمة عملاء عن بعد' value={f.title} onChange={e => set({ title: e.target.value })} />
+      </Field>
+      <Field>
+        <FieldLabel htmlFor='jd' className={labelClass}>الوصف</FieldLabel>
+        <Textarea id='jd' rows={3} maxLength={5000} placeholder='مثال: الرد على استفسارات العملاء عبر البريد والمحادثة النصية' value={f.description} onChange={e => set({ description: e.target.value })} />
+      </Field>
       <div className='grid gap-4 md:grid-cols-3'>
-        <div className='grid gap-2'>
-          <label htmlFor='je' className={labelClass}>نوع الدوام</label>
-          <select id='je' value={f.employment_type} onChange={e => set({ employment_type: e.target.value })} className={cn(fieldClass, 'min-h-10')}>
+        <Field>
+          <FieldLabel htmlFor='je' className={labelClass}>نوع الدوام</FieldLabel>
+          <NativeSelect id='je' value={f.employment_type} onChange={e => set({ employment_type: e.target.value })}>
             <option value='' disabled>اختر نوع الدوام</option>
             {Object.entries(EMPLOYMENT_TYPES).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-          </select>
-        </div>
-        <div className='grid gap-2'>
-          <label htmlFor='jw' className={labelClass}>نظام العمل</label>
-          <select id='jw' value={f.work_arrangement} onChange={e => set({ work_arrangement: e.target.value })} className={cn(fieldClass, 'min-h-10')}>
+          </NativeSelect>
+        </Field>
+        <Field>
+          <FieldLabel htmlFor='jw' className={labelClass}>نظام العمل</FieldLabel>
+          <NativeSelect id='jw' value={f.work_arrangement} onChange={e => set({ work_arrangement: e.target.value })}>
             <option value='' disabled>اختر نظام العمل</option>
             {Object.entries(WORK_ARRANGEMENTS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-          </select>
-        </div>
-        <div className='grid gap-2'>
-          <label htmlFor='jl' className={labelClass}>المدينة</label>
-          <select id='jl' value={f.location} onChange={e => set({ location: e.target.value })} className={cn(fieldClass, 'min-h-10')}>
+          </NativeSelect>
+        </Field>
+        <Field>
+          <FieldLabel htmlFor='jl' className={labelClass}>المدينة</FieldLabel>
+          <NativeSelect id='jl' value={f.location} onChange={e => set({ location: e.target.value })}>
             <option value=''>بدون مدينة محددة</option>
             {cityOptions.map(c => <option key={c} value={c}>{c}</option>)}
-          </select>
-        </div>
+          </NativeSelect>
+        </Field>
       </div>
       <CatalogueChecklist
         idPrefix='jacc'
@@ -100,13 +103,13 @@ export function JobForm({ job, onDone }) {
         loading={lookups.loading}
         className='max-h-64 overflow-y-auto'
       />
-      <div className='grid gap-2'>
-        <label htmlFor='ja' className={labelClass}>معلومات إتاحة إضافية</label>
-        <input id='ja' maxLength={1000} placeholder='مثال: المقر مزود بمصعد ومنحدر، والمقابلات متاحة عبر الإنترنت' value={f.accessibility_information} onChange={e => set({ accessibility_information: e.target.value })} className={fieldClass} />
-      </div>
+      <Field>
+        <FieldLabel htmlFor='ja' className={labelClass}>معلومات إتاحة إضافية</FieldLabel>
+        <Input id='ja' maxLength={1000} placeholder='مثال: المقر مزود بمصعد ومنحدر، والمقابلات متاحة عبر الإنترنت' value={f.accessibility_information} onChange={e => set({ accessibility_information: e.target.value })} />
+      </Field>
       {error && <Alert tone='error'>{error}</Alert>}
       <div className='flex flex-wrap items-center gap-2 border-t border-[#172B2C]/10 pt-5'>
-        <Button type='submit' size='lg' disabled={saving} className='h-10 px-4 text-[15px]'>
+        <Button type='submit' size='lg' loading={saving} className='h-10 px-4 text-[15px]'>
           {saving ? 'جارٍ الحفظ…' : editing ? 'حفظ التعديلات' : 'نشر الوظيفة'}
         </Button>
         <Button type='button' variant='ghost' size='lg' disabled={saving} className='h-10 px-4 text-[15px]' onClick={() => onDone(null)}>إلغاء</Button>

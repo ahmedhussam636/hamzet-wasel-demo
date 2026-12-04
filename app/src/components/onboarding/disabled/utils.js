@@ -1,8 +1,5 @@
-import { fieldClass } from '@/components/kit'
 import { MIN_PASSWORD, isEgyptMobile } from '@/lib/api/normalize'
-import { cn } from '@/lib/utils'
 
-export const bigField = cn(fieldClass, 'min-h-12 text-[16px]')
 export const labelClass = 'text-[15px] font-medium text-[#172B2C]'
 export const headingClass = 'text-[26px] font-semibold leading-[1.35] text-[#172B2C] sm:text-[30px]'
 export const introClass = 'mt-2 max-w-[52ch] text-[16px] leading-[1.7] text-[#595959]'

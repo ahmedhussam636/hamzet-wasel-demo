@@ -3,6 +3,7 @@ import { BadgeCheck, Clock, Plus } from 'lucide-react'
 import { PageHeader } from '@/components/kit'
 import { AsyncState, ErrorBlock } from '@/components/async-state'
 import { Button } from '@/components/ui/button'
+import { Spinner } from '@/components/ui/spinner'
 import { AssociationListing } from '@/components/directory/AssociationListing'
 import { DirectoryFilters } from '@/components/directory/DirectoryFilters'
 import { InquiryList } from '@/components/directory/InquiryList'
@@ -113,7 +114,9 @@ export function AssociationDashboard() {
           <span className={cn('flex items-center gap-2', loaded && !approved && 'text-[#C8401A]')}>
             {approved
               ? <BadgeCheck className='size-4 shrink-0 text-[#174B4E]' strokeWidth={1.75} aria-hidden='true' />
-              : <Clock className='size-4 shrink-0' strokeWidth={1.75} aria-hidden='true' />}
+              : !loaded
+                ? <Spinner className='size-4 shrink-0 text-[#174B4E]' aria-hidden='true' />
+                : <Clock className='size-4 shrink-0' strokeWidth={1.75} aria-hidden='true' />}
             {status}
           </span>
         )}

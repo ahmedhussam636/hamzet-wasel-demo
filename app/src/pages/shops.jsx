@@ -61,7 +61,7 @@ export default function Shops() {
   }
 
   const contactShop = async ownerUserId => {
-    if (!isUuid(ownerUserId)) return toast('لا يتوفر معرّف للتواصل مع صاحب المتجر', 'info')
+    if (!isUuid(ownerUserId)) return toast('لا يتوفر معرّف للتواصل مع صاحب المتجر', 'info', { id: 'shop-contact' })
     if (isPending('chat')) return
     const res = await run('chat', () => chatApi.open(ownerUserId))
     if (!res.ok) return

@@ -1,6 +1,7 @@
 import { NavLink } from 'react-router-dom'
-import { Bell, LogOut, Search, Volume2, VolumeX } from 'lucide-react'
+import { Bell, LogOut, Search, Volume2, VolumeX, X } from 'lucide-react'
 import Logo from '@/components/shadcn-studio/logo'
+import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group'
 import { useA11y } from '@/lib/accessibility'
 import { useStore } from '@/lib/store'
 import { cn } from '@/lib/utils'
@@ -8,18 +9,33 @@ import { cn } from '@/lib/utils'
 function SearchBox() {
   const { searchQuery, setSearchQuery } = useStore()
   return (
-    <div className='relative w-full min-w-[96px] max-w-[240px]'>
-      <Search className='pointer-events-none absolute inset-y-0 start-3 my-auto size-4 text-[#595959]' strokeWidth={1.75} aria-hidden='true' />
-      <input
-        type='search'
+    <InputGroup className='w-full min-w-[96px] max-w-[240px] rounded-lg border-[#172B2C]/18 bg-[#F5E8DF4D] focus-within:bg-white'>
+      <InputGroupAddon align='inline-start'>
+        <Search strokeWidth={1.75} aria-hidden='true' />
+      </InputGroupAddon>
+      <InputGroupInput
+        type='text'
+        size='sm'
         aria-label='بحث'
         placeholder='بحث'
         maxLength={100}
         value={searchQuery}
         onChange={e => setSearchQuery(e.target.value)}
-        className='h-9 w-full rounded-lg border border-[#172B2C]/18 bg-[#F5E8DF4D] pe-3 ps-9 text-[14px] text-[#172B2C] placeholder:text-[#595959] transition-colors focus:border-[#174B4E] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#174B4E]/15'
+        className='px-1.5 text-[14px]'
       />
-    </div>
+      {searchQuery && (
+        <InputGroupAddon align='inline-end'>
+          <button
+            type='button'
+            onClick={() => setSearchQuery('')}
+            aria-label='مسح البحث'
+            className='flex size-5 items-center justify-center rounded-full text-[#595959] transition-colors hover:bg-[#172B2C]/10 hover:text-[#172B2C]'
+          >
+            <X className='size-3.5' aria-hidden='true' />
+          </button>
+        </InputGroupAddon>
+      )}
+    </InputGroup>
   )
 }
 

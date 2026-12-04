@@ -1,3 +1,4 @@
+import { Spinner } from '@/components/ui/spinner'
 import { OtpCodeInput } from './otp-code-input'
 import { StepHeading } from './step-heading'
 
@@ -15,8 +16,10 @@ export function ConfirmCodeStep({ phone, code, onCodeChange, resendSec, resendin
             type='button'
             disabled={resendSec > 0 || resending}
             onClick={onResend}
-            className='text-[13px] font-medium text-[#174B4E] underline underline-offset-4 disabled:cursor-not-allowed disabled:text-[#595959] disabled:no-underline'
+            className='inline-flex items-center gap-1.5 text-[13px] font-medium text-[#174B4E] underline underline-offset-4 disabled:cursor-not-allowed disabled:text-[#595959] disabled:no-underline'
+            aria-busy={resending || undefined}
           >
+            {resending && <Spinner className='size-3.5' aria-hidden='true' />}
             {resendSec > 0 ? `إعادة الإرسال بعد ${resendSec} ث` : 'إعادة إرسال الرمز'}
           </button>
         </div>

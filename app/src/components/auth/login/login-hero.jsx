@@ -1,7 +1,7 @@
 import Logo from '@/components/shadcn-studio/logo'
 import { safeUrl } from '@/lib/api/client'
 
-const HERO_IMAGE = safeUrl(import.meta.env.VITE_AUTH_HERO_IMAGE_URL || 'https://assets.watermelon.sh/auth-13.avif')
+const HERO_IMAGE = safeUrl(import.meta.env.VITE_AUTH_HERO_IMAGE_URL || '')
 
 // Photo panel on wide screens
 export function LoginHero() {

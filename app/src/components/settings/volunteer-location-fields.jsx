@@ -2,8 +2,9 @@ import { useAsync } from '@/lib/async'
 import { meta } from '@/lib/api/endpoints'
 import { items, label, pick } from '@/lib/api/normalize'
 import { InteractiveLocationMap } from '@/components/onboarding-widgets'
-import { cn } from '@/lib/utils'
-import { field } from './utils'
+import { Field, FieldLabel } from '@/components/ui/field'
+import { NativeSelect } from '@/components/ui/native-select'
+import { Spinner } from '@/components/ui/spinner'
 
 const MAX_KM = 30
 
@@ -22,33 +23,35 @@ export function VolunteerLocationFields({ lookups, value, onChange }) {
   return (
     <div className='enter grid gap-6'>
       <div className='grid gap-4 sm:grid-cols-2'>
-        <div className='grid gap-2'>
-          <label htmlFor='s-gov' className='text-[15px] font-medium text-[#172B2C]'>المحافظة</label>
-          <select id='s-gov' value={govItem?.name || ''} onChange={e => set({ gov: e.target.value, area: '' })} className={field}>
+        <Field>
+          <FieldLabel htmlFor='s-gov' className='text-[15px]'>المحافظة</FieldLabel>
+          <NativeSelect id='s-gov' value={govItem?.name || ''} onChange={e => set({ gov: e.target.value, area: '' })}>
             <option value=''>اختر المحافظة</option>
             {lookups.governorates.map(g => <option key={g.key} value={g.name}>{g.name}</option>)}
-          </select>
-        </div>
-        <div className='grid gap-2'>
-          <label htmlFor='s-city' className='text-[15px] font-medium text-[#172B2C]'>المنطقة</label>
-          <select
+          </NativeSelect>
+        </Field>
+        <Field>
+          <FieldLabel htmlFor='s-city' className='text-[15px]'>
+            المنطقة
+            {areas.loading && <Spinner className='size-4 text-[#174B4E]' aria-hidden='true' />}
+          </FieldLabel>
+          <NativeSelect
             id='s-city'
             value={area}
             disabled={!govItem || areas.loading}
             aria-busy={areas.loading}
             onChange={e => set({ area: e.target.value })}
-            className={cn(field, 'disabled:bg-[#172B2C]/4 disabled:text-[#595959]')}
           >
             <option value=''>{!govItem ? 'اختر المحافظة أولاً' : areas.loading ? 'جاري تحميل المناطق…' : 'اختر المنطقة'}</option>
             {area && !areaNames.includes(area) && <option value={area}>{area}</option>}
             {areaNames.map(a => <option key={a} value={a}>{a}</option>)}
-          </select>
+          </NativeSelect>
           {areas.error && (
             <button type='button' onClick={areas.reload} className='w-fit text-[13px] font-medium text-[#D93E39] underline underline-offset-4'>
               تعذر تحميل المناطق، أعد المحاولة
             </button>
           )}
-        </div>
+        </Field>
       </div>
 
       <div className='grid gap-1'>

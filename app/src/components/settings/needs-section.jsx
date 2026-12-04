@@ -6,6 +6,8 @@ import { useA11y } from '@/lib/accessibility'
 import { useAsync } from '@/lib/async'
 import { accessibility as accessibilityApi } from '@/lib/api/endpoints'
 import { errorMessage } from '@/lib/api/client'
+import { patchOnboardingSnapshot, readOnboardingSnapshot } from '@/lib/onboarding-prefs'
+import { useStore } from '@/lib/store'
 import { ConsentPanel } from './consent-panel'
 import { DisplayEffect } from './display-effect'
 import { grantNeedsConsent, needTypesOf, saveNeedTypes, withdrawNeedsConsent } from './hooks'
@@ -15,6 +17,7 @@ import { WithdrawConsentDialog } from './withdraw-consent-dialog'
 
 // Need types, the display they produce on this device, and the consent that lets us store them
 export function NeedsSection({ lookups, consent }) {
+  const { me } = useStore()
   const { prefs, resolved, setNeeds } = useA11y()
   const { toast } = useToast()
   const server = useAsync(() => accessibilityApi.get(), [consent.granted], { enabled: consent.granted })
@@ -23,11 +26,15 @@ export function NeedsSection({ lookups, consent }) {
   const [error, setError] = useState('')
   const [confirmWithdraw, setConfirmWithdraw] = useState(false)
 
-  const needTypes = override ?? (consent.granted && server.data ? needTypesOf(server.data) : prefs.need_types || [])
+  const snapshot = readOnboardingSnapshot(me?.user_id)
+  const serverNeeds = consent.granted && server.data ? needTypesOf(server.data) : []
+  const localNeeds = prefs.need_types?.length ? prefs.need_types : (snapshot?.needTypes || [])
+  const needTypes = override ?? (serverNeeds.length ? serverNeeds : localNeeds)
 
   const apply = next => {
     setOverride(next)
     setNeeds(next)
+    patchOnboardingSnapshot(me?.user_id, { needTypes: next })
   }
 
   const pickNeed = async key => {
@@ -62,6 +69,7 @@ export function NeedsSection({ lookups, consent }) {
       await withdrawNeedsConsent()
       setConfirmWithdraw(false)
       setOverride(null)
+      patchOnboardingSnapshot(me?.user_id, { needTypes: [] })
       consent.reload()
       toast('تم سحب الموافقة وحذف بيانات الاحتياج', 'info')
     } catch (err) { setError(errorMessage(err)) } finally { setBusy('') }

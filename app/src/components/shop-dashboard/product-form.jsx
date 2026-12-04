@@ -2,9 +2,13 @@ import { useEffect, useState } from 'react'
 import { Plus } from 'lucide-react'
 import { shops as shopsApi } from '@/lib/api/endpoints'
 import { useAction } from '@/lib/async'
-import { cardClass, fieldClass } from '@/components/kit'
+import { Checkbox, cardClass } from '@/components/kit'
 import { useToast } from '@/components/toast'
 import { Button } from '@/components/ui/button'
+import { Field, FieldLabel } from '@/components/ui/field'
+import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from '@/components/ui/input-group'
+import { Input } from '@/components/ui/input'
+import { Textarea } from '@/components/ui/textarea'
 import { cn } from '@/lib/utils'
 import { EMPTY_PRODUCT, MAX_PRICE, productToForm, validateProduct } from './utils'
 
@@ -26,7 +30,7 @@ export function ProductForm({ editing, onSaved, onCancel }) {
     e.preventDefault()
     if (saving) return
     const { payload, error } = validateProduct(form)
-    if (error) return toast(error, 'error')
+    if (error) return toast(error, 'error', { id: 'product-form' })
     const res = await run(
       'save',
       () => (editing ? shopsApi.updateProduct(editing.id, payload) : shopsApi.addProduct(payload)),
@@ -43,26 +47,31 @@ export function ProductForm({ editing, onSaved, onCancel }) {
         {editing ? 'تعديل المنتج' : 'إضافة منتج جديد'}
       </h2>
       <div className='grid gap-4 sm:grid-cols-2'>
-        <div className='grid gap-1.5'>
-          <label htmlFor='prod-name' className='text-[14px] font-medium text-[#172B2C]'>اسم المنتج</label>
-          <input id='prod-name' value={form.name} onChange={set('name')} maxLength={200} required placeholder='مثال: كرسي متحرك خفيف الوزن' className={fieldClass} />
-        </div>
-        <div className='grid gap-1.5'>
-          <label htmlFor='prod-price' className='text-[14px] font-medium text-[#172B2C]'>السعر (ج.م)</label>
-          <input id='prod-price' type='number' inputMode='decimal' min='0' max={MAX_PRICE} step='0.01' dir='ltr' value={form.price} onChange={set('price')} placeholder='0' className={cn(fieldClass, 'text-end')} />
-        </div>
+        <Field className='w-full'>
+          <FieldLabel htmlFor='prod-name'>اسم المنتج</FieldLabel>
+          <Input id='prod-name' value={form.name} onChange={set('name')} maxLength={200} required placeholder='مثال: كرسي متحرك خفيف الوزن' />
+        </Field>
+        <Field className='w-full'>
+          <FieldLabel htmlFor='prod-price'>السعر</FieldLabel>
+          <InputGroup>
+            <InputGroupInput id='prod-price' type='number' inputMode='decimal' min='0' max={MAX_PRICE} step='0.01' dir='ltr' value={form.price} onChange={set('price')} placeholder='0' className='text-end tabular-nums' />
+            <InputGroupAddon align='inline-end'><InputGroupText>ج.م</InputGroupText></InputGroupAddon>
+          </InputGroup>
+        </Field>
       </div>
-      <div className='grid gap-1.5'>
-        <label htmlFor='prod-desc' className='text-[14px] font-medium text-[#172B2C]'>الوصف</label>
-        <textarea id='prod-desc' rows={3} value={form.description} onChange={set('description')} maxLength={2000} placeholder='مواصفات المنتج وطريقة الاستلام أو التوصيل' className={fieldClass} />
-      </div>
-      <label className='flex w-fit cursor-pointer items-center gap-2 text-[14px] text-[#172B2C]'>
-        <input type='checkbox' checked={form.available} onChange={e => setForm(f => ({ ...f, available: e.target.checked }))} className='size-4 accent-[#174B4E]' />
-        متوفر حالياً
-      </label>
+      <Field className='w-full'>
+        <FieldLabel htmlFor='prod-desc'>الوصف</FieldLabel>
+        <Textarea id='prod-desc' rows={3} value={form.description} onChange={set('description')} maxLength={2000} placeholder='مواصفات المنتج وطريقة الاستلام أو التوصيل' />
+      </Field>
+      <Checkbox
+        id='prod-available'
+        checked={form.available}
+        onChange={checked => setForm(f => ({ ...f, available: checked }))}
+        label='متوفر حالياً'
+      />
       <div className='flex flex-wrap gap-2'>
-        <Button type='submit' size='lg' disabled={saving}>
-          <Plus className='size-4' aria-hidden='true' />
+        <Button type='submit' size='lg' loading={saving}>
+          {!saving && <Plus className='size-4' aria-hidden='true' />}
           {saving ? 'جارٍ الحفظ…' : editing ? 'حفظ التعديل' : 'إضافة المنتج'}
         </Button>
         {editing && (

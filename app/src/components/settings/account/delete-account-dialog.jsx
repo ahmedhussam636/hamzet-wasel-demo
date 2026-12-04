@@ -1,10 +1,12 @@
 import { useState } from 'react'
 import { Alert, PopUp } from '@/components/kit'
 import { Button } from '@/components/ui/button'
+import { Field, FieldLabel } from '@/components/ui/field'
+import { Input } from '@/components/ui/input'
+import { PasswordInput } from '@/components/ui/password-input'
 import { profile as profileApi } from '@/lib/api/endpoints'
 import { errorMessage } from '@/lib/api/client'
-import { cn } from '@/lib/utils'
-import { field, labelClass } from '../utils'
+import { labelClass } from '../utils'
 
 const CONFIRM_WORD = 'حذف'
 
@@ -50,10 +52,14 @@ export function DeleteAccountDialog({ open, onClose, onDeleted }) {
       }
     >
       <form className='grid gap-3' onSubmit={e => { e.preventDefault(); confirm() }}>
-        <label htmlFor='del-confirm' className={labelClass}>اكتب كلمة «{CONFIRM_WORD}» للتأكيد</label>
-        <input id='del-confirm' value={typed} onChange={e => setTyped(e.target.value)} autoComplete='off' className={field} />
-        <label htmlFor='del-password' className={labelClass}>كلمة المرور الحالية</label>
-        <input id='del-password' type='password' dir='ltr' autoComplete='current-password' value={password} onChange={e => setPassword(e.target.value)} className={cn(field, 'text-end')} />
+        <Field>
+          <FieldLabel htmlFor='del-confirm' className={labelClass}>اكتب كلمة «{CONFIRM_WORD}» للتأكيد</FieldLabel>
+          <Input id='del-confirm' value={typed} onChange={e => setTyped(e.target.value)} autoComplete='off' />
+        </Field>
+        <Field>
+          <FieldLabel htmlFor='del-password' className={labelClass}>كلمة المرور الحالية</FieldLabel>
+          <PasswordInput id='del-password' autoComplete='current-password' value={password} onChange={e => setPassword(e.target.value)} />
+        </Field>
         {error && <Alert tone='error'>{error}</Alert>}
       </form>
     </PopUp>

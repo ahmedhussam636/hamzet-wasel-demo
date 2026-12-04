@@ -5,7 +5,6 @@ import { useAsync } from '@/lib/async'
 import { feed as feedApi, jobs as jobsApi } from '@/lib/api/endpoints'
 import { items, total } from '@/lib/api/normalize'
 import { FollowSuggestions } from '@/components/jobs/follow-suggestions'
-import { JobFilters } from '@/components/jobs/job-filters'
 import { JobList } from '@/components/jobs/job-list'
 import { PostComposer } from '@/components/jobs/post-composer'
 import { PostList } from '@/components/jobs/post-list'
@@ -149,16 +148,6 @@ export default function SeekerJobs() {
           hasMore={postsHasMore}
           onLoadMore={loadMorePosts}
           search={searchQuery}
-        />
-
-        <JobFilters
-          work={work}
-          city={city}
-          cities={cities}
-          total={totalJobs}
-          onWork={setWork}
-          onCity={setCity}
-          onClear={() => { setWork('all'); setCity('all') }}
         />
 
         <JobList

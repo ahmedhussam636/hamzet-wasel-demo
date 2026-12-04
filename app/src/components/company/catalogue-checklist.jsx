@@ -1,4 +1,5 @@
 import { Checkbox, panelClass } from '@/components/kit'
+import { Spinner } from '@/components/ui/spinner'
 import { cn } from '@/lib/utils'
 import { labelClass } from './utils'
 
@@ -10,7 +11,10 @@ export function CatalogueChecklist({ idPrefix, legend, options, value, onChange,
       <legend className={cn(labelClass, 'mb-3')}>{legend}</legend>
       <div className={cn(panelClass, 'grid gap-2 p-4 sm:grid-cols-2', className)}>
         {options.length === 0 && (
-          <p className='text-[14px] text-[#595959]' role='status'>{loading ? 'جارٍ تحميل القائمة…' : 'تعذر تحميل القائمة، أعد تحميل الصفحة'}</p>
+          <p className='flex items-center gap-2 text-[14px] text-[#595959]' role='status'>
+            {loading && <Spinner className='size-4 text-[#174B4E]' aria-hidden='true' />}
+            {loading ? 'جارٍ تحميل القائمة…' : 'تعذر تحميل القائمة، أعد تحميل الصفحة'}
+          </p>
         )}
         {options.filter(o => o.id !== undefined && o.id !== null).map(o => (
           <Checkbox

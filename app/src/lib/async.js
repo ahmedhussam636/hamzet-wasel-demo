@@ -33,23 +33,34 @@ export function useAsync(fn, deps = [], { enabled = true } = {}) {
   return { ...state, reload, setData }
 }
 
-// Runs a mutation, tracks which keys are pending, and toasts the Arabic error message on failure.
+// Runs a mutation, tracks which keys are pending, and reports through coss toasts.
+// Every key owns one toast id, so repeated clicks/failures update one toast instead of stacking.
+// Options: success (string | data => string), loading (string: shows a loading toast that turns
+// into the success/error toast), onError (custom handling), silent (no error toast).
 // Returns { ok, data } or { ok:false, error } so callers can branch without try/catch.
 export function useAction() {
   const { toast } = useToast()
   const [pending, setPending] = useState(() => new Set())
 
-  const run = useCallback(async (key, fn, { success, onError, silent = false } = {}) => {
+  const run = useCallback(async (key, fn, { success, loading, onError, silent = false } = {}) => {
+    const id = `action:${key}`
     setPending(prev => new Set(prev).add(key))
+    if (loading) toast(loading, 'loading', { id, timeout: 0 })
     try {
       const data = await fn()
-      if (success) toast(typeof success === 'function' ? success(data) : success)
+      if (success) toast(typeof success === 'function' ? success(data) : success, 'success', { id, timeout: 4000 })
+      else if (loading) toast.dismiss(id)
       return { ok: true, data }
     } catch (error) {
-      if (!error?.aborted) {
+      if (error?.aborted) {
+        if (loading) toast.dismiss(id)
+      } else {
         const msg = errorMessage(error)
-        if (onError) onError(msg, error)
-        else if (!silent) toast(msg, 'error')
+        if (onError) {
+          if (loading) toast.dismiss(id)
+          onError(msg, error)
+        } else if (!silent) toast(msg, 'error', { id, timeout: 6000 })
+        else if (loading) toast.dismiss(id)
       }
       return { ok: false, error }
     } finally {
