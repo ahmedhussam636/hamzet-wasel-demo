@@ -10,6 +10,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@ark-ui/react": "^5.40.1",
     "@base-ui/react": "^1.9.0",
     "@fontsource/ibm-plex-sans-arabic": "^5.3.0",
     "@number-flow/react": "^0.6.2",
@@ -19,10 +20,12 @@
     "clsx": "^2.1.1",
     "cn": "^0.5.2",
     "input-otp": "^1.5.0",
+    "leaflet": "^1.9.4",
     "lucide-react": "^1.83.0",
     "motion": "^14.14.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "react-medium-image-zoom": "^5.4.9",
     "react-router-dom": "^7.18.7",
     "tailwind-merge": "^3.7.1",
     "tailwindcss": "^4.3.5",

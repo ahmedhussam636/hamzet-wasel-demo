@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Alert, Chip } from '@/components/kit'
+import { Alert } from '@/components/kit'
+import { MultiSelect } from '@/components/arc/multi-select/multi-select'
 import { useToast } from '@/components/toast'
 import { Button } from '@/components/ui/button'
 import { Field, FieldDescription, FieldLabel } from '@/components/ui/field'
@@ -11,7 +12,7 @@ import { HOME } from '@/lib/routes'
 import { useStore } from '@/lib/store'
 import { SectionActions, SettingsSection } from './settings-section'
 import { SkillsEditor } from './skills-editor'
-import { hintClass, legendClass, toggle } from './utils'
+import { legendClass } from './utils'
 
 const BIO_MAX = 300
 
@@ -70,15 +71,17 @@ export function ProfileSection({ lookups }) {
         />
       </Field>
 
-      <fieldset>
-        <legend className={legendClass}>المجالات التي تهمك</legend>
-        <p className={hintClass}>اختر مجالاً واحداً أو أكثر لنعرض لك الفرص المناسبة.</p>
-        <div className='mt-3 flex flex-wrap gap-2'>
-          {lookups.interest_fields.filter(f => f.id != null).map(f => (
-            <Chip key={f.id} pressed={interests.includes(f.id)} onClick={() => setInterests(toggle(interests, f.id))}>{f.name}</Chip>
-          ))}
-        </div>
-      </fieldset>
+      <div className='max-w-xl'>
+        <MultiSelect
+          label='المجالات التي تهمك'
+          description='اختر مجالاً واحداً أو أكثر لنعرض لك الفرص المناسبة.'
+          placeholder='اختر المجالات'
+          options={lookups.interest_fields.filter(f => f.id != null).map(f => ({ value: f.id, label: f.name }))}
+          value={interests}
+          onValueChange={setInterests}
+          maxVisible={3}
+        />
+      </div>
 
       <SkillsEditor lookups={lookups} value={skills} onChange={setSkills} />
 

@@ -45,7 +45,7 @@ export function AddPlaceForm({ facilityTypes, facilityName, onCreated }) {
 
   return (
     <section className={`${cardClass} p-5 sm:p-6`} aria-labelledby='add-place-title'>
-      <h2 id='add-place-title' className='text-[17px] font-semibold text-[#172B2C]'>إضافة مكان مهيأ</h2>
+      <h2 id='add-place-title' className='text-[17px] font-semibold text-ink'>إضافة مكان مهيأ</h2>
       <form className='mt-5 grid gap-4' onSubmit={submit} noValidate>
         <Field>
           <FieldLabel htmlFor='pl-name'>اسم المكان</FieldLabel>
@@ -56,8 +56,14 @@ export function AddPlaceForm({ facilityTypes, facilityName, onCreated }) {
           <Input id='pl-address' value={form.address} maxLength={LIMITS.address} onChange={e => set({ address: e.target.value })} />
         </Field>
         <fieldset className='grid gap-2'>
-          <legend className='mb-2 text-[14px] font-medium text-[#172B2C]'>الإحداثيات</legend>
-          <CoordinatesFields idBase='pl' value={form.coords} onChange={coords => set({ coords })} onError={setError} />
+          <legend className='mb-2 text-[14px] font-medium text-ink'>الموقع على الخريطة</legend>
+          <CoordinatesFields
+            idBase='pl'
+            value={form.coords}
+            onChange={coords => set({ coords })}
+            onError={setError}
+            onAddress={addr => setForm(f => (f.address.trim() ? f : { ...f, address: addr.slice(0, LIMITS.address) }))}
+          />
         </fieldset>
         <Field>
           <FieldLabel htmlFor='pl-source'>جهة التحقق</FieldLabel>
@@ -65,7 +71,7 @@ export function AddPlaceForm({ facilityTypes, facilityName, onCreated }) {
         </Field>
         {facilityTypes.length > 0 && (
           <fieldset className='grid gap-2'>
-            <legend className='mb-2 text-[14px] font-medium text-[#172B2C]'>مرافق الإتاحة المتوفرة</legend>
+            <legend className='mb-2 text-[14px] font-medium text-ink'>مرافق الإتاحة المتوفرة</legend>
             {facilityTypes.map(k => (
               <Checkbox key={k} id={`pl-fac-${k}`} checked={form.facilities.includes(k)} onChange={() => toggle(k)} label={facilityName(k)} />
             ))}

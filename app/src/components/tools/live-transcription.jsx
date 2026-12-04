@@ -67,17 +67,17 @@ export function LiveTranscription() {
       </div>
 
       <div className='grid gap-2'>
-        <div className='flex min-h-6 items-center gap-2 text-[14px] text-[#595959]' aria-live='polite'>
-          {listening && <span className='size-2 shrink-0 rounded-full bg-[#D93E39]' aria-hidden='true' />}
+        <div className='flex min-h-6 items-center gap-2 text-[14px] text-ink-muted' aria-live='polite'>
+          {listening && <span className='size-2 shrink-0 rounded-full bg-danger-solid' aria-hidden='true' />}
           {status && <span>{status}</span>}
         </div>
         <div
           role='log'
           aria-live='polite'
           aria-label='النص المفرغ'
-          className='min-h-48 rounded-xl border border-[#172B2C]/14 bg-white p-4 text-[22px] font-medium leading-[1.7] text-[#172B2C] sm:p-5'
+          className='min-h-48 rounded-xl border border-ink/14 bg-surface p-4 text-[22px] font-medium leading-[1.7] text-ink sm:p-5'
         >
-          {transcript || <span className='text-[17px] font-normal text-[#595959]'>سيظهر الكلام هنا نصاً فور بدء التحدث</span>}
+          {transcript || <span className='text-[17px] font-normal text-ink-muted'>سيظهر الكلام هنا نصاً فور بدء التحدث</span>}
         </div>
       </div>
     </section>

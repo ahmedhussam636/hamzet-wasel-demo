@@ -20,22 +20,22 @@ export function OrgReviewsSection({ state, query, pendingOf, onDecide }) {
           return (
             <>
               {queued.length === 0
-                ? <p className='text-[15px] text-[#595959]'>{query ? 'لا توجد طلبات اعتماد تطابق البحث' : 'لا توجد طلبات اعتماد جديدة'}</p>
+                ? <p className='text-[15px] text-ink-muted'>{query ? 'لا توجد طلبات اعتماد تطابق البحث' : 'لا توجد طلبات اعتماد جديدة'}</p>
                 : (
-                  <ul className={`${cardClass} divide-y divide-[#172B2C]/10`}>
+                  <ul className={`${cardClass} divide-y divide-ink/10`}>
                     {queued.map(o => <OrgReviewRow key={o.reviewId} review={o} pending={pendingOf(o.reviewId)} onDecide={onDecide} />)}
                   </ul>
                 )}
 
               {decided.length > 0 && (
                 <div className='grid gap-2'>
-                  <h3 className='text-[15px] font-medium text-[#595959]'>جهات تمت مراجعتها <span className='tabular-nums'>({decided.length})</span></h3>
-                  <ul className={`${cardClass} divide-y divide-[#172B2C]/10`}>
+                  <h3 className='text-[15px] font-medium text-ink-muted'>جهات تمت مراجعتها <span className='tabular-nums'>({decided.length})</span></h3>
+                  <ul className={`${cardClass} divide-y divide-ink/10`}>
                     {decided.map(o => (
                       <li key={o.reviewId} className='grid min-h-12 grid-cols-[1fr_auto] items-center gap-x-4 px-5 py-2.5 sm:grid-cols-[1fr_96px_80px] sm:px-6'>
-                        <span className='truncate text-[15px] text-[#172B2C]'>{o.organizationName}</span>
-                        <span className='hidden text-[14px] text-[#595959] sm:block'>{orgTypeLabel(o.organizationType)}</span>
-                        <span className={cn('text-[14px]', o.approvalStatus === 'rejected' ? 'text-[#C8401A]' : 'text-[#174B4E]')}>
+                        <span className='truncate text-[15px] text-ink'>{o.organizationName}</span>
+                        <span className='hidden text-[14px] text-ink-muted sm:block'>{orgTypeLabel(o.organizationType)}</span>
+                        <span className={cn('text-[14px]', o.approvalStatus === 'rejected' ? 'text-clay' : 'text-brand')}>
                           {STATUS_TEXT[o.approvalStatus] || o.approvalStatus}
                         </span>
                       </li>

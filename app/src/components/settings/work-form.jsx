@@ -1,8 +1,9 @@
 import { useState } from 'react'
-import { Alert, Checkbox, Chip } from '@/components/kit'
+import { Alert, Chip } from '@/components/kit'
 import { useToast } from '@/components/toast'
 import { Button } from '@/components/ui/button'
 import { Field, FieldLabel, FieldOptional } from '@/components/ui/field'
+import { MultiSelect } from '@/components/arc/multi-select/multi-select'
 import { Textarea } from '@/components/ui/textarea'
 import { employment as employmentApi } from '@/lib/api/endpoints'
 import { errorMessage } from '@/lib/api/client'
@@ -10,7 +11,7 @@ import { EMPLOYMENT_TYPES, WORK_ARRANGEMENTS } from '@/lib/constants'
 import { pick } from '@/lib/api/normalize'
 import { cn } from '@/lib/utils'
 import { SectionActions } from './settings-section'
-import { SHIFT_TYPES, hintClass, idsOf, legendClass, toggle } from './utils'
+import { SHIFT_TYPES, idsOf, legendClass } from './utils'
 
 const EXTRA_MAX = 500
 
@@ -58,22 +59,17 @@ export function WorkForm({ lookups, initial, onSaved }) {
 
   return (
     <form onSubmit={save} className='grid gap-8'>
-      <fieldset>
-        <legend className={legendClass}>التسهيلات التي تحتاجها</legend>
-        <p className={hintClass}>نبحث في الوظائف عن هذه التسهيلات ونقدّم ما يوفرها.</p>
-        <div className='mt-3 grid gap-x-6 rounded-xl border border-[#172B2C]/12 px-4 py-2 sm:grid-cols-2'>
-          {lookups.accommodations.filter(a => a.id != null).map(a => (
-            <Checkbox
-              key={a.id}
-              id={`acc-${a.id}`}
-              className='min-h-11 py-2.5 text-[15px]'
-              checked={accIds.includes(a.id)}
-              onChange={() => setAccIds(toggle(accIds, a.id))}
-              label={a.name}
-            />
-          ))}
-        </div>
-      </fieldset>
+      <div className='max-w-xl'>
+        <MultiSelect
+          label='التسهيلات التي تحتاجها'
+          description='نبحث في الوظائف عن هذه التسهيلات ونقدّم ما يوفرها.'
+          placeholder='اختر التسهيلات'
+          options={lookups.accommodations.filter(a => a.id != null).map(a => ({ value: a.id, label: a.name }))}
+          value={accIds}
+          onValueChange={setAccIds}
+          maxVisible={2}
+        />
+      </div>
 
       <Field>
         <FieldLabel htmlFor='work-extra' className={legendClass}>تسهيلات أخرى <FieldOptional>(اختياري)</FieldOptional></FieldLabel>

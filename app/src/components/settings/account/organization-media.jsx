@@ -38,8 +38,8 @@ function MediaPicker({ kind, url, onUploaded, onError }) {
   return (
     <div className='flex items-center gap-4'>
       {src
-        ? <img src={src} alt={k.label} className={cn('shrink-0 border border-[#172B2C]/12 object-cover', k.box)} />
-        : <span aria-hidden='true' className={cn('flex shrink-0 items-center justify-center bg-[#E3EFEF] text-[#174B4E]', k.box)}><ImageUp className='size-6' /></span>}
+        ? <img src={src} alt={k.label} className={cn('shrink-0 border border-ink/12 object-cover', k.box)} />
+        : <span aria-hidden='true' className={cn('flex shrink-0 items-center justify-center bg-mint text-brand', k.box)}><ImageUp className='size-6' /></span>}
       <div className='grid gap-1'>
         <Button type='button' variant='outline' loading={busy} onClick={() => ref.current?.click()}>
           {src ? `تغيير ${k.label}` : `إضافة ${k.label}`}
@@ -56,7 +56,7 @@ export function OrganizationMedia({ org, onUploaded, onError }) {
     <div className='grid gap-5 sm:grid-cols-2'>
       <MediaPicker kind='logo' url={pick(org, 'logoUrl')} onUploaded={onUploaded} onError={onError} />
       <MediaPicker kind='cover' url={pick(org, 'coverUrl')} onUploaded={onUploaded} onError={onError} />
-      <p className='text-[13px] text-[#595959] sm:col-span-2'>JPG أو PNG أو WEBP، حتى 5 ميجابايت لكل صورة</p>
+      <p className='text-[13px] text-ink-muted sm:col-span-2'>JPG أو PNG أو WEBP، حتى 5 ميجابايت لكل صورة</p>
     </div>
   )
 }

@@ -7,9 +7,9 @@ const MAX = 1000
 
 export function MessageSpeaker({ text, onChange, speak }) {
   return (
-    <div className='grid gap-3 border-t border-[#172B2C]/10 pt-6'>
+    <div className='grid gap-3 border-t border-ink/10 pt-6'>
       <Field>
-        <FieldLabel htmlFor='tool-card-text' className='text-[15px] font-semibold text-[#172B2C]'>رسالتك</FieldLabel>
+        <FieldLabel htmlFor='tool-card-text' className='text-[15px] font-semibold text-ink'>رسالتك</FieldLabel>
         <Textarea
           id='tool-card-text'
           rows={3}

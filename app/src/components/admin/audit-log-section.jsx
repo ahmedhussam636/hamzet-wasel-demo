@@ -18,25 +18,25 @@ export function AuditLogSection({ state, page, onPageChange, query, myId }) {
           }
           return (
             <div className={`${cardClass} overflow-hidden`} aria-busy={state.loading}>
-              <div className='hidden grid-cols-[110px_1fr_1fr_140px_80px] gap-4 border-b border-[#172B2C]/10 px-6 py-3 text-[13px] text-[#595959] md:grid' aria-hidden='true'>
+              <div className='hidden grid-cols-[110px_1fr_1fr_140px_80px] gap-4 border-b border-ink/10 px-6 py-3 text-[13px] text-ink-muted md:grid' aria-hidden='true'>
                 <span>التاريخ</span><span>الإجراء</span><span>على</span><span>بواسطة</span><span>النتيجة</span>
               </div>
               {list.length === 0
-                ? <p className='px-6 py-5 text-[15px] text-[#595959]'>لا توجد إجراءات تطابق البحث في هذه الصفحة</p>
+                ? <p className='px-6 py-5 text-[15px] text-ink-muted'>لا توجد إجراءات تطابق البحث في هذه الصفحة</p>
                 : (
-                  <ol className='divide-y divide-[#172B2C]/10'>
+                  <ol className='divide-y divide-ink/10'>
                     {list.map(a => {
                       const isWarn = a.outcome === 'failure' || /suspend|ban|reject|delete/.test(a.action || '')
                       return (
                         <li key={a.auditId} className='grid gap-1 px-5 py-3.5 md:grid-cols-[110px_1fr_1fr_140px_80px] md:items-center md:gap-4 md:px-6'>
-                          <time dateTime={a.occurredAt} className='text-[13px] tabular-nums text-[#595959]'>{prettyDate(a.occurredAt)}</time>
-                          <span className='text-[15px] font-medium text-[#172B2C]'>{actionLabel(a.action)}</span>
-                          <span className='text-[14px] text-[#172B2C]'>{targetLabel(a.targetType, a.targetId)}</span>
-                          <span className='text-[14px] text-[#595959]'>
+                          <time dateTime={a.occurredAt} className='text-[13px] tabular-nums text-ink-muted'>{prettyDate(a.occurredAt)}</time>
+                          <span className='text-[15px] font-medium text-ink'>{actionLabel(a.action)}</span>
+                          <span className='text-[14px] text-ink'>{targetLabel(a.targetType, a.targetId)}</span>
+                          <span className='text-[14px] text-ink-muted'>
                             <span className='md:hidden'>بواسطة </span>
                             {a.actorUserId && a.actorUserId === myId ? 'أنت' : <bdi dir='ltr'>{shortId(a.actorUserId)}</bdi>}
                           </span>
-                          <span className={cn('text-[14px] font-medium', isWarn ? 'text-[#D93E39]' : 'text-[#174B4E]')}>
+                          <span className={cn('text-[14px] font-medium', isWarn ? 'text-danger' : 'text-brand')}>
                             {OUTCOME_LABEL[a.outcome] || a.outcome}
                           </span>
                         </li>
@@ -44,7 +44,7 @@ export function AuditLogSection({ state, page, onPageChange, query, myId }) {
                     })}
                   </ol>
                 )}
-              {totalPages > 1 && <Pagination page={Math.min(page, totalPages)} totalPages={totalPages} onChange={onPageChange} className='border-t border-[#172B2C]/10 px-6 py-4' />}
+              {totalPages > 1 && <Pagination page={Math.min(page, totalPages)} totalPages={totalPages} onChange={onPageChange} className='border-t border-ink/10 px-6 py-4' />}
             </div>
           )
         }}

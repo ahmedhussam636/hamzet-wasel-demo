@@ -39,7 +39,7 @@ export function NewCommunityForm({ onCreated, onCancel }) {
 
   return (
     <form onSubmit={submit} className={cn(cardClass, 'grid gap-4 p-5')}>
-      <h2 className='text-[18px] font-semibold text-[#172B2C]'>إنشاء مجتمع جديد</h2>
+      <h2 className='text-[18px] font-semibold text-ink'>إنشاء مجتمع جديد</h2>
       <div className='grid gap-4 sm:grid-cols-2'>
         <Input value={form.name} onChange={set('name')} maxLength={120} placeholder='اسم المجتمع' aria-label='اسم المجتمع' required />
         <NativeSelect value={form.audienceRole} onChange={set('audienceRole')} aria-label='الفئة المستهدفة'>

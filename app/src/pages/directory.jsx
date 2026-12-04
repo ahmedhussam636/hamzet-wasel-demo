@@ -111,11 +111,11 @@ export function AssociationDashboard() {
       <PageHeader
         title={org.name}
         description={status && (
-          <span className={cn('flex items-center gap-2', loaded && !approved && 'text-[#C8401A]')}>
+          <span className={cn('flex items-center gap-2', loaded && !approved && 'text-clay')}>
             {approved
-              ? <BadgeCheck className='size-4 shrink-0 text-[#174B4E]' strokeWidth={1.75} aria-hidden='true' />
+              ? <BadgeCheck className='size-4 shrink-0 text-brand' strokeWidth={1.75} aria-hidden='true' />
               : !loaded
-                ? <Spinner className='size-4 shrink-0 text-[#174B4E]' aria-hidden='true' />
+                ? <Spinner className='size-4 shrink-0 text-brand' aria-hidden='true' />
                 : <Clock className='size-4 shrink-0' strokeWidth={1.75} aria-hidden='true' />}
             {status}
           </span>

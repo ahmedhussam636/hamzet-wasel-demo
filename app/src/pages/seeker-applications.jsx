@@ -24,7 +24,7 @@ export default function SeekerApplications() {
         empty={(
           <Empty>
             لم تقدّم على أي وظيفة بعد. ابدأ من الوظائف المرتبة حسب توافقها معك.
-            <Link to='/jobs' className='mt-3 flex min-h-10 items-center justify-center gap-1 font-medium text-[#174B4E] underline underline-offset-4 hover:text-[#237272]'>
+            <Link to='/jobs' className='mt-3 flex min-h-10 items-center justify-center gap-1 font-medium text-brand underline underline-offset-4 hover:text-brand-2'>
               عرض الوظائف
               <ChevronLeft className='size-4' aria-hidden='true' />
             </Link>

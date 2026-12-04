@@ -15,7 +15,7 @@ export function CustomPhraseRow({ phrase, active, deleting, onPick, onDelete }) 
             variant='ghost'
             aria-label={`حذف العبارة: ${phrase.text}`}
             disabled={deleting}
-            className='text-[#D93E39] hover:bg-[#D93E39]/10'
+            className='text-danger hover:bg-danger/10'
           >
             <Trash2 className='size-4' aria-hidden='true' />
           </Button>

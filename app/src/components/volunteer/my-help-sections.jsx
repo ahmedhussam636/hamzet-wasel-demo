@@ -31,11 +31,11 @@ export function MyHelpSections({ state, pendingOf, onRespond, onStart }) {
           {offers.length > 0 && (
             <section className='grid gap-3' aria-labelledby='offers-title'>
               <h2 id='offers-title' className={sectionHeading}>عروضك المرسلة</h2>
-              <ul className={`${cardClass} divide-y divide-[#172B2C]/10`}>
+              <ul className={`${cardClass} divide-y divide-ink/10`}>
                 {offers.map(({ request: r, myOffer }) => (
                   <li key={r.requestId} className='flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-5 py-3.5'>
-                    <span className='text-[15px] font-medium text-[#172B2C]'>{requestTitle(r, skillName)}{r.approximateArea && <span className='font-normal text-[#595959]'> · {r.approximateArea}</span>}</span>
-                    <span className='flex items-center gap-1.5 text-[14px] text-[#595959]'>
+                    <span className='text-[15px] font-medium text-ink'>{requestTitle(r, skillName)}{r.approximateArea && <span className='font-normal text-ink-muted'> · {r.approximateArea}</span>}</span>
+                    <span className='flex items-center gap-1.5 text-[14px] text-ink-muted'>
                       <Clock className='size-4 shrink-0' strokeWidth={1.75} aria-hidden='true' />
                       {OFFER_STATUS_LABEL[myOffer?.status] || OFFER_STATUS_LABEL.pending}
                     </span>

@@ -1,6 +1,7 @@
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { WifiOff } from 'lucide-react'
 import { AccessibilityProvider } from '@/lib/accessibility'
+import { ThemeProvider } from '@/lib/theme'
 import { StoreProvider, useStore } from '@/lib/store'
 import { LookupsProvider } from '@/lib/lookups'
 import { ToastProvider } from '@/components/toast'
@@ -50,13 +51,13 @@ function SessionGate({ children }) {
   if (authStatus === 'restoring') return <FullScreenLoader label='جاري استعادة جلستك' />
   if (authStatus === 'offline') {
     return (
-      <div className='flex min-h-screen items-center justify-center bg-white p-6'>
+      <div className='flex min-h-screen items-center justify-center bg-surface p-6'>
         <div className='grid max-w-md justify-items-center gap-4 text-center'>
-          <span className='flex size-14 items-center justify-center rounded-full bg-[#FDEDE7] text-[#C8401A]'>
+          <span className='flex size-14 items-center justify-center rounded-full bg-peach text-clay'>
             <WifiOff className='size-7' aria-hidden='true' />
           </span>
-          <h1 className='text-[22px] font-semibold text-[#172B2C]'>تعذر الاتصال بالخادم</h1>
-          <p className='text-[15px] leading-[1.7] text-[#595959]'>تحقق من اتصالك بالإنترنت. قد يحتاج الخادم أيضاً إلى دقيقة ليستيقظ بعد فترة توقف.</p>
+          <h1 className='text-[22px] font-semibold text-ink'>تعذر الاتصال بالخادم</h1>
+          <p className='text-[15px] leading-[1.7] text-ink-muted'>تحقق من اتصالك بالإنترنت. قد يحتاج الخادم أيضاً إلى دقيقة ليستيقظ بعد فترة توقف.</p>
           <div className='flex flex-wrap justify-center gap-2'>
             <Button size='lg' onClick={retryRestore}>إعادة المحاولة</Button>
             <Button size='lg' variant='outline' onClick={signOut}>تسجيل الخروج</Button>
@@ -70,6 +71,7 @@ function SessionGate({ children }) {
 
 export default function App() {
   return (
+    <ThemeProvider>
     <AccessibilityProvider>
       <ToastProvider>
         <StoreProvider>
@@ -111,5 +113,6 @@ export default function App() {
         </StoreProvider>
       </ToastProvider>
     </AccessibilityProvider>
+    </ThemeProvider>
   )
 }

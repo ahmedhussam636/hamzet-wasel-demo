@@ -9,10 +9,10 @@ export function StepOtp({ phone, code, onCode, resending, onResend }) {
   return (
     <div className='grid gap-6'>
       <header>
-        <ShieldCheck className='size-10 text-[#174B4E]' strokeWidth={1.75} aria-hidden='true' />
+        <ShieldCheck className='size-10 text-brand' strokeWidth={1.75} aria-hidden='true' />
         <h1 className={cn(headingClass, 'mt-4')}>تأكيد رقم الهاتف</h1>
         <p className={introClass}>
-          أرسلنا رمز تحقق إلى الرقم <bdi dir='ltr' className='font-semibold text-[#172B2C]'>{phone}</bdi>. أدخله هنا لتفعيل حسابك.
+          أرسلنا رمز تحقق إلى الرقم <bdi dir='ltr' className='font-semibold text-ink'>{phone}</bdi>. أدخله هنا لتفعيل حسابك.
         </p>
       </header>
 

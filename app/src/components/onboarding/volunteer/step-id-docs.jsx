@@ -1,4 +1,4 @@
-import { FileUploadField } from '@/components/onboarding-widgets'
+import { DocumentUpload } from '@/components/ui/document-upload'
 import { StepHeading } from './step-heading'
 import { IMAGE_ACCEPT, MAX_IMAGE_MB } from './utils'
 
@@ -9,8 +9,8 @@ export function StepIdDocs({ form, set, onError }) {
     <div className='grid gap-4'>
       <StepHeading title='رفع مستندات الهوية'>ارفع صورة واضحة للبطاقة الشخصية من الوجهين. تُحفظ المستندات مشفّرة للتحقق فقط.</StepHeading>
       <div className='grid gap-4 sm:grid-cols-2'>
-        <FileUploadField id='v-idf' label='البطاقة الشخصية (الوجه الأمامي)' hint={hint} accept={IMAGE_ACCEPT} maxSizeMb={MAX_IMAGE_MB} value={form.idFront} onChange={v => set({ idFront: v })} onError={onError} />
-        <FileUploadField id='v-idb' label='البطاقة الشخصية (الوجه الخلفي)' hint={hint} accept={IMAGE_ACCEPT} maxSizeMb={MAX_IMAGE_MB} value={form.idBack} onChange={v => set({ idBack: v })} onError={onError} />
+        <DocumentUpload label='البطاقة الشخصية (الوجه الأمامي)' hint={hint} accept={IMAGE_ACCEPT} maxSizeMb={MAX_IMAGE_MB} value={form.idFront} onChange={v => set({ idFront: v })} onError={onError} />
+        <DocumentUpload label='البطاقة الشخصية (الوجه الخلفي)' hint={hint} accept={IMAGE_ACCEPT} maxSizeMb={MAX_IMAGE_MB} value={form.idBack} onChange={v => set({ idBack: v })} onError={onError} />
       </div>
     </div>
   )

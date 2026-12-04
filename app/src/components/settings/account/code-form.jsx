@@ -38,7 +38,7 @@ export function CodeForm({ id, label, busy, onSubmit }) {
 
 export function VerifiedBadge() {
   return (
-    <span className='inline-flex items-center gap-1 text-[13px] font-medium text-[#174B4E]'>
+    <span className='inline-flex items-center gap-1 text-[13px] font-medium text-brand'>
       <CheckCircle2 className='size-4' aria-hidden='true' /> موثّق
     </span>
   )

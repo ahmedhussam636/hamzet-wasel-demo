@@ -1,23 +1,32 @@
 import { useId, useState } from 'react'
-import { Plus, X } from 'lucide-react'
-import { Button } from '@/components/ui/button'
-import { Field, FieldError, FieldLabel } from '@/components/ui/field'
-import { Input } from '@/components/ui/input'
+import { Plus } from 'lucide-react'
+import { TagInput } from '@/components/arc/tag-input/tag-input'
 import { hintClass, legendClass } from './utils'
 
-// Skills picked from the server catalogue. value / onChange carry catalogue ids.
+// Skills picked from the server catalogue, as tags (uiarc TagInput).
+// value / onChange carry catalogue ids; the tags show their names.
 export function SkillsEditor({ lookups, value, onChange }) {
   const listId = useId()
-  const [input, setInput] = useState('')
   const [error, setError] = useState('')
 
   const resolve = v => lookups.skillIds([v])[0]
-  const add = raw => {
-    const id = typeof raw === 'string' ? resolve(raw.trim()) : raw
-    if (id === undefined) return setError('اختر مهارة من القائمة المقترحة أثناء الكتابة')
+  const names = value.map(id => lookups.skillName(id))
+
+  const setNames = next => {
+    const ids = []
+    let unknown = ''
+    for (const name of next) {
+      const id = resolve(String(name).trim())
+      if (id === undefined) unknown = name
+      else if (!ids.includes(id)) ids.push(id)
+    }
+    setError(unknown ? `«${unknown}» ليست في قائمة المهارات. اختر مهارة من القائمة المقترحة أثناء الكتابة` : '')
+    onChange(ids)
+  }
+
+  const add = id => {
     setError('')
     if (!value.includes(id)) onChange([...value, id])
-    setInput('')
   }
 
   const suggested = lookups.suggested_skills
@@ -29,51 +38,26 @@ export function SkillsEditor({ lookups, value, onChange }) {
       <legend className={legendClass}>مهاراتك</legend>
       <p className={hintClass}>كلما أضفت مهاراتك بدقة زادت نسبة توافقك مع الوظائف.</p>
 
-      <div className='mt-3 flex min-h-14 flex-wrap items-center gap-2 rounded-xl border border-[#172B2C]/14 bg-white p-2.5'>
-        {value.length === 0 ? (
-          <span className='px-1.5 text-[14px] text-[#595959]'>لم تُضف مهارات بعد</span>
-        ) : value.map(id => {
-          const name = lookups.skillName(id)
-          return (
-            <button
-              key={id}
-              type='button'
-              aria-label={`إزالة مهارة ${name}`}
-              onClick={() => onChange(value.filter(x => x !== id))}
-              className='group inline-flex min-h-10 items-center gap-2 rounded-lg bg-[#E3EFEF] ps-3.5 pe-2.5 text-[14px] font-medium text-[#174B4E] transition-colors hover:bg-[#D4E6E6] focus-visible:ring-3 focus-visible:ring-[#174B4E]/25'
-            >
-              <bdi>{name}</bdi>
-              <X className='size-4 opacity-70 group-hover:opacity-100' aria-hidden='true' />
-            </button>
-          )
-        })}
+      <div className='mt-3'>
+        <TagInput
+          id='acc-skill'
+          label='أضف مهارة'
+          value={names}
+          onValueChange={setNames}
+          list={listId}
+          maxLength={80}
+          placeholder={names.length ? 'أضف مهارة أخرى' : 'اكتب مهارة واضغط Enter'}
+          description='اكتب اسم المهارة واختر من القائمة، ثم اضغط Enter أو الفاصلة'
+        />
+        <datalist id={listId}>
+          {lookups.skills.map(s => <option key={s.id ?? s.key} value={s.name} />)}
+        </datalist>
+        {error && <p role='alert' className='mt-1.5 text-[13px] text-danger'>{error}</p>}
       </div>
-
-      <Field invalid={!!error} className='mt-5'>
-        <FieldLabel htmlFor='acc-skill'>أضف مهارة</FieldLabel>
-        <div className='flex gap-2'>
-          <Input
-            id='acc-skill'
-            list={listId}
-            placeholder='اكتب مهارة ثم اضغط «إضافة»'
-            value={input}
-            maxLength={80}
-            onChange={e => { setInput(e.target.value); setError('') }}
-            onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); add(input) } }}
-          />
-          <datalist id={listId}>
-            {lookups.skills.map(s => <option key={s.id ?? s.key} value={s.name} />)}
-          </datalist>
-          <Button type='button' variant='outline' size='lg' className='shrink-0' onClick={() => add(input)} disabled={!input.trim()}>
-            <Plus className='size-4' aria-hidden='true' /> إضافة
-          </Button>
-        </div>
-        <FieldError match={!!error}>{error}</FieldError>
-      </Field>
 
       {suggested.length > 0 && (
         <div className='mt-4'>
-          <p className='text-[13px] font-medium text-[#595959]'>مهارات مقترحة</p>
+          <p className='text-[13px] font-medium text-ink-muted'>مهارات مقترحة</p>
           <div className='mt-2 flex flex-wrap gap-2'>
             {suggested.map(s => (
               <button
@@ -81,9 +65,9 @@ export function SkillsEditor({ lookups, value, onChange }) {
                 type='button'
                 aria-label={`إضافة مهارة ${s.name}`}
                 onClick={() => add(s.id)}
-                className='inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-dashed border-[#172B2C]/25 bg-white px-3 text-[14px] text-[#172B2C] transition-colors hover:border-[#174B4E] hover:text-[#174B4E] focus-visible:ring-3 focus-visible:ring-[#174B4E]/25'
+                className='inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-dashed border-ink/25 bg-surface px-3 text-[14px] text-ink transition-colors hover:border-brand hover:text-brand focus-visible:ring-3 focus-visible:ring-brand/25'
               >
-                <Plus className='size-4 text-[#174B4E]' aria-hidden='true' /> <bdi>{s.name}</bdi>
+                <Plus className='size-4 text-brand' aria-hidden='true' /> <bdi>{s.name}</bdi>
               </button>
             ))}
           </div>

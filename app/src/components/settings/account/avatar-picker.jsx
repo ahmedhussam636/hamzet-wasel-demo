@@ -42,7 +42,7 @@ export function AvatarPicker({ onError }) {
           {!busy && <Camera className='size-4' aria-hidden='true' />}
           {me.avatar ? 'تغيير الصورة' : 'إضافة صورة'}
         </Button>
-        <p className='text-[13px] text-[#595959]'>JPG أو PNG أو WEBP، حتى 5 ميجابايت</p>
+        <p className='text-[13px] text-ink-muted'>JPG أو PNG أو WEBP، حتى 5 ميجابايت</p>
         <Input nativeInput ref={fileRef} type='file' accept={IMAGE_ACCEPT} onChange={onPick} className='sr-only' aria-label='اختيار صورة الحساب' tabIndex={-1} />
       </div>
     </div>

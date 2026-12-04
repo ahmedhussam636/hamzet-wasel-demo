@@ -49,7 +49,7 @@ export function JobApplyForm({ job, onApplied }) {
   const txtId = `txt-${job.id}`
 
   return (
-    <form onSubmit={submit} aria-label={`التقديم على وظيفة ${job.title}`} aria-busy={submitting || undefined} className='enter grid gap-5 rounded-xl border border-[#172B2C]/12 bg-white p-5'>
+    <form onSubmit={submit} aria-label={`التقديم على وظيفة ${job.title}`} aria-busy={submitting || undefined} className='enter grid gap-5 rounded-xl border border-ink/12 bg-surface p-5'>
       <Field invalid={!!error}>
         <FieldLabel htmlFor={txtId} className='text-[15px]'>نبذة عنك وعن خبرتك</FieldLabel>
         <Textarea
@@ -80,8 +80,8 @@ export function JobApplyForm({ job, onApplied }) {
             onChange={e => setNeeds(e.target.value)}
           />
         )}
-        <p className='flex items-start gap-2 text-[14px] leading-[1.6] text-[#595959]'>
-          <Lock className='mt-0.5 size-4 shrink-0 text-[#C8401A]' aria-hidden='true' />
+        <p className='flex items-start gap-2 text-[14px] leading-[1.6] text-ink-muted'>
+          <Lock className='mt-0.5 size-4 shrink-0 text-clay' aria-hidden='true' />
           {share
             ? 'ترى الشركة هذا النص فقط، ولا تظهر لها بيانات الإعاقة المسجلة في ملفك.'
             : 'لن تظهر للشركة أي بيانات عن احتياجاتك ما لم تختر مشاركتها.'}

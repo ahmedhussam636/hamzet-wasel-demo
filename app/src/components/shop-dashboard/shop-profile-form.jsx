@@ -68,11 +68,11 @@ export function ShopProfileForm({ org, review, onChanged }) {
 
   return (
     <form onSubmit={save} className={cn(cardClass, 'grid gap-5 p-5 sm:p-6')} aria-busy={anyPending}>
-      <div className='flex flex-wrap items-center justify-between gap-3 border-b border-[#172B2C]/10 pb-4'>
+      <div className='flex flex-wrap items-center justify-between gap-3 border-b border-ink/10 pb-4'>
         <div>
-          <h2 className='text-[18px] font-semibold text-[#172B2C]'>ملف المتجر</h2>
+          <h2 className='text-[18px] font-semibold text-ink'>ملف المتجر</h2>
           {status && (
-            <p className='mt-1 inline-flex items-center gap-1.5 text-[14px] text-[#174B4E]'>
+            <p className='mt-1 inline-flex items-center gap-1.5 text-[14px] text-brand'>
               <CheckCircle2 className='size-4' aria-hidden='true' />
               حالة المراجعة: {REVIEW_STATUS[status] || String(status)}
             </p>

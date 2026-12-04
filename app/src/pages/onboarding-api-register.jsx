@@ -71,10 +71,10 @@ export default function ApiRegisterFlow({ role, onBackToRole }) {
       <div className='enter grid gap-6'>
         <div className='flex items-center justify-between gap-3'>
           <div>
-            <h1 className='text-[26px] font-semibold text-[#172B2C]'>
+            <h1 className='text-[26px] font-semibold text-ink'>
               {step === 1 ? `بيانات حساب ${meta.label}` : 'تأكيد رقم الهاتف'}
             </h1>
-            <p className='mt-1 text-[15px] text-[#595959]'>
+            <p className='mt-1 text-[15px] text-ink-muted'>
               {step === 1
                 ? 'أدخل بياناتك لإنشاء حساب حقيقي على المنصة'
                 : <>أدخل رمز التحقق المرسل إلى الرقم <bdi dir='ltr' className='tabular-nums'>{signup.sentPhone}</bdi></>}

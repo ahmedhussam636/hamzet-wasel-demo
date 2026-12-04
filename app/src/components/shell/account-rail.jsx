@@ -1,25 +1,27 @@
-import { NavLink, useNavigate } from 'react-router-dom'
-import { Bell, Plus, Search, X } from 'lucide-react'
+import { Link, NavLink, useNavigate } from 'react-router-dom'
+import { LogOut, Settings, UserPlus } from 'lucide-react'
 import Logo from '@/components/shadcn-studio/logo'
-import { UserAvatar } from '@/components/kit'
-import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group'
-import { pick } from '@/lib/api/normalize'
+import { UserMenu } from '@/components/ui/user-menu'
+import { HOME } from '@/lib/routes'
 import { useStore } from '@/lib/store'
 import { cn } from '@/lib/utils'
 
-const PRIMARY_PATHS = new Set(['/jobs', '/volunteer', '/company', '/association', '/shop', '/admin', '/applications', '/communities', '/messages'])
+const PRIMARY_PATHS = new Set([
+  '/jobs', '/volunteer', '/company', '/association', '/shop', '/admin',
+  '/directory', '/messages', '/communities',
+])
 
-function NavItem({ to, label, icon: Icon, badge, accent }) {
+function SidebarNavItem({ to, label, icon: Icon, badge, accent }) {
   return (
     <NavLink
       to={to}
       className={({ isActive }) => cn(
-        'group relative flex min-h-10 items-center justify-between gap-3 rounded-xl px-3.5 text-[14px] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#174B4E]/30',
+        'group relative flex min-h-12 flex-1 items-center justify-between gap-3 rounded-xl px-3.5 text-[15px] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand/30',
         isActive
-          ? 'bg-[#E3EFEF] font-semibold text-[#174B4E] before:absolute before:inset-y-2 before:start-0 before:w-[3px] before:rounded-full before:bg-[#174B4E]'
+          ? 'bg-mint font-semibold text-brand before:absolute before:inset-y-2.5 before:start-0 before:w-[3px] before:rounded-full before:bg-copper-solid'
           : accent === 'sos'
-            ? 'text-[#B43816] hover:bg-[#FDEDE7]/70'
-            : 'text-[#172B2C]/85 hover:bg-[#FAF6F2] hover:text-[#172B2C]',
+            ? 'font-medium text-clay hover:bg-peach/70'
+            : 'font-medium text-ink/85 hover:bg-sand hover:text-ink',
       )}
     >
       {({ isActive }) => (
@@ -27,8 +29,8 @@ function NavItem({ to, label, icon: Icon, badge, accent }) {
           <span className='flex min-w-0 items-center gap-3'>
             <Icon
               className={cn(
-                'size-[18px] shrink-0 transition-colors',
-                isActive ? 'text-[#174B4E]' : accent === 'sos' ? 'text-[#C8401A]' : 'text-[#595959] group-hover:text-[#172B2C]',
+                'size-5 shrink-0 transition-colors',
+                isActive ? 'text-brand' : accent === 'sos' ? 'text-clay' : 'text-ink-muted group-hover:text-ink',
               )}
               strokeWidth={1.75}
               aria-hidden='true'
@@ -36,7 +38,7 @@ function NavItem({ to, label, icon: Icon, badge, accent }) {
             <span className='truncate'>{label}</span>
           </span>
           {badge > 0 && (
-            <span className='flex min-w-5 items-center justify-center rounded-full bg-[#E14A22] px-1.5 text-[12px] font-medium leading-5 text-white tabular-nums'>
+            <span className='flex min-w-5.5 items-center justify-center rounded-full bg-copper-solid px-1.5 text-[12px] font-medium leading-5 text-white tabular-nums'>
               {badge > 99 ? '99+' : badge}
             </span>
           )}
@@ -46,146 +48,72 @@ function NavItem({ to, label, icon: Icon, badge, accent }) {
   )
 }
 
-export function AccountRail({ me, items = [], unread = 0 }) {
+// Shared by the sidebar menu (desktop) and the avatar menu in the top bar (mobile)
+export function useAccountMenuItems() {
+  const { signOut } = useStore()
   const navigate = useNavigate()
-  const { searchQuery, setSearchQuery } = useStore()
-  const handle = me?.email ? `@${me.email.split('@')[0]}` : ''
+  const menuItems = [
+    { label: 'الإعدادات', icon: Settings, onClick: () => navigate('/settings') },
+    { label: 'إضافة حساب', icon: UserPlus, onClick: () => { signOut(); navigate('/register') } },
+    { separator: true },
+    { label: 'تسجيل الخروج', icon: LogOut, danger: true, flipIcon: true, onClick: signOut },
+  ]
+  return menuItems
+}
 
-  const postsCount = pick(me?.raw, 'postsCount', 'posts_count') ?? 128
-  const followersCount = pick(me?.raw, 'followersCount', 'followers_count') ?? '4.2K'
-  const followingCount = pick(me?.raw, 'followingCount', 'following_count') ?? 312
+export function AccountRail({ me, items = [], unreadMessages = 0 }) {
+  const primaryItems = items.filter(i => PRIMARY_PATHS.has(i.to) && i.to !== '/settings')
+  const extraItems = items.filter(i => !PRIMARY_PATHS.has(i.to) && i.to !== '/settings')
 
-  const primaryItems = items.filter(i => PRIMARY_PATHS.has(i.to))
-  const secondaryItems = items.filter(i => !PRIMARY_PATHS.has(i.to) && i.to !== '/settings')
-  const settingsItem = items.find(i => i.to === '/settings')
-
-  const handleCreatePost = () => {
-    const composer = document.getElementById('post-composer-input')
-    if (composer) {
-      composer.scrollIntoView({ behavior: 'smooth', block: 'center' })
-      composer.focus()
-    } else {
-      navigate(me?.role === 'disabled_user' ? '/jobs' : '/communities')
-    }
-  }
+  const menuItems = useAccountMenuItems()
 
   return (
     <aside
-      className='hidden lg:sticky lg:top-4 lg:flex lg:max-h-[calc(100vh-2rem)] lg:flex-col'
-      aria-label='القائمة الجانبية والحساب'
+      className='hidden lg:fixed lg:inset-y-0 lg:start-0 lg:z-40 lg:flex lg:w-[250px] lg:flex-col lg:border-e lg:border-ink/10 lg:bg-surface'
+      aria-label='القائمة الجانبية'
     >
-      <div className='flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border border-[#172B2C]/12 bg-white shadow-[0_2px_12px_rgba(23,43,44,0.04)]'>
-        {/* Top Header: Brand + Profile + 3-column Stats */}
-        <div className='grid gap-3.5 border-b border-[#172B2C]/10 bg-[#FAF6F2]/75 p-4'>
-          <div className='px-0.5'>
-            <Logo />
-          </div>
+      {/* Brand header */}
+      <div className='flex h-16 shrink-0 items-center justify-between border-b border-ink/8 px-5'>
+        <Link
+          to={HOME[me?.role] || '/jobs'}
+          aria-label='العودة إلى الرئيسية'
+          className='flex items-center gap-2 rounded-lg focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand/30'
+        >
+          <Logo />
+        </Link>
+      </div>
 
-          <NavLink
-            to='/settings'
-            className='group flex items-center gap-3 rounded-xl p-1.5 -mx-1.5 transition-colors hover:bg-white/80 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#174B4E]/30'
-          >
-            <UserAvatar user={me} size={46} className='ring-2 ring-white shadow-xs' />
-            <span className='min-w-0 flex-1'>
-              <span className='block truncate text-[15px] font-semibold leading-[1.35] text-[#172B2C] group-hover:text-[#174B4E]'>
-                {me.display_name}
-              </span>
-              {handle && (
-                <span dir='ltr' className='block truncate text-end text-[12px] text-[#595959]'>
-                  {handle}
-                </span>
-              )}
-            </span>
-          </NavLink>
-
-          {/* 3-column Stats: Posts / Followers / Following */}
-          <div className='grid grid-cols-3 divide-x divide-x-reverse divide-[#172B2C]/10 rounded-xl border border-[#172B2C]/10 bg-white py-2 text-center'>
-            <div className='px-1'>
-              <p className='text-[15px] font-semibold leading-tight text-[#172B2C] tabular-nums' dir='ltr'>{postsCount}</p>
-              <p className='mt-0.5 text-[12px] text-[#595959]'>المنشورات</p>
-            </div>
-            <div className='px-1'>
-              <p className='text-[15px] font-semibold leading-tight text-[#172B2C] tabular-nums' dir='ltr'>{followersCount}</p>
-              <p className='mt-0.5 text-[12px] text-[#595959]'>المتابعون</p>
-            </div>
-            <div className='px-1'>
-              <p className='text-[15px] font-semibold leading-tight text-[#172B2C] tabular-nums' dir='ltr'>{followingCount}</p>
-              <p className='mt-0.5 text-[12px] text-[#595959]'>تتابع</p>
-            </div>
-          </div>
-
-          {/* Search box */}
-          <InputGroup className='border-[#172B2C]/14'>
-            <InputGroupAddon align='inline-start'>
-              <Search strokeWidth={1.75} aria-hidden='true' />
-            </InputGroupAddon>
-            <InputGroupInput
-              type='text'
-              aria-label='بحث'
-              placeholder='بحث'
-              maxLength={100}
-              value={searchQuery}
-              onChange={e => setSearchQuery(e.target.value)}
-              className='px-1.5'
+      {/* Full-height distributed Navigation */}
+      <div className='flex flex-1 flex-col overflow-y-auto px-3 py-4'>
+        <nav className='flex flex-col gap-1.5' aria-label='التنقل الرئيسي'>
+          {primaryItems.map(item => (
+            <SidebarNavItem
+              key={item.to}
+              {...item}
+              badge={item.to === '/messages' ? unreadMessages : 0}
             />
-            {searchQuery && (
-              <InputGroupAddon align='inline-end'>
-                <button
-                  type='button'
-                  onClick={() => setSearchQuery('')}
-                  aria-label='مسح البحث'
-                  className='flex size-6 items-center justify-center rounded-full text-[#595959] transition-colors hover:bg-[#172B2C]/8 hover:text-[#172B2C]'
-                >
-                  <X className='size-3.5' aria-hidden='true' />
-                </button>
-              </InputGroupAddon>
-            )}
-          </InputGroup>
-        </div>
-
-        {/* Scrollable Grouped Navigation */}
-        <nav className='flex-1 overflow-y-auto px-3 py-3' aria-label='التنقل الرئيسي'>
-          <div className='grid gap-0.5'>
-            {primaryItems.map(item => (
-              <NavItem key={item.to} {...item} />
-            ))}
-            <NavItem to='/notifications' label='الإشعارات' icon={Bell} badge={unread} />
-          </div>
-
-          {secondaryItems.length > 0 && (
-            <>
-              <div className='my-2.5 h-px bg-[#172B2C]/8' role='separator' />
-              <div className='grid gap-0.5'>
-                {secondaryItems.map(item => (
-                  <NavItem
-                    key={item.to}
-                    {...item}
-                    accent={item.to === '/sos' ? 'sos' : undefined}
-                  />
-                ))}
-              </div>
-            </>
-          )}
-
-          {settingsItem && (
-            <>
-              <div className='my-2.5 h-px bg-[#172B2C]/8' role='separator' />
-              <NavItem {...settingsItem} />
-            </>
-          )}
+          ))}
         </nav>
 
-        {/* Pinned Bottom CTA */}
-        <div className='border-t border-[#172B2C]/10 bg-[#FAF6F2]/50 p-4'>
-          <button
-            type='button'
-            onClick={handleCreatePost}
-            className='flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#174B4E] text-[15px] font-medium text-white transition-[background-color,transform] hover:bg-[#237272] active:scale-[0.99] active:bg-[#103537] focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#174B4E]/30'
-          >
-            <Plus className='size-4' strokeWidth={2} aria-hidden='true' />
-            إنشاء منشور
-          </button>
-        </div>
+        {extraItems.length > 0 && (
+          <div className='mt-4 flex flex-1 flex-col border-t border-ink/8 pt-4'>
+            <p className='mb-2 px-3.5 text-[12px] font-medium text-ink-muted'>أدواتك وخدماتك</p>
+            <nav className='flex flex-1 flex-col justify-between gap-1.5' aria-label='الخدمات الإضافية'>
+              {extraItems.map(item => (
+                <SidebarNavItem
+                  key={item.to}
+                  {...item}
+                  accent={item.to === '/sos' ? 'sos' : undefined}
+                />
+              ))}
+            </nav>
+          </div>
+        )}
+      </div>
+
+      {/* Pinned bottom: UserMenu */}
+      <div className='shrink-0 border-t border-ink/10 bg-surface p-3'>
+        <UserMenu user={me} items={menuItems} side='top' align='center' />
       </div>
     </aside>
   )

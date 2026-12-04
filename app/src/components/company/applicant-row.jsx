@@ -13,19 +13,19 @@ export function ApplicantRow({ app, pending, onStatus }) {
     <li className={`${cardClass} grid gap-4 p-5 sm:grid-cols-[1fr_auto] sm:items-start`}>
       <div className='grid min-w-0 gap-3'>
         <div>
-          <p className='text-[17px] font-semibold text-[#172B2C]'>{app.name}</p>
-          {app.submittedAt && <p className='text-[13px] text-[#595959]'>تقدم في <bdi className='tabular-nums'>{prettyDate(app.submittedAt)}</bdi></p>}
+          <p className='text-[17px] font-semibold text-ink'>{app.name}</p>
+          {app.submittedAt && <p className='text-[13px] text-ink-muted'>تقدم في <bdi className='tabular-nums'>{prettyDate(app.submittedAt)}</bdi></p>}
         </div>
-        {app.text && <p className='whitespace-pre-line text-[15px] leading-[1.7] text-[#172B2C]'>{app.text}</p>}
-        <div className={cn('rounded-xl px-4 py-3', app.sharedNeeds ? panelClass : 'border border-dashed border-[#172B2C]/16')}>
-          <p className='text-[13px] text-[#595959]'>احتياجات شاركها المتقدم</p>
-          <p className={cn('mt-0.5 text-[15px] leading-[1.7]', app.sharedNeeds ? 'text-[#172B2C]' : 'text-[#595959]')}>
+        {app.text && <p className='whitespace-pre-line text-[15px] leading-[1.7] text-ink'>{app.text}</p>}
+        <div className={cn('rounded-xl px-4 py-3', app.sharedNeeds ? panelClass : 'border border-dashed border-ink/16')}>
+          <p className='text-[13px] text-ink-muted'>احتياجات شاركها المتقدم</p>
+          <p className={cn('mt-0.5 text-[15px] leading-[1.7]', app.sharedNeeds ? 'text-ink' : 'text-ink-muted')}>
             {app.sharedNeeds || 'لم يشارك أي احتياجات'}
           </p>
         </div>
       </div>
       <Field className='w-auto gap-1.5'>
-        <FieldLabel htmlFor={selectId} className='text-[13px] font-normal text-[#595959]'>حالة الطلب</FieldLabel>
+        <FieldLabel htmlFor={selectId} className='text-[13px] font-normal text-ink-muted'>حالة الطلب</FieldLabel>
         <NativeSelect
           id={selectId}
           value={app.status}

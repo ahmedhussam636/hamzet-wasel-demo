@@ -21,7 +21,7 @@ export function CatalogSelect({ id, label, placeholder, value, onChange, catalog
         {list.map(o => <option key={o.key} value={o[valueKey]}>{o.name}</option>)}
       </NativeSelect>
       {loadError && !list.length && (
-        <button type='button' onClick={reload} className='inline-flex items-center gap-1 justify-self-start text-[13px] font-medium text-[#D93E39] underline underline-offset-4'>
+        <button type='button' onClick={reload} className='inline-flex items-center gap-1 justify-self-start text-[13px] font-medium text-danger underline underline-offset-4'>
           <RefreshCw className='size-3.5' aria-hidden='true' />
           تعذر تحميل القائمة، أعد المحاولة
         </button>

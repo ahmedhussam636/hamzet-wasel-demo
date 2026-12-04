@@ -14,13 +14,13 @@ import { focusRing } from './utils'
 function SuggestionItem({ org, following, pending, onToggle }) {
   return (
     <li className='flex items-start gap-3'>
-      <span aria-hidden='true' className='flex size-10 shrink-0 items-center justify-center rounded-full border border-[#172B2C]/12 bg-white text-[12px] font-semibold text-[#174B4E]'>
+      <span aria-hidden='true' className='flex size-10 shrink-0 items-center justify-center rounded-full border border-ink/12 bg-surface text-[12px] font-semibold text-brand'>
         <bdi>{org.name.slice(0, 2)}</bdi>
       </span>
       <div className='grid min-w-0 flex-1 gap-2'>
         <div>
-          <p className='text-[14px] font-semibold leading-[1.5] text-[#172B2C]'>{org.name}</p>
-          {org.sub && <p className='text-[13px] leading-[1.6] text-[#595959]'>{org.sub}</p>}
+          <p className='text-[14px] font-semibold leading-[1.5] text-ink'>{org.name}</p>
+          {org.sub && <p className='text-[13px] leading-[1.6] text-ink-muted'>{org.sub}</p>}
         </div>
         <button
           type='button'
@@ -33,8 +33,8 @@ function SuggestionItem({ org, following, pending, onToggle }) {
             'inline-flex min-h-10 w-fit items-center gap-1.5 rounded-lg border px-3.5 text-[14px] font-medium transition-colors disabled:opacity-60',
             focusRing,
             following
-              ? 'border-[#174B4E]/30 bg-[#E3EFEF] text-[#174B4E]'
-              : 'border-[#172B2C]/18 bg-white text-[#172B2C] hover:border-[#174B4E] hover:text-[#174B4E]',
+              ? 'border-brand/30 bg-mint text-brand'
+              : 'border-ink/18 bg-surface text-ink hover:border-brand hover:text-brand',
           )}
         >
           {pending
@@ -75,11 +75,11 @@ export function FollowSuggestions({ state }) {
 
   return (
     <aside className={`${panelClass} h-fit p-5 xl:sticky xl:top-22`} aria-labelledby='feed-suggestions-title'>
-      <h2 id='feed-suggestions-title' className='text-[17px] font-semibold text-[#172B2C]'>أضف إلى موجزك</h2>
-      <p className='mt-1 text-[14px] text-[#595959]'>جهات مقترحة لمتابعتها</p>
+      <h2 id='feed-suggestions-title' className='text-[17px] font-semibold text-ink'>أضف إلى موجزك</h2>
+      <p className='mt-1 text-[14px] text-ink-muted'>جهات مقترحة لمتابعتها</p>
 
       <div className='mt-5' aria-live='polite'>
-        <AsyncState state={state} rows={2} loadingLabel='جارٍ تحميل الاقتراحات' empty={<p className='text-[14px] text-[#595959]'>لا توجد جهات مقترحة حالياً</p>}>
+        <AsyncState state={state} rows={2} loadingLabel='جارٍ تحميل الاقتراحات' empty={<p className='text-[14px] text-ink-muted'>لا توجد جهات مقترحة حالياً</p>}>
           {list => (
             <ul className='grid gap-5'>
               {list.map(toOrg).filter(o => o.id).map(org => (
@@ -98,7 +98,7 @@ export function FollowSuggestions({ state }) {
 
       <Link
         to='/directory'
-        className={cn('mt-5 flex min-h-10 items-center justify-between gap-2 border-t border-[#172B2C]/10 pt-4 text-[14px] font-medium text-[#174B4E] underline-offset-4 hover:underline', focusRing)}
+        className={cn('mt-5 flex min-h-10 items-center justify-between gap-2 border-t border-ink/10 pt-4 text-[14px] font-medium text-brand underline-offset-4 hover:underline', focusRing)}
       >
         دليل الجمعيات والمؤسسات
         <ChevronLeft className='size-4' aria-hidden='true' />

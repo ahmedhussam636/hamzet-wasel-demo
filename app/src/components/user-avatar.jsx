@@ -47,7 +47,7 @@ export function useUserAvatar(userId, src) {
 export function UserAvatar({ userId, src, name, className }) {
   const url = useUserAvatar(userId, src)
   const [failed, setFailed] = useState(null)
-  const base = 'flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#E3EFEF] text-[15px] font-semibold text-[#174B4E]'
+  const base = 'flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-mint text-[15px] font-semibold text-brand'
 
   if (url && failed !== url) {
     return (

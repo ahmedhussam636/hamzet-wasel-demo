@@ -19,7 +19,7 @@ export function StepLocation({ form, set, onSkip }) {
   return (
     <div className='grid gap-4'>
       <StepHeading
-        title={<>تحديد الموقع الجغرافي {optional && <span className='text-[14px] font-normal text-[#595959]'>(اختياري)</span>}</>}
+        title={<>تحديد الموقع الجغرافي {optional && <span className='text-[14px] font-normal text-ink-muted'>(اختياري)</span>}</>}
         aside={optional && <Button type='button' variant='ghost' size='sm' onClick={onSkip}>تخطي هذه الخطوة</Button>}
       >
         {optional
@@ -47,10 +47,10 @@ export function StepLocation({ form, set, onSkip }) {
       </div>
       {areas.error && <ErrorBlock error={areas.error} onRetry={areas.reload} title='تعذر تحميل مدن المحافظة' />}
 
-      <div className='grid gap-2 rounded-xl border border-[#172B2C]/14 bg-white p-4'>
+      <div className='grid gap-2 rounded-xl border border-ink/14 bg-surface p-4'>
         <div className='flex items-center justify-between text-[14px]'>
-          <label htmlFor='v-dist' className='font-medium text-[#172B2C]'>نطاق المسافة المتاحة للتحرك</label>
-          <span className='font-semibold tabular-nums text-[#174B4E]'>{form.distanceKm} كم</span>
+          <label htmlFor='v-dist' className='font-medium text-ink'>نطاق المسافة المتاحة للتحرك</label>
+          <span className='font-semibold tabular-nums text-brand'>{form.distanceKm} كم</span>
         </div>
         <input
           id='v-dist'
@@ -60,7 +60,7 @@ export function StepLocation({ form, set, onSkip }) {
           value={form.distanceKm}
           aria-valuetext={`${form.distanceKm} كم`}
           onChange={e => set({ distanceKm: Number(e.target.value) })}
-          className='w-full accent-[#174B4E]'
+          className='w-full accent-brand'
         />
       </div>
 

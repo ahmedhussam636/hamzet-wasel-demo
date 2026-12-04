@@ -1,10 +1,10 @@
 // Shared helpers for the settings screens
 import { pick } from '@/lib/api/normalize'
 
-export const legendClass = 'text-[15px] font-semibold text-[#172B2C]'
-export const hintClass = 'mt-1 text-[14px] leading-[1.6] text-[#595959]'
-export const labelClass = 'text-[15px] font-medium text-[#172B2C]'
-export const dangerOutline = 'border-[#D93E39]/40 text-[#D93E39] hover:border-[#D93E39] hover:bg-[#D93E39]/8'
+export const legendClass = 'text-[15px] font-semibold text-ink'
+export const hintClass = 'mt-1 text-[14px] leading-[1.6] text-ink-muted'
+export const labelClass = 'text-[15px] font-medium text-ink'
+export const dangerOutline = 'border-danger/40 text-danger hover:border-danger hover:bg-danger/8'
 
 export const toggle = (list, v) => (list.includes(v) ? list.filter(x => x !== v) : [...list, v])
 

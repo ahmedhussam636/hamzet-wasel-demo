@@ -18,7 +18,7 @@ function FieldLabel({ className, ...props }) {
     <FieldPrimitive.Label
       data-slot='field-label'
       className={cn(
-        'inline-flex items-center gap-1.5 text-[14px] font-medium leading-snug text-[#172B2C]',
+        'inline-flex items-center gap-1.5 text-[14px] font-medium leading-snug text-ink',
         'data-[disabled]:opacity-55',
         className,
       )}
@@ -41,7 +41,7 @@ function FieldDescription({ className, ...props }) {
   return (
     <FieldPrimitive.Description
       data-slot='field-description'
-      className={cn('text-[13px] leading-[1.55] text-[#595959]', className)}
+      className={cn('text-[13px] leading-[1.55] text-ink-muted', className)}
       {...props}
     />
   )
@@ -52,7 +52,7 @@ function FieldError({ className, ...props }) {
     <FieldPrimitive.Error
       data-slot='field-error'
       role='alert'
-      className={cn('text-[13px] font-medium leading-[1.55] text-[#D93E39]', className)}
+      className={cn('text-[13px] font-medium leading-[1.55] text-danger', className)}
       {...props}
     />
   )
@@ -60,7 +60,7 @@ function FieldError({ className, ...props }) {
 
 // Small "(اختياري)" marker next to a label
 function FieldOptional({ className, children = 'اختياري', ...props }) {
-  return <span className={cn('text-[12px] font-normal text-[#595959]', className)} {...props}>{children}</span>
+  return <span className={cn('text-[12px] font-normal text-ink-muted', className)} {...props}>{children}</span>
 }
 
 const FieldControl = FieldPrimitive.Control

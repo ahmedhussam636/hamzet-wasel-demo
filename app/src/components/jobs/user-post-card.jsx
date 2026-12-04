@@ -133,7 +133,7 @@ export function UserPostCard({ post, onHidePost, onBlockAuthor }) {
         videoUrl={post.videoUrl || undefined}
         transcript={post.videoUrl ? (post.transcript || 'لم يُرفق نص تفريغ لهذا الفيديو') : undefined}
         footer={
-          <div className='border-t border-[#172B2C]/10 pt-2'>
+          <div className='border-t border-ink/10 pt-2'>
             <Activity
               likes={like.count}
               comments={comments.count}

@@ -126,7 +126,7 @@ export default function VolunteerOnboarding({ onBackToRole }) {
       {error && <Alert tone='error' className='mt-4'>{error}</Alert>}
 
       {/* Step 4 has its own central call to action */}
-      <div className='mt-8 flex items-center justify-between border-t border-[#172B2C]/12 pt-5'>
+      <div className='mt-8 flex items-center justify-between border-t border-ink/12 pt-5'>
         {!confirming
           ? <Button type='button' variant='outline' disabled={busy} onClick={back}><ChevronRight className='size-4' aria-hidden='true' />السابق</Button>
           : <span />}

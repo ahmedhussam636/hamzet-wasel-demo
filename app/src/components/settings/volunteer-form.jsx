@@ -55,14 +55,14 @@ export function VolunteerForm({ lookups, profile, location, onSaved }) {
 
   return (
     <form onSubmit={save} className='grid gap-8'>
-      <div className='rounded-xl border border-[#172B2C]/12 p-4'>
+      <div className='rounded-xl border border-ink/12 p-4'>
         <Toggle
           id='vol-field-toggle'
           checked={fieldEnabled}
           onChange={v => { setFieldEnabled(v); setError('') }}
           label='المساعدة الميدانية بالإضافة إلى المساعدة عن بُعد'
         />
-        <p className='mt-2 text-[14px] leading-[1.6] text-[#595959]'>
+        <p className='mt-2 text-[14px] leading-[1.6] text-ink-muted'>
           {fieldEnabled
             ? 'تصلك طلبات المساعدة الميدانية القريبة من موقعك، بالإضافة إلى طلبات المساعدة عن بُعد.'
             : 'حسابك مضبوط حالياً على المساعدة عن بُعد فقط. فعّل هذا الخيار في أي وقت لإضافة موقعك.'}

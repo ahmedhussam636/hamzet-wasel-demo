@@ -55,7 +55,7 @@ export default function Messages() {
         {conversationId && (
           <Link
             to='/messages'
-            className='inline-flex min-h-10 items-center gap-2 rounded-lg border border-[#172B2C]/16 bg-white px-3.5 text-[14px] font-medium text-[#172B2C] hover:bg-[#FAF6F2]'
+            className='inline-flex min-h-10 items-center gap-2 rounded-lg border border-ink/16 bg-surface px-3.5 text-[14px] font-medium text-ink hover:bg-sand'
           >
             <ArrowRight className='size-4' aria-hidden='true' />
             كل المحادثات

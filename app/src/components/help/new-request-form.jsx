@@ -71,7 +71,7 @@ export function NewRequestForm({ onCreated }) {
 
   return (
     <form onSubmit={submit} noValidate className={`${cardClass} grid gap-5 p-5 sm:p-6 lg:sticky lg:top-22`} aria-labelledby='new-req-title'>
-      <h2 id='new-req-title' className='text-[20px] font-semibold leading-[1.4] text-[#172B2C]'>طلب مساعدة جديد</h2>
+      <h2 id='new-req-title' className='text-[20px] font-semibold leading-[1.4] text-ink'>طلب مساعدة جديد</h2>
 
       <Field invalid={!!errors.category}>
         <FieldLabel htmlFor='req-category'>نوع المساعدة</FieldLabel>
@@ -93,7 +93,7 @@ export function NewRequestForm({ onCreated }) {
       )}
 
       <fieldset className='grid gap-2'>
-        <legend className='mb-2 text-[14px] font-medium text-[#172B2C]'>طريقة المساعدة</legend>
+        <legend className='mb-2 text-[14px] font-medium text-ink'>طريقة المساعدة</legend>
         <div className='grid grid-cols-2 gap-2'>
           {Object.entries(HELP_MODES).map(([k, v]) => <Chip key={k} pressed={form.helpMode === k} onClick={() => set({ helpMode: k })}>{v}</Chip>)}
         </div>
@@ -145,8 +145,8 @@ export function NewRequestForm({ onCreated }) {
         label='طلب عاجل'
       />
 
-      <p className='flex items-start gap-2 text-[14px] leading-[1.6] text-[#595959]'>
-        <Lock className='mt-1 size-4 shrink-0 text-[#C8401A]' aria-hidden='true' />
+      <p className='flex items-start gap-2 text-[14px] leading-[1.6] text-ink-muted'>
+        <Lock className='mt-1 size-4 shrink-0 text-clay' aria-hidden='true' />
         لا يظهر للمتطوعين رقم هاتفك أو عنوانك الدقيق، بل المنطقة التقريبية فقط
       </p>
       {errors.form && <Alert tone='error'>{errors.form}</Alert>}

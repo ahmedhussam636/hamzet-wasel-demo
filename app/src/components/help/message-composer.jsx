@@ -16,7 +16,7 @@ export function MessageComposer({ sending, onSend }) {
   }
 
   return (
-    <div className='border-t border-[#172B2C]/10 p-4 sm:px-6'>
+    <div className='border-t border-ink/10 p-4 sm:px-6'>
       <form className='flex gap-2' onSubmit={submit}>
         <Input
           aria-label='اكتب رسالتك'
@@ -32,8 +32,8 @@ export function MessageComposer({ sending, onSend }) {
           {sending ? 'جارٍ الإرسال…' : 'إرسال'}
         </Button>
       </form>
-      <p className='mt-2.5 flex items-start gap-2 text-[13px] leading-[1.6] text-[#595959]'>
-        <Lock className='mt-0.5 size-3.5 shrink-0 text-[#C8401A]' aria-hidden='true' />
+      <p className='mt-2.5 flex items-start gap-2 text-[13px] leading-[1.6] text-ink-muted'>
+        <Lock className='mt-0.5 size-3.5 shrink-0 text-clay' aria-hidden='true' />
         لا تشارك رقم هاتفك أو عنوانك الدقيق في المحادثة
       </p>
     </div>

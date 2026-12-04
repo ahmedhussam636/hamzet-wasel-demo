@@ -10,19 +10,19 @@ export function ShopCard({ shop, onOpen }) {
     <li className={cn(cardClass, 'flex flex-col justify-between gap-4 p-5')}>
       <div className='grid gap-2'>
         <div className='flex items-center gap-3'>
-          <span className='flex size-11 shrink-0 items-center justify-center rounded-xl bg-[#E3EFEF] text-[#174B4E]'>
+          <span className='flex size-11 shrink-0 items-center justify-center rounded-xl bg-mint text-brand'>
             <Store className='size-5' aria-hidden='true' />
           </span>
           <div className='min-w-0'>
-            <h2 className='truncate text-[17px] font-semibold text-[#172B2C]'>{name}</h2>
-            {location && <p className='truncate text-[13px] text-[#595959]'>{location}</p>}
+            <h2 className='truncate text-[17px] font-semibold text-ink'>{name}</h2>
+            {location && <p className='truncate text-[13px] text-ink-muted'>{location}</p>}
           </div>
         </div>
-        {description && <p className='line-clamp-2 text-[14px] leading-[1.6] text-[#595959]'>{description}</p>}
+        {description && <p className='line-clamp-2 text-[14px] leading-[1.6] text-ink-muted'>{description}</p>}
       </div>
-      <div className='flex items-center justify-between gap-2 border-t border-[#172B2C]/10 pt-3'>
+      <div className='flex items-center justify-between gap-2 border-t border-ink/10 pt-3'>
         {productsCount != null ? (
-          <span className='inline-flex items-center gap-1.5 text-[13px] text-[#595959]'>
+          <span className='inline-flex items-center gap-1.5 text-[13px] text-ink-muted'>
             <Package className='size-4' aria-hidden='true' />
             {productsCount} منتج
           </span>

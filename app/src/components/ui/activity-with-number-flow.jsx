@@ -29,7 +29,7 @@ export default function Activity({
   return (
     <div
       className={clsx(
-        'flex w-full select-none items-center justify-between gap-2 text-[13px] text-[#595959] sm:text-[14px]',
+        'flex w-full select-none items-center justify-between gap-2 text-[13px] text-ink-muted sm:text-[14px]',
         className,
       )}
     >
@@ -44,11 +44,11 @@ export default function Activity({
             title='إعجاب'
             onClick={onLike}
             className={clsx(
-              'group inline-flex min-h-9 items-center gap-1.5 rounded-lg transition-colors hover:text-[#E14A22] focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#174B4E]/25',
-              liked && 'font-medium text-[#E14A22]',
+              'group inline-flex min-h-9 items-center gap-1.5 rounded-lg transition-colors hover:text-copper focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand/25',
+              liked && 'font-medium text-copper',
             )}
           >
-            <span className='relative flex items-center justify-center before:absolute before:-inset-2 before:rounded-full before:transition-colors before:group-hover:bg-[#E14A22]/10'>
+            <span className='relative flex items-center justify-center before:absolute before:-inset-2 before:rounded-full before:transition-colors before:group-hover:bg-copper/10'>
               <Heart
                 absoluteStrokeWidth
                 className={clsx(
@@ -72,11 +72,11 @@ export default function Activity({
             title='تعليق'
             onClick={onComment}
             className={clsx(
-              'group inline-flex min-h-9 items-center gap-1.5 rounded-lg transition-colors hover:text-[#174B4E] focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#174B4E]/25',
-              commentsOpen && 'font-medium text-[#174B4E]',
+              'group inline-flex min-h-9 items-center gap-1.5 rounded-lg transition-colors hover:text-brand focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand/25',
+              commentsOpen && 'font-medium text-brand',
             )}
           >
-            <span className='relative flex items-center justify-center before:absolute before:-inset-2 before:rounded-full before:transition-colors before:group-hover:bg-[#174B4E]/10'>
+            <span className='relative flex items-center justify-center before:absolute before:-inset-2 before:rounded-full before:transition-colors before:group-hover:bg-brand/10'>
               <MessageCircle
                 absoluteStrokeWidth
                 className='size-[18px] transition-transform duration-200 group-active:scale-85'
@@ -97,7 +97,7 @@ export default function Activity({
             title='إعادة نشر'
             onClick={onRepost}
             className={clsx(
-              'group inline-flex min-h-9 items-center gap-1.5 rounded-lg transition-colors hover:text-emerald-600 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#174B4E]/25',
+              'group inline-flex min-h-9 items-center gap-1.5 rounded-lg transition-colors hover:text-emerald-600 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand/25',
               reposted && 'font-medium text-emerald-600',
             )}
           >
@@ -120,9 +120,9 @@ export default function Activity({
             aria-label='مشاركة'
             title='مشاركة'
             onClick={onShare}
-            className='group inline-flex size-9 items-center justify-center rounded-lg transition-colors hover:text-[#174B4E] focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#174B4E]/25'
+            className='group inline-flex size-9 items-center justify-center rounded-lg transition-colors hover:text-brand focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand/25'
           >
-            <span className='relative flex items-center justify-center before:absolute before:-inset-2 before:rounded-full before:transition-colors before:group-hover:bg-[#174B4E]/10'>
+            <span className='relative flex items-center justify-center before:absolute before:-inset-2 before:rounded-full before:transition-colors before:group-hover:bg-brand/10'>
               <Share2
                 absoluteStrokeWidth
                 className='size-[18px] transition-transform duration-200 group-active:scale-85'
@@ -134,7 +134,7 @@ export default function Activity({
 
         {/* Optional Views */}
         {views != null && (
-          <span className='inline-flex items-center gap-1.5 text-[#595959]'>
+          <span className='inline-flex items-center gap-1.5 text-ink-muted'>
             <ChartNoAxesColumn absoluteStrokeWidth className='size-[18px]' aria-hidden='true' />
             <NumberFlow willChange continuous value={Number(views) || 0} format={format} />
           </span>
@@ -151,11 +151,11 @@ export default function Activity({
           title={bookmarked ? 'إزالة من المحفوظات' : 'حفظ المنشور'}
           onClick={onBookmark}
           className={clsx(
-            'group inline-flex size-9 shrink-0 items-center justify-center rounded-lg transition-colors hover:text-[#D97706] focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#174B4E]/25',
-            bookmarked && 'text-[#D97706]',
+            'group inline-flex size-9 shrink-0 items-center justify-center rounded-lg transition-colors hover:text-amber focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand/25',
+            bookmarked && 'text-amber',
           )}
         >
-          <span className='relative flex items-center justify-center before:absolute before:-inset-2 before:rounded-full before:transition-colors before:group-hover:bg-[#D97706]/10'>
+          <span className='relative flex items-center justify-center before:absolute before:-inset-2 before:rounded-full before:transition-colors before:group-hover:bg-amber/10'>
             <Bookmark
               absoluteStrokeWidth
               className={clsx(

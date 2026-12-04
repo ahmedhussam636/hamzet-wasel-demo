@@ -13,10 +13,10 @@ export function AssociationListing({ state, org, approved }) {
   return (
     <section aria-labelledby='listing-h' className='grid gap-4'>
       <div>
-        <h2 id='listing-h' className='text-[20px] font-semibold text-[#172B2C]'>
-          ما تعرضه في الدليل {state.data !== undefined && <span className='font-normal tabular-nums text-[#595959]'>({count})</span>}
+        <h2 id='listing-h' className='text-[20px] font-semibold text-ink'>
+          ما تعرضه في الدليل {state.data !== undefined && <span className='font-normal tabular-nums text-ink-muted'>({count})</span>}
         </h2>
-        <p className='mt-1 text-[14px] text-[#595959]'>هكذا يرى الباحثون خدماتك وبرامجك وفعالياتك</p>
+        <p className='mt-1 text-[14px] text-ink-muted'>هكذا يرى الباحثون خدماتك وبرامجك وفعالياتك</p>
       </div>
       <AsyncState
         state={state}
@@ -28,13 +28,13 @@ export function AssociationListing({ state, org, approved }) {
         {data => (
           <div className={`${cardClass} overflow-hidden`}>
             <OrgHeader id='listing-org' org={org} approved={approved} as='h3' />
-            <ul className='divide-y divide-[#172B2C]/10'>
+            <ul className='divide-y divide-ink/10'>
               {listOf(data).map(normItem).map(it => (
                 <li key={it.id} className='grid gap-1.5 p-5 sm:px-6'>
                   <ItemSummary
                     item={it}
                     extra={STATUS_LABELS[String(it.status).toLowerCase()] && (
-                      <span className='text-[13px] text-[#C8401A]'>{STATUS_LABELS[String(it.status).toLowerCase()]}</span>
+                      <span className='text-[13px] text-clay'>{STATUS_LABELS[String(it.status).toLowerCase()]}</span>
                     )}
                   />
                 </li>

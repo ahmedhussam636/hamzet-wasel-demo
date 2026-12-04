@@ -1,5 +1,6 @@
 import { Outlet, useLocation } from 'react-router-dom'
 import { AccountRail } from '@/components/shell/account-rail'
+import { ContextRail } from '@/components/shell/context-rail'
 import { MobileTabBar } from '@/components/shell/mobile-tab-bar'
 import { NAV } from '@/components/shell/nav-config'
 import { TopBar } from '@/components/shell/top-bar'
@@ -13,15 +14,23 @@ export default function AppShell() {
   const items = NAV[me.role] || []
 
   return (
-    <div className='min-h-screen bg-white'>
-      {/* Mobile / tablet header only; desktop uses the RTL sidebar */}
-      <TopBar items={items} unread={unread} />
+    <div className='min-h-screen bg-sand text-ink'>
+      {/* Fixed 250px start sidebar on desktop */}
+      <AccountRail me={me} items={items} unread={unread} />
 
-      <div className='mx-auto grid max-w-[1320px] gap-6 px-4 py-5 pb-24 sm:px-6 lg:grid-cols-[264px_minmax(0,1fr)] lg:py-6'>
-        <AccountRail me={me} items={items} unread={unread} />
-        <main className='min-w-0'>
-          <Outlet />
-        </main>
+      {/* Workspace beside the fixed sidebar */}
+      <div className='flex min-h-screen flex-col lg:ps-[250px]'>
+        {/* Sticky top bar above the main content area */}
+        <TopBar unread={unread} />
+
+        {/* Central feed (650–700px) + 316px opposite rail */}
+        <div className='mx-auto grid w-full max-w-[1080px] flex-1 gap-7 px-4 py-6 pb-24 sm:px-6 xl:grid-cols-[minmax(0,690px)_316px] xl:justify-center'>
+          <main className='min-w-0'>
+            <Outlet />
+          </main>
+
+          <ContextRail me={me} />
+        </div>
       </div>
 
       <MobileTabBar items={items} />

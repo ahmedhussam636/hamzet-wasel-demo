@@ -3,9 +3,9 @@ import { Alert } from '@/components/kit'
 import { useToast } from '@/components/toast'
 import { Button } from '@/components/ui/button'
 import { Field, FieldLabel } from '@/components/ui/field'
-import { Input } from '@/components/ui/input'
 import { NativeSelect } from '@/components/ui/native-select'
 import { Textarea } from '@/components/ui/textarea'
+import { TextField } from '@/components/ui/text-field'
 import { organization as organizationApi } from '@/lib/api/endpoints'
 import { errorMessage } from '@/lib/api/client'
 import { pick } from '@/lib/api/normalize'
@@ -16,15 +16,6 @@ import { OrganizationMedia } from './organization-media'
 
 const STATUS = { approved: 'معتمدة من الإدارة', pending: 'قيد مراجعة الإدارة', rejected: 'رفضت الإدارة الطلب' }
 const text = (org, key) => pick(org, key) ?? ''
-
-function TextField({ id, label, className, inputClassName, ...props }) {
-  return (
-    <Field className={className}>
-      <FieldLabel htmlFor={id} className={labelClass}>{label}</FieldLabel>
-      <Input id={id} className={inputClassName} {...props} />
-    </Field>
-  )
-}
 
 // org = GET /me/organization. PUT replaces the record, so every field is sent back.
 export function OrganizationForm({ org, isCompany, cities, onChange }) {
@@ -60,7 +51,7 @@ export function OrganizationForm({ org, isCompany, cities, onChange }) {
 
   return (
     <form onSubmit={save} className='grid gap-6'>
-      <p className={cn('text-[14px]', pick(org, 'approvalStatus') === 'approved' ? 'text-[#174B4E]' : 'text-[#C8401A]')}>حالة الحساب: {status}</p>
+      <p className={cn('text-[14px]', pick(org, 'approvalStatus') === 'approved' ? 'text-brand' : 'text-clay')}>حالة الحساب: {status}</p>
 
       <OrganizationMedia org={org} onUploaded={onChange} onError={setError} />
 

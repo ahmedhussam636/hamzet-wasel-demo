@@ -13,7 +13,7 @@ export function OrgGroupCard({ group, isPending, onInquire }) {
   return (
     <article aria-labelledby={headingId} className={`${cardClass} overflow-hidden`}>
       <OrgHeader id={headingId} org={group} />
-      <ul className='divide-y divide-[#172B2C]/10'>
+      <ul className='divide-y divide-ink/10'>
         {group.items.map(it => {
           const isOpen = openItem === it.id
           return (

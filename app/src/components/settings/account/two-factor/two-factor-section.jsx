@@ -42,8 +42,8 @@ export function TwoFactorSection() {
           return (
             <div className='grid gap-5'>
               <div className='flex items-center gap-2 text-[15px]'>
-                <ShieldCheck className={cn('size-5', enabled ? 'text-[#174B4E]' : 'text-[#595959]')} aria-hidden='true' />
-                <span className='font-medium text-[#172B2C]'>الحالة: {enabled ? 'مفعّلة' : 'غير مفعّلة'}</span>
+                <ShieldCheck className={cn('size-5', enabled ? 'text-brand' : 'text-ink-muted')} aria-hidden='true' />
+                <span className='font-medium text-ink'>الحالة: {enabled ? 'مفعّلة' : 'غير مفعّلة'}</span>
               </div>
               {enabled
                 ? <TwoFactorManage codesLeft={pick(data, 'recoveryCodesLeft')} onDisabled={onDisabled} onCodes={onCodes} onError={setError} />

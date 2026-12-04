@@ -12,10 +12,10 @@ export function VolunteerReviewsSection({ state, query, pendingOf, onDecide }) {
         {list => {
           const visible = list.filter(v => matches(query, v.volunteerName, v.email))
           if (visible.length === 0) {
-            return <p className='text-[15px] text-[#595959]'>{query ? 'لا يوجد متطوعون يطابقون البحث' : 'لا يوجد متطوعون ينتظرون التوثيق، وستظهر الطلبات الجديدة هنا'}</p>
+            return <p className='text-[15px] text-ink-muted'>{query ? 'لا يوجد متطوعون يطابقون البحث' : 'لا يوجد متطوعون ينتظرون التوثيق، وستظهر الطلبات الجديدة هنا'}</p>
           }
           return (
-            <ul className={`${cardClass} divide-y divide-[#172B2C]/10`}>
+            <ul className={`${cardClass} divide-y divide-ink/10`}>
               {visible.map(v => <VolunteerReviewRow key={v.reviewId} review={v} pending={pendingOf(v.reviewId)} onDecide={onDecide} />)}
             </ul>
           )

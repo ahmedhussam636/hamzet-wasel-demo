@@ -63,7 +63,7 @@ export function GoogleSignInButton({ disabled, onBusy, onError, onResponse }) {
       type='button'
       disabled={disabled}
       onClick={click}
-      className='flex h-12 w-full items-center justify-center gap-2.5 rounded-lg border border-[#172B2C]/20 bg-white text-[15px] font-medium text-[#172B2C] transition-colors hover:border-[#172B2C]/35 hover:bg-[#FAF6F2] focus-visible:ring-3 focus-visible:ring-[#174B4E]/25'
+      className='flex h-12 w-full items-center justify-center gap-2.5 rounded-lg border border-ink/20 bg-surface text-[15px] font-medium text-ink transition-colors hover:border-ink/35 hover:bg-sand focus-visible:ring-3 focus-visible:ring-brand/25'
     >
       <GoogleIcon className='size-[18px]' aria-hidden='true' />
       المتابعة باستخدام Google

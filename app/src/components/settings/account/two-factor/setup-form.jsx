@@ -45,13 +45,13 @@ export function TwoFactorSetup({ onEnabled, onError }) {
   const key = pick(setup, 'sharedKey', 'manualEntryKey', 'secret')
   const qr = qrImage(pick(setup, 'qrCodeImage', 'qrCode', 'authenticatorUri'))
   return (
-    <div className='grid gap-4 rounded-xl border border-[#172B2C]/12 bg-[#FAF6F2] p-4'>
-      <p className='text-[14px] leading-[1.7] text-[#172B2C]'>
+    <div className='grid gap-4 rounded-xl border border-ink/12 bg-sand p-4'>
+      <p className='text-[14px] leading-[1.7] text-ink'>
         أضف المفتاح التالي في تطبيق المصادقة (مثل Google Authenticator أو Authy)، ثم أدخل الرمز المكون من 6 أرقام للتفعيل:
       </p>
-      {qr && <img src={qr} alt='رمز QR لإضافة الحساب إلى تطبيق المصادقة' className='size-40 rounded-lg border border-[#172B2C]/12 bg-white p-2' />}
+      {qr && <img src={qr} alt='رمز QR لإضافة الحساب إلى تطبيق المصادقة' className='size-40 rounded-lg border border-ink/12 bg-surface p-2' />}
       {key && (
-        <code dir='ltr' className='block break-all rounded-lg border border-[#172B2C]/15 bg-white px-3 py-2 text-center text-[15px] font-semibold tracking-wider text-[#174B4E]'>
+        <code dir='ltr' className='block break-all rounded-lg border border-ink/15 bg-surface px-3 py-2 text-center text-[15px] font-semibold tracking-wider text-brand'>
           {key}
         </code>
       )}

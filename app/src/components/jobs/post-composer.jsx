@@ -1,11 +1,11 @@
 import { useRef, useState } from 'react'
 import { FileText, Image, Video } from 'lucide-react'
-import { cardClass } from '@/components/kit'
 import { useToast } from '@/components/toast'
 import { Button } from '@/components/ui/button'
 import { Field, FieldDescription, FieldLabel } from '@/components/ui/field'
+import { FileDropzone } from '@/components/ui/file-dropzone'
 import { Input } from '@/components/ui/input'
-import { Textarea } from '@/components/ui/textarea'
+import { PostBodyInput, useMentionSources } from '@/components/ui/post-body-input'
 import { feed as feedApi, social as socialApi } from '@/lib/api/endpoints'
 import { errorMessage } from '@/lib/api/client'
 import { pick } from '@/lib/api/normalize'
@@ -19,11 +19,10 @@ const POST_KINDS = [
   { id: 'video', label: 'فيديو', icon: Video },
 ]
 
-const fileLabelClass = 'inline-flex min-h-10 w-fit cursor-pointer items-center gap-2 rounded-lg border border-[#172B2C]/16 px-3 text-[13px] font-medium hover:bg-[#FAF6F2]'
-
 // "Start a post" box: text, photo (with required alt text) or video (with required transcript).
 // The post is created with POST /posts, then the file goes to /social/posts/{id}/media or /video.
-export function PostComposer({ authorName, onPosted, onOptimisticStart, onOptimisticFinish }) {
+export function PostComposer({ authorName, onPosted, onOptimisticStart, onOptimisticFinish, contextPosts }) {
+  const mentionSources = useMentionSources(contextPosts)
   const { toast } = useToast()
   const { me } = useStore()
   const [kind, setKind] = useState('text')
@@ -115,28 +114,33 @@ export function PostComposer({ authorName, onPosted, onOptimisticStart, onOptimi
   }
 
   return (
-    <form onSubmit={submit} className={`${cardClass} grid gap-4 p-4 sm:p-5`} aria-busy={posting || undefined}>
+    <form onSubmit={submit} className='grid gap-4 rounded-[14px] border border-ink/12 bg-surface p-4 shadow-[0_1px_3px_rgba(23,43,44,0.04)] sm:p-5' aria-busy={posting || undefined}>
       <div className='flex items-start gap-3'>
         <UserAvatar userId={me?.user_id} name={authorName} />
-        <Textarea
+        <PostBodyInput
           id='post-composer-input'
-          rows={2}
+          minRows={2}
           aria-label='نص المنشور'
-          placeholder='اكتب منشوراً يراه متابعوك'
+          placeholder='شارك فكرة مع دوائرك… اكتب @ لذكر شخص أو # لوسم'
           value={body}
-          maxLength={5000}
-          onChange={e => setBody(e.target.value)}
-          className='min-h-12'
+          onChange={next => setBody(next.slice(0, 5000))}
+          people={mentionSources.people}
+          channels={mentionSources.channels}
+          className='min-w-0 flex-1'
         />
       </div>
 
       {kind === 'photo' && (
-        <div className='grid gap-2 sm:ps-[52px]'>
-          <label className={fileLabelClass}>
-            <Image className='size-4 text-[#174B4E]' aria-hidden='true' />
-            {file ? file.name : 'اختر صورة (JPG / PNG / WebP)'}
-            <Input nativeInput type='file' accept={IMAGE_TYPES.join(',')} className='sr-only' onChange={e => setFile(e.target.files?.[0] || null)} />
-          </label>
+        <div className='grid gap-3 sm:ps-[52px]'>
+          <FileDropzone
+            file={file}
+            onFile={setFile}
+            onClear={() => setFile(null)}
+            accept={IMAGE_TYPES.join(',')}
+            label='اسحب الصورة هنا أو اضغط لاختيار صورة'
+            hint='JPG أو PNG أو WebP أو GIF'
+            disabled={posting}
+          />
           <Field>
             <FieldLabel htmlFor='post-alt'>وصف نصي للصورة</FieldLabel>
             <Input
@@ -152,12 +156,16 @@ export function PostComposer({ authorName, onPosted, onOptimisticStart, onOptimi
       )}
 
       {kind === 'video' && (
-        <div className='grid gap-2 sm:ps-[52px]'>
-          <label className={fileLabelClass}>
-            <Video className='size-4 text-[#174B4E]' aria-hidden='true' />
-            {file ? file.name : 'اختر فيديو (MP4 / WebM)'}
-            <Input nativeInput type='file' accept={VIDEO_TYPES.join(',')} className='sr-only' onChange={e => setFile(e.target.files?.[0] || null)} />
-          </label>
+        <div className='grid gap-3 sm:ps-[52px]'>
+          <FileDropzone
+            file={file}
+            onFile={setFile}
+            onClear={() => setFile(null)}
+            accept={VIDEO_TYPES.join(',')}
+            label='اسحب الفيديو هنا أو اضغط لاختيار فيديو'
+            hint='MP4 أو WebM'
+            disabled={posting}
+          />
           <Field>
             <FieldLabel htmlFor='post-transcript'>نص الترجمة أو التفريغ للفيديو</FieldLabel>
             <Input
@@ -172,7 +180,7 @@ export function PostComposer({ authorName, onPosted, onOptimisticStart, onOptimi
         </div>
       )}
 
-      <div className='flex flex-wrap items-center justify-between gap-3 border-t border-[#172B2C]/10 pt-4'>
+      <div className='flex flex-wrap items-center justify-between gap-3 border-t border-ink/10 pt-4'>
         <div className='flex flex-wrap items-center gap-1' role='group' aria-label='نوع المنشور'>
           {POST_KINDS.map(t => {
             const Icon = t.icon

@@ -24,7 +24,7 @@ export function MessageComposer({ conversationId, onSent }) {
   }
 
   return (
-    <form onSubmit={submit} className='border-t border-[#172B2C]/10 pt-4'>
+    <form onSubmit={submit} className='border-t border-ink/10 pt-4'>
       <InputGroup>
         <InputGroupInput
           value={text}

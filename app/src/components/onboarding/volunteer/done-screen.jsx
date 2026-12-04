@@ -13,12 +13,12 @@ export function DoneScreen({ form, result, onGo }) {
   const waiting = uploads.pending.length > 0
   return (
     <div className='enter grid justify-items-center gap-4 py-6 text-center'>
-      <div className='flex size-14 items-center justify-center rounded-full bg-[#E3EFEF] text-[#174B4E]' aria-hidden='true'>
+      <div className='flex size-14 items-center justify-center rounded-full bg-mint text-brand' aria-hidden='true'>
         <CheckCircle2 className='size-8' strokeWidth={1.75} />
       </div>
       <div>
         <h1 className={stepTitle}>تم إنشاء حسابك</h1>
-        <p className='mt-2 max-w-md text-[16px] leading-[1.7] text-[#595959]'>
+        <p className='mt-2 max-w-md text-[16px] leading-[1.7] text-ink-muted'>
           أهلاً بك يا {form.fullName.trim()}، الموعد المفضل للمقابلة يوم <strong>{dayName(form.interviewDay)}</strong> الساعة <strong>{timeLabel(form.interviewTime)}</strong>.
         </p>
       </div>
@@ -26,7 +26,7 @@ export function DoneScreen({ form, result, onGo }) {
         حسابك الآن <strong>قيد المراجعة</strong> من قِبل فريق الإدارة حتى إتمام المقابلة الشخصية.
       </Alert>
       <PendingUploads uploads={uploads} email={form.email.trim()} />
-      {waiting && <p className='text-[13px] text-[#595959]'>لا تغلق هذه الصفحة قبل إرسال الصور، فهي محفوظة هنا فقط.</p>}
+      {waiting && <p className='text-[13px] text-ink-muted'>لا تغلق هذه الصفحة قبل إرسال الصور، فهي محفوظة هنا فقط.</p>}
       <div className='mt-4 flex flex-wrap justify-center gap-3'>
         <Button type='button' size='lg' variant={waiting ? 'outline' : 'default'} onClick={() => onGo('/volunteer')}>
           الانتقال إلى لوحة المتطوع

@@ -7,7 +7,7 @@ export function PhraseButton({ text, active, onPick, className }) {
   return (
     <button type='button' aria-pressed={active} onClick={() => onPick(text)} className={cn(phraseButtonClass(active), className)}>
       <span className='min-w-0 break-words'>{text}</span>
-      <Volume2 className='size-4 shrink-0 text-[#174B4E]' aria-hidden='true' />
+      <Volume2 className='size-4 shrink-0 text-brand' aria-hidden='true' />
     </button>
   )
 }

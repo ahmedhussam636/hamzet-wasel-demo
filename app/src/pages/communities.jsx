@@ -87,7 +87,7 @@ export default function Communities() {
         />
       )}
 
-      <div className='grid items-start gap-6 lg:grid-cols-[260px_minmax(0,1fr)]'>
+      <div className='grid min-w-0 gap-5'>
         <CommunitySidebar
           communities={communities}
           selectedId={selectedId}
@@ -98,13 +98,14 @@ export default function Communities() {
           isPending={isPending}
         />
 
-        <section className='grid gap-5' aria-label='المنشورات'>
+        <section className='grid min-w-0 gap-5' aria-label='المنشورات'>
           {canPost && (
             <PostComposer
               communities={communities.data || []}
               defaultCommunityId={selectedId}
               ensureJoined={ensureJoined}
               onPosted={posts.reload}
+              contextPosts={posts.data || []}
             />
           )}
 

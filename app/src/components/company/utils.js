@@ -2,7 +2,7 @@
 // the snake_case body of POST /company/jobs and PATCH /company/jobs/{jobId}.
 import { pick } from '@/lib/api/normalize'
 
-export const labelClass = 'text-[14px] font-medium text-[#172B2C]'
+export const labelClass = 'text-[14px] font-medium text-ink'
 
 // Statuses a company may set (PATCH /company/applications/{id}/status); "submitted" is only the initial one
 export const SETTABLE_STATUSES = ['under_review', 'interview', 'accepted', 'rejected']

@@ -20,12 +20,12 @@ export function ContactsSection({ state }) {
   return (
     <section className={cn(cardClass, 'grid gap-5 p-5 sm:p-6')} aria-labelledby='sos-contacts-title'>
       <div className='flex items-center gap-3'>
-        <span className='flex size-11 items-center justify-center rounded-xl bg-[#E3EFEF] text-[#174B4E]'>
+        <span className='flex size-11 items-center justify-center rounded-xl bg-mint text-brand'>
           <Phone className='size-5' aria-hidden='true' />
         </span>
         <div>
-          <h2 id='sos-contacts-title' className='text-[20px] font-semibold text-[#172B2C]'>جهات اتصال الطوارئ</h2>
-          <p className='text-[14px] text-[#595959]'>الأشخاص الذين يصلهم نداء الاستغاثة</p>
+          <h2 id='sos-contacts-title' className='text-[20px] font-semibold text-ink'>جهات اتصال الطوارئ</h2>
+          <p className='text-[14px] text-ink-muted'>الأشخاص الذين يصلهم نداء الاستغاثة</p>
         </div>
       </div>
 

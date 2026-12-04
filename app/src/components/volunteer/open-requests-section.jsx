@@ -11,7 +11,7 @@ export function OpenRequestsSection({ state, matchOnly, onMatchOnlyChange, isOff
       <div className='flex flex-wrap items-end justify-between gap-3'>
         <div>
           <h2 id='open-title' className={sectionHeading}>{matchOnly ? 'طلبات تناسب مهاراتك' : 'كل الطلبات المفتوحة'}</h2>
-          <p className='mt-1 text-[14px] leading-[1.6] text-[#595959]'>لا يظهر من موقع صاحب الطلب إلا المنطقة التقريبية</p>
+          <p className='mt-1 text-[14px] leading-[1.6] text-ink-muted'>لا يظهر من موقع صاحب الطلب إلا المنطقة التقريبية</p>
         </div>
         <div className='flex gap-2' role='group' aria-label='تصفية الطلبات'>
           <Chip pressed={matchOnly} onClick={() => onMatchOnlyChange(true)}>تناسب ملفي</Chip>

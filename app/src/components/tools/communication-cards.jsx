@@ -39,13 +39,13 @@ export function CommunicationCards({ phrasesState, cardText, setCardText, speak 
       />
 
       <div>
-        <p className='text-[15px] font-semibold text-[#172B2C]'>عبارات جاهزة</p>
-        <p className='mt-1 text-[14px] text-[#595959]'>الضغط على العبارة ينطقها فوراً.</p>
+        <p className='text-[15px] font-semibold text-ink'>عبارات جاهزة</p>
+        <p className='mt-1 text-[14px] text-ink-muted'>الضغط على العبارة ينطقها فوراً.</p>
         <ul className='mt-3 grid gap-2'>
           {BUILT_IN_PHRASES.map(p => <li key={p}><PhraseButton text={p} active={cardText === p} onPick={pickPhrase} /></li>)}
         </ul>
 
-        <p className='mt-5 text-[15px] font-semibold text-[#172B2C]'>عباراتك المحفوظة</p>
+        <p className='mt-5 text-[15px] font-semibold text-ink'>عباراتك المحفوظة</p>
         <div className='mt-3'>
           <AsyncState state={phrasesState} rows={1} loadingLabel='جاري تحميل عباراتك' empty='لم تحفظ عبارات بعد. أضف عبارة تستخدمها كثيراً لتجدها هنا'>
             {list => (

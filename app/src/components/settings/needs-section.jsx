@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { ErrorBlock } from '@/components/async-state'
-import { Alert, Chip } from '@/components/kit'
+import { Alert } from '@/components/kit'
+import { MultiSelect } from '@/components/arc/multi-select/multi-select'
 import { useToast } from '@/components/toast'
 import { useA11y } from '@/lib/accessibility'
 import { useAsync } from '@/lib/async'
@@ -12,7 +13,6 @@ import { ConsentPanel } from './consent-panel'
 import { DisplayEffect } from './display-effect'
 import { grantNeedsConsent, needTypesOf, saveNeedTypes, withdrawNeedsConsent } from './hooks'
 import { AutoSaveNote, SettingsSection } from './settings-section'
-import { hintClass, legendClass, toggle } from './utils'
 import { WithdrawConsentDialog } from './withdraw-consent-dialog'
 
 // Need types, the display they produce on this device, and the consent that lets us store them
@@ -37,10 +37,9 @@ export function NeedsSection({ lookups, consent }) {
     patchOnboardingSnapshot(me?.user_id, { needTypes: next })
   }
 
-  const pickNeed = async key => {
+  const pickNeeds = async next => {
     if (busy) return
     const prev = needTypes
-    const next = toggle(prev, key)
     apply(next)
     setError('')
     if (!consent.granted) return
@@ -85,15 +84,18 @@ export function NeedsSection({ lookups, consent }) {
       {consent.error && <ErrorBlock error={consent.error} onRetry={consent.reload} title='تعذر تحميل حالة الموافقة' />}
       {server.error && <ErrorBlock error={server.error} onRetry={server.reload} title='تعذر تحميل احتياجاتك المحفوظة' />}
 
-      <fieldset aria-busy={busy === 'save'}>
-        <legend className={legendClass}>نوع الاحتياج</legend>
-        <p className={hintClass}>اختر كل ما ينطبق عليك.</p>
-        <div className='mt-3 flex flex-wrap gap-2'>
-          {lookups.need_types.map(n => (
-            <Chip key={n.key} pressed={needTypes.includes(n.key)} onClick={() => pickNeed(n.key)}>{n.name}</Chip>
-          ))}
-        </div>
-      </fieldset>
+      <div aria-busy={busy === 'save'} className='max-w-xl'>
+        <MultiSelect
+          label='نوع الاحتياج'
+          description='اختر كل ما ينطبق عليك.'
+          placeholder='اختر نوع الاحتياج'
+          options={lookups.need_types.map(n => ({ value: n.key, label: n.name }))}
+          value={needTypes}
+          onValueChange={pickNeeds}
+          maxVisible={3}
+          disabled={busy === 'save'}
+        />
+      </div>
 
       <DisplayEffect resolved={resolved} />
 

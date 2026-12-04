@@ -13,14 +13,14 @@ export function OfferForm({ requestId, offered, pending, onSubmit }) {
   const [error, setError] = useState('')
 
   if (offered) {
-    return <p className='mt-5 flex items-center gap-2 text-[14px] text-[#595959]'><Clock className='size-4 shrink-0' strokeWidth={1.75} aria-hidden='true' />أرسلت عرضك، وتنتظر اختيار صاحب الطلب</p>
+    return <p className='mt-5 flex items-center gap-2 text-[14px] text-ink-muted'><Clock className='size-4 shrink-0' strokeWidth={1.75} aria-hidden='true' />أرسلت عرضك، وتنتظر اختيار صاحب الطلب</p>
   }
   if (!open) return <div className='mt-5'><Button size='lg' onClick={() => setOpen(true)}>تقديم عرض</Button></div>
 
   const fieldId = `m-${requestId}`
   return (
     <form
-      className='enter mt-5 grid gap-3 rounded-xl border border-[#172B2C]/12 p-4'
+      className='enter mt-5 grid gap-3 rounded-xl border border-ink/12 p-4'
       noValidate
       onSubmit={async e => {
         e.preventDefault()

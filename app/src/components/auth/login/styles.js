@@ -1,5 +1,5 @@
 export const linkClass =
-  'font-medium text-[#174B4E] underline decoration-[#174B4E]/40 underline-offset-4 transition-colors hover:text-[#237272]'
+  'font-medium text-brand underline decoration-brand/40 underline-offset-4 transition-colors hover:text-brand-2'
 
 export const containerVariants = {
   hidden: { opacity: 0 },

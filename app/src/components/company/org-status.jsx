@@ -20,15 +20,15 @@ export function OrgStatus({ status, review }) {
 
   return (
     <span className='grid gap-1'>
-      <span className={cn('flex items-center gap-2', !approved && 'text-[#C8401A]')}>
-        <Icon className={cn('size-4 shrink-0', approved && 'text-[#174B4E]')} strokeWidth={1.75} aria-hidden='true' />
+      <span className={cn('flex items-center gap-2', !approved && 'text-clay')}>
+        <Icon className={cn('size-4 shrink-0', approved && 'text-brand')} strokeWidth={1.75} aria-hidden='true' />
         {COPY[status] || COPY.pending}
       </span>
-      {!approved && notes && <span className='text-[14px] text-[#595959]'>ملاحظات الإدارة: {notes}</span>}
+      {!approved && notes && <span className='text-[14px] text-ink-muted'>ملاحظات الإدارة: {notes}</span>}
       {!approved && missing > 0 && (
-        <span className='text-[14px] text-[#595959]'>
+        <span className='text-[14px] text-ink-muted'>
           ينقص ملفك <bdi className='tabular-nums'>{missing}</bdi> من المستندات.{' '}
-          <Link to='/settings' className='font-medium text-[#174B4E] underline underline-offset-4 hover:text-[#237272]'>استكمال الملف</Link>
+          <Link to='/settings' className='font-medium text-brand underline underline-offset-4 hover:text-brand-2'>استكمال الملف</Link>
         </span>
       )}
     </span>

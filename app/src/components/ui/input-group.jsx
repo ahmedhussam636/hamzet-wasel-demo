@@ -11,12 +11,12 @@ function InputGroup({ className, ...props }) {
       data-slot='input-group'
       role='group'
       className={cn(
-        'relative flex w-full min-w-0 items-center rounded-lg border border-[#172B2C]/20 bg-white text-[#172B2C] shadow-xs/5 transition-[border-color,box-shadow]',
-        'hover:border-[#172B2C]/32',
+        'relative flex w-full min-w-0 items-center rounded-lg border border-ink/20 bg-surface text-ink shadow-xs/5 transition-[border-color,box-shadow]',
+        'hover:border-ink/32',
         'has-[>[data-align=block-start]]:flex-col has-[>[data-align=block-end]]:flex-col',
-        'has-[[data-slot=input]:focus-visible,[data-slot=textarea]:focus-visible]:border-[#174B4E] has-[[data-slot=input]:focus-visible,[data-slot=textarea]:focus-visible]:ring-3 has-[[data-slot=input]:focus-visible,[data-slot=textarea]:focus-visible]:ring-[#174B4E]/15',
-        'has-[[aria-invalid=true]]:border-[#D93E39] has-[[data-invalid]]:border-[#D93E39] has-[[aria-invalid=true]:focus-visible]:ring-[#D93E39]/18',
-        'has-[[data-slot=input]:disabled,[data-slot=textarea]:disabled]:cursor-not-allowed has-[[data-slot=input]:disabled,[data-slot=textarea]:disabled]:bg-[#FAF6F2] has-[[data-slot=input]:disabled,[data-slot=textarea]:disabled]:opacity-70',
+        'has-[[data-slot=input]:focus-visible,[data-slot=textarea]:focus-visible]:border-brand has-[[data-slot=input]:focus-visible,[data-slot=textarea]:focus-visible]:ring-3 has-[[data-slot=input]:focus-visible,[data-slot=textarea]:focus-visible]:ring-brand/15',
+        'has-[[aria-invalid=true]]:border-danger has-[[data-invalid]]:border-danger has-[[aria-invalid=true]:focus-visible]:ring-danger/18',
+        'has-[[data-slot=input]:disabled,[data-slot=textarea]:disabled]:cursor-not-allowed has-[[data-slot=input]:disabled,[data-slot=textarea]:disabled]:bg-sand has-[[data-slot=input]:disabled,[data-slot=textarea]:disabled]:opacity-70',
         className,
       )}
       {...props}
@@ -25,14 +25,14 @@ function InputGroup({ className, ...props }) {
 }
 
 const inputGroupAddonVariants = cva(
-  'flex shrink-0 items-center justify-center gap-1.5 text-[14px] text-[#595959] select-none [&_svg:not([class*="size-"])]:size-4',
+  'flex shrink-0 items-center justify-center gap-1.5 text-[14px] text-ink-muted select-none [&_svg:not([class*="size-"])]:size-4',
   {
     variants: {
       align: {
         'inline-start': 'order-first ps-3 pe-0.5',
         'inline-end': 'order-last pe-1.5 ps-0.5',
-        'block-start': 'order-first w-full justify-start border-b border-[#172B2C]/10 px-3 py-2',
-        'block-end': 'order-last w-full justify-start border-t border-[#172B2C]/10 px-3 py-2',
+        'block-start': 'order-first w-full justify-start border-b border-ink/10 px-3 py-2',
+        'block-end': 'order-last w-full justify-start border-t border-ink/10 px-3 py-2',
       },
     },
     defaultVariants: { align: 'inline-start' },
@@ -64,7 +64,7 @@ function InputGroupText({ className, ...props }) {
   return (
     <span
       data-slot='input-group-text'
-      className={cn('inline-flex items-center gap-1.5 text-[14px] text-[#595959] [&_svg:not([class*="size-"])]:size-4', className)}
+      className={cn('inline-flex items-center gap-1.5 text-[14px] text-ink-muted [&_svg:not([class*="size-"])]:size-4', className)}
       {...props}
     />
   )

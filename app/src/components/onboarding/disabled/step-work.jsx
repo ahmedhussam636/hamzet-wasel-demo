@@ -6,7 +6,7 @@ import { headingClass, introClass, toggle } from './utils'
 function ChipGroup({ legend, options, value, onChange }) {
   return (
     <fieldset>
-      <legend className='mb-3 text-[15px] font-semibold text-[#172B2C]'>{legend}</legend>
+      <legend className='mb-3 text-[15px] font-semibold text-ink'>{legend}</legend>
       <div className='flex flex-wrap gap-2'>
         {Object.entries(options).map(([k, v]) => (
           <Chip key={k} pressed={value.includes(k)} onClick={() => onChange(toggle(value, k))}>{v}</Chip>
@@ -29,9 +29,9 @@ export function StepWork({ form, set, neededAcc, otherAcc }) {
       <ChipGroup legend='ما نوع الدوام المناسب لك؟' options={EMPLOYMENT_TYPES} value={form.empTypes} onChange={v => set({ empTypes: v })} />
 
       <fieldset>
-        <legend className='text-[15px] font-semibold text-[#172B2C]'>تسهيلات أخرى تحتاجها</legend>
+        <legend className='text-[15px] font-semibold text-ink'>تسهيلات أخرى تحتاجها</legend>
         {neededAcc.length > 0 && (
-          <p className='mt-1 max-w-[60ch] text-[14px] leading-[1.6] text-[#595959]'>أضفنا تلقائياً ما يرتبط باحتياجاتك: {neededAcc.map(a => a.name).join('، ')}</p>
+          <p className='mt-1 max-w-[60ch] text-[14px] leading-[1.6] text-ink-muted'>أضفنا تلقائياً ما يرتبط باحتياجاتك: {neededAcc.map(a => a.name).join('، ')}</p>
         )}
         <div className='mt-3 grid gap-3 sm:grid-cols-2'>
           {otherAcc.map(a => (
@@ -46,9 +46,9 @@ export function StepWork({ form, set, neededAcc, otherAcc }) {
         </div>
       </fieldset>
 
-      <section aria-labelledby='privacy-title' className='grid gap-4 rounded-2xl bg-[#FAF6F2] p-5'>
-        <h2 id='privacy-title' className='flex items-center gap-2 text-[15px] font-semibold text-[#172B2C]'>
-          <Lock className='size-4 text-[#C8401A]' aria-hidden='true' />
+      <section aria-labelledby='privacy-title' className='grid gap-4 rounded-2xl bg-sand p-5'>
+        <h2 id='privacy-title' className='flex items-center gap-2 text-[15px] font-semibold text-ink'>
+          <Lock className='size-4 text-clay' aria-hidden='true' />
           الخصوصية
         </h2>
         <Checkbox

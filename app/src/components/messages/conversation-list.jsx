@@ -10,25 +10,25 @@ export function ConversationRow({ conversation }) {
     <Link
       to={`/messages/${encodeURIComponent(id)}`}
       aria-label={unread > 0 ? `${title}، ${unread} رسائل غير مقروءة` : title}
-      className={cn(cardClass, 'flex items-start justify-between gap-4 p-4 transition-colors hover:border-[#174B4E]/40')}
+      className={cn(cardClass, 'flex items-start justify-between gap-4 p-4 transition-colors hover:border-brand/40')}
     >
       <div className='flex min-w-0 items-center gap-3'>
         {avatarUrl ? (
-          <img src={avatarUrl} alt='' aria-hidden='true' className='size-10 shrink-0 rounded-full border border-[#172B2C]/12 object-cover' />
+          <img src={avatarUrl} alt='' aria-hidden='true' className='size-10 shrink-0 rounded-full border border-ink/12 object-cover' />
         ) : (
-          <span aria-hidden='true' className='flex size-10 shrink-0 items-center justify-center rounded-full bg-[#E3EFEF] font-semibold text-[#174B4E]'>
+          <span aria-hidden='true' className='flex size-10 shrink-0 items-center justify-center rounded-full bg-mint font-semibold text-brand'>
             {title.slice(0, 1)}
           </span>
         )}
         <div className='min-w-0'>
-          <p className='font-semibold text-[#172B2C]'>{title}</p>
-          {preview && <p className='mt-1 truncate text-[14px] text-[#595959]'>{preview}</p>}
+          <p className='font-semibold text-ink'>{title}</p>
+          {preview && <p className='mt-1 truncate text-[14px] text-ink-muted'>{preview}</p>}
         </div>
       </div>
       <div className='flex shrink-0 flex-col items-end gap-1.5'>
-        {updatedAt && <span className='text-[12px] text-[#595959]'>{prettyDateTime(updatedAt)}</span>}
+        {updatedAt && <span className='text-[12px] text-ink-muted'>{prettyDateTime(updatedAt)}</span>}
         {unread > 0 && (
-          <span aria-hidden='true' className='rounded-full bg-[#E14A22] px-2 py-0.5 text-[12px] font-semibold text-white tabular-nums'>
+          <span aria-hidden='true' className='rounded-full bg-copper-solid px-2 py-0.5 text-[12px] font-semibold text-white tabular-nums'>
             {unread}
           </span>
         )}

@@ -35,14 +35,14 @@ export function EmailVerifyCard({ onError }) {
   }
 
   return (
-    <div className='grid content-start gap-3 rounded-xl border border-[#172B2C]/12 p-4'>
+    <div className='grid content-start gap-3 rounded-xl border border-ink/12 p-4'>
       <div className='flex items-center justify-between gap-2'>
-        <span className='font-medium text-[#172B2C]'>البريد الإلكتروني</span>
+        <span className='font-medium text-ink'>البريد الإلكتروني</span>
         {me.email_verified
           ? <VerifiedBadge />
           : <Button type='button' size='sm' variant='outline' loading={busy === 'send'} onClick={send}>{sent ? 'إعادة الإرسال' : 'إرسال الرمز'}</Button>}
       </div>
-      <bdi dir='ltr' className='text-[14px] text-[#595959]'>{me.email}</bdi>
+      <bdi dir='ltr' className='text-[14px] text-ink-muted'>{me.email}</bdi>
       {sent && !me.email_verified && <CodeForm id='verify-email-code' label='رمز التحقق المرسل إلى بريدك' busy={busy === 'verify'} onSubmit={verify} />}
     </div>
   )

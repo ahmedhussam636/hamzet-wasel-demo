@@ -55,18 +55,18 @@ export function RequestCard({ request: summary, onChanged }) {
       <header className='grid gap-4'>
         <div>
           <div className='flex flex-wrap items-center gap-2'>
-            <h2 id={titleId} className='text-[20px] font-semibold leading-[1.4] text-[#172B2C]'>{title}</h2>
+            <h2 id={titleId} className='text-[20px] font-semibold leading-[1.4] text-ink'>{title}</h2>
             <Tag tone={statusTone(r.status)}>{r.status === 'open' && awaitingOfferId ? AWAITING_LABEL : STATUS_LABELS[r.status] || r.status}</Tag>
             {r.urgency === 'urgent' && <Tag tone='warn'>عاجل</Tag>}
             {(r.status === 'open' || r.status === 'accepted') && (
               <span className='ms-auto'><CancelRequestButton pending={isPending('cancel')} onConfirm={cancel} /></span>
             )}
           </div>
-          <p className='mt-1 text-[14px] text-[#595959]'>
+          <p className='mt-1 text-[14px] text-ink-muted'>
             {MODE_PHRASE[r.helpMode] || 'مساعدة'}{r.area ? ` في ${r.area}` : ''}
             {r.scheduledAt ? <>، الموعد <bdi>{prettyDateTime(r.scheduledAt)}</bdi></> : null}
           </p>
-          <p className='mt-3 text-[15px] leading-[1.7] text-[#172B2C]'>{r.description}</p>
+          <p className='mt-3 text-[15px] leading-[1.7] text-ink'>{r.description}</p>
         </div>
         <FlowProgress step={flowStep(r.status, !!awaitingOfferId, rated)} />
       </header>
@@ -89,7 +89,7 @@ export function RequestCard({ request: summary, onChanged }) {
       )}
 
       {r.status === 'completed' && (
-        <FeedbackForm requestId={r.id} onSent={() => setRated(true)} className='border-t border-[#172B2C]/10 pt-5' />
+        <FeedbackForm requestId={r.id} onSent={() => setRated(true)} className='border-t border-ink/10 pt-5' />
       )}
 
       {(assigned || LIVE_CHAT_STATUSES.has(r.status) || r.status === 'completed') && <SafetyReport requestId={r.id} />}

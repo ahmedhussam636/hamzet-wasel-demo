@@ -16,7 +16,7 @@ export function AssociationVerificationStep({ files, errors, onFile, onFileError
 
       <div className='grid gap-1'>
         <Checkbox id='a-terms' checked={agreedTerms} invalid={!!errors.terms} onChange={onAgree} label='أؤكد صحة البيانات والمستندات وأوافق على شروط الاستخدام وسياسة الخصوصية' />
-        {errors.terms && <p role='alert' className='text-[13px] text-[#D93E39]'>{errors.terms}</p>}
+        {errors.terms && <p role='alert' className='text-[13px] text-danger'>{errors.terms}</p>}
       </div>
     </div>
   )

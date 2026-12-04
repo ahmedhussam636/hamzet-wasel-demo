@@ -10,19 +10,21 @@ const SIZE_CLASSES = {
 
 // Shared look for every text-like control (Input, Textarea, NativeSelect), including all states:
 // hover, focus, invalid (Field `invalid` or aria-invalid), disabled and read-only.
+// Matches the uiarc Input (src/components/arc/input): stronger hairline, the border darkens
+// on hover and focus. The brand focus ring is kept on top of it for keyboard users.
 export const controlClass = cn(
-  'w-full min-w-0 rounded-lg border border-[#172B2C]/20 bg-white text-[#172B2C] shadow-xs/5 transition-[color,border-color,box-shadow] outline-none',
-  'placeholder:text-[#595959]',
-  'hover:border-[#172B2C]/32',
-  'focus-visible:border-[#174B4E] focus-visible:ring-3 focus-visible:ring-[#174B4E]/15',
-  'aria-invalid:border-[#D93E39] aria-invalid:focus-visible:ring-[#D93E39]/18',
-  'data-[invalid]:border-[#D93E39] data-[invalid]:focus-visible:ring-[#D93E39]/18',
-  'read-only:bg-[#FAF6F2]/60',
-  'disabled:cursor-not-allowed disabled:bg-[#FAF6F2] disabled:text-[#172B2C]/60 disabled:opacity-70',
+  'w-full min-w-0 rounded-(--radius-control) border border-(--border-strong) bg-surface text-ink transition-[color,border-color,box-shadow] duration-150 outline-none',
+  'placeholder:text-ink-muted',
+  'hover:border-ink',
+  'focus-visible:border-ink focus-visible:ring-3 focus-visible:ring-brand/15',
+  'aria-invalid:border-danger aria-invalid:focus-visible:ring-danger/18',
+  'data-[invalid]:border-danger data-[invalid]:focus-visible:ring-danger/18',
+  'read-only:bg-sand/60',
+  'disabled:cursor-not-allowed disabled:bg-sand disabled:text-ink/60 disabled:opacity-70',
 )
 
 export const unstyledControlClass =
-  'w-full min-w-0 bg-transparent text-[#172B2C] placeholder:text-[#595959] outline-none disabled:cursor-not-allowed disabled:opacity-60'
+  'w-full min-w-0 bg-transparent text-ink placeholder:text-ink-muted outline-none disabled:cursor-not-allowed disabled:opacity-60'
 
 function Input({ className, size = 'default', unstyled = false, nativeInput = false, ...props }) {
   const isNumericSize = typeof size === 'number'

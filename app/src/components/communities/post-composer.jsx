@@ -8,16 +8,17 @@ import { useToast } from '@/components/toast'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { NativeSelect } from '@/components/ui/native-select'
-import { Textarea } from '@/components/ui/textarea'
+import { PostBodyInput, useMentionSources } from '@/components/ui/post-body-input'
 import { cn } from '@/lib/utils'
 import { imageError, videoError, IMAGE_TYPES, VIDEO_TYPES } from './utils'
 
-const attachClass = 'inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-lg border border-[#172B2C]/16 px-3 text-[13px] hover:bg-[#FAF6F2] focus-within:ring-2 focus-within:ring-[#174B4E]/40'
+const attachClass = 'inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-lg border border-ink/16 px-3 text-[13px] hover:bg-sand focus-within:ring-2 focus-within:ring-brand/40'
 
 // POST /social/posts needs a community the caller joined, then optional
 // POST /social/posts/{id}/media (alt text required) and /video (transcript required).
 // ensureJoined(id) joins the community first when needed and resolves to true on success.
-export function PostComposer({ communities, defaultCommunityId, ensureJoined, onPosted }) {
+export function PostComposer({ communities, defaultCommunityId, ensureJoined, onPosted, contextPosts }) {
+  const mentionSources = useMentionSources(contextPosts)
   const { toast } = useToast()
   const [body, setBody] = useState('')
   const [pickedCommunity, setPickedCommunity] = useState('')
@@ -74,7 +75,7 @@ export function PostComposer({ communities, defaultCommunityId, ensureJoined, on
 
   return (
     <form onSubmit={submit} className={cn(cardClass, 'grid gap-3 p-4 sm:p-5')} aria-busy={posting}>
-      <Textarea rows={3} value={body} onChange={e => setBody(e.target.value)} placeholder='شارك منشوراً مع المجتمع…' aria-label='نص المنشور' />
+      <PostBodyInput minRows={3} value={body} onChange={next => setBody(next.slice(0, 5000))} placeholder='شارك منشوراً مع المجتمع… اكتب @ لذكر شخص أو # لوسم' aria-label='نص المنشور' people={mentionSources.people} channels={mentionSources.channels} />
       {!defaultCommunityId && (
         <NativeSelect value={pickedCommunity} onChange={e => setPickedCommunity(e.target.value)} aria-label='المجتمع'>
           <option value=''>اختر المجتمع</option>
@@ -83,12 +84,12 @@ export function PostComposer({ communities, defaultCommunityId, ensureJoined, on
       )}
       <div className='flex flex-wrap items-center gap-3'>
         <label className={attachClass}>
-          <Image className='size-4 text-[#174B4E]' aria-hidden='true' />
+          <Image className='size-4 text-brand' aria-hidden='true' />
           {image ? image.name : 'إرفاق صورة'}
           <Input nativeInput type='file' accept={IMAGE_TYPES.join(',')} className='sr-only' disabled={posting} onChange={chooseFile(imageError, setImage)} />
         </label>
         <label className={attachClass}>
-          <Video className='size-4 text-[#174B4E]' aria-hidden='true' />
+          <Video className='size-4 text-brand' aria-hidden='true' />
           {video ? video.name : 'إرفاق فيديو'}
           <Input nativeInput type='file' accept={VIDEO_TYPES.join(',')} className='sr-only' disabled={posting} onChange={chooseFile(videoError, setVideo)} />
         </label>

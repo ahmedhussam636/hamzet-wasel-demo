@@ -8,7 +8,7 @@ export function CancelRequestButton({ pending, onConfirm }) {
   const close = () => { if (!pending) setOpen(false) }
   return (
     <>
-      <Button type='button' variant='ghost' size='sm' className='text-[#D93E39] hover:bg-[#D93E39]/8' disabled={pending} onClick={() => setOpen(true)}>
+      <Button type='button' variant='ghost' size='sm' className='text-danger hover:bg-danger/8' disabled={pending} onClick={() => setOpen(true)}>
         إلغاء الطلب
       </Button>
       <PopUp

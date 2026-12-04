@@ -16,12 +16,12 @@ export function VolunteerReviewRow({ review, pending, onDecide }) {
       <div className='flex flex-wrap items-center justify-between gap-x-6 gap-y-4'>
         <div className='grid min-w-0 gap-1'>
           <div className='flex flex-wrap items-center gap-2'>
-            <p className='text-[17px] font-semibold text-[#172B2C]'>{review.volunteerName || 'متطوع'}</p>
+            <p className='text-[17px] font-semibold text-ink'>{review.volunteerName || 'متطوع'}</p>
             <WaitingBadge>ينتظر التوثيق</WaitingBadge>
           </div>
-          <p className='text-[14px] text-[#595959]'>
+          <p className='text-[14px] text-ink-muted'>
             {review.email && <><bdi dir='ltr'>{review.email}</bdi>، </>}
-            <span className={passed ? 'text-[#174B4E]' : 'font-medium text-[#C8401A]'}>
+            <span className={passed ? 'text-brand' : 'font-medium text-clay'}>
               {passed ? 'اجتاز الاختبار التوعوي' : 'لم يكمل الاختبار التوعوي'}
             </span>
             {review.interviewAt && <>، المقابلة {prettyDateTime(review.interviewAt)}</>}
@@ -31,7 +31,7 @@ export function VolunteerReviewRow({ review, pending, onDecide }) {
             aria-expanded={open}
             aria-controls={detailsId}
             onClick={() => setOpen(o => !o)}
-            className='justify-self-start text-[14px] font-medium text-[#174B4E] underline underline-offset-4'
+            className='justify-self-start text-[14px] font-medium text-brand underline underline-offset-4'
           >
             {open ? 'إخفاء ملف المتطوع' : 'عرض ملف المتطوع والمستندات'}
           </button>

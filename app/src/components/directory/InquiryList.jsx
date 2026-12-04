@@ -10,8 +10,8 @@ export function InquiryList({ id, title, state, side, meId, empty, isPending, on
 
   return (
     <section aria-labelledby={id} className='grid gap-4'>
-      <h2 id={id} className='text-[20px] font-semibold text-[#172B2C]'>
-        {title} {state.data !== undefined && <span className='font-normal tabular-nums text-[#595959]'>({list.length})</span>}
+      <h2 id={id} className='text-[20px] font-semibold text-ink'>
+        {title} {state.data !== undefined && <span className='font-normal tabular-nums text-ink-muted'>({list.length})</span>}
       </h2>
       <AsyncState state={state} loadingLabel='جاري تحميل الاستفسارات' rows={2} isEmpty={d => listOf(d).length === 0} empty={empty}>
         {() => (

@@ -18,10 +18,10 @@ export default function ForgotPassword() {
   }
 
   return (
-    <div className='flex min-h-screen flex-col bg-white'>
-      <header className='flex items-center justify-between border-b border-[#172B2C]/10 px-4 py-3 sm:px-8'>
+    <div className='flex min-h-screen flex-col bg-surface'>
+      <header className='flex items-center justify-between border-b border-ink/10 px-4 py-3 sm:px-8'>
         <Logo />
-        <Link to='/login' className='inline-flex min-h-10 items-center gap-1 text-[14px] font-medium text-[#174B4E]'>
+        <Link to='/login' className='inline-flex min-h-10 items-center gap-1 text-[14px] font-medium text-brand'>
           <ChevronRight className='size-4' aria-hidden='true' />العودة للدخول
         </Link>
       </header>

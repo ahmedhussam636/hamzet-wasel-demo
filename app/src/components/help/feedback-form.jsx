@@ -38,7 +38,7 @@ export function FeedbackForm({ requestId, onSent, className }) {
 
   return (
     <form className={cn('grid gap-3', className)} onSubmit={submit} noValidate>
-      <h3 className='text-[17px] font-semibold text-[#172B2C]'>تقييم المساعدة</h3>
+      <h3 className='text-[17px] font-semibold text-ink'>تقييم المساعدة</h3>
       <div className='flex flex-wrap items-center gap-3'>
         <NativeSelect aria-label='التقييم' value={rating} onChange={e => { setRating(e.target.value); setError('') }} wrapperClassName='w-28 shrink-0'>
           <option value=''>التقييم</option>

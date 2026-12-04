@@ -9,7 +9,7 @@ export default function Landing() {
   const stats = useLandingStats()
 
   return (
-    <div className='min-h-screen bg-white text-[#172B2C]'>
+    <div className='min-h-screen bg-surface text-ink'>
       <LandingHeader />
       <main>
         <HeroSection stats={stats} />

@@ -11,8 +11,8 @@ export function CatalogueChecklist({ idPrefix, legend, options, value, onChange,
       <legend className={cn(labelClass, 'mb-3')}>{legend}</legend>
       <div className={cn(panelClass, 'grid gap-2 p-4 sm:grid-cols-2', className)}>
         {options.length === 0 && (
-          <p className='flex items-center gap-2 text-[14px] text-[#595959]' role='status'>
-            {loading && <Spinner className='size-4 text-[#174B4E]' aria-hidden='true' />}
+          <p className='flex items-center gap-2 text-[14px] text-ink-muted' role='status'>
+            {loading && <Spinner className='size-4 text-brand' aria-hidden='true' />}
             {loading ? 'جارٍ تحميل القائمة…' : 'تعذر تحميل القائمة، أعد تحميل الصفحة'}
           </p>
         )}

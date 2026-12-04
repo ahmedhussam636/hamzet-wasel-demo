@@ -2,12 +2,12 @@ import { useState } from 'react'
 import { useToast } from '@/components/toast'
 import { Button } from '@/components/ui/button'
 import { Field, FieldLabel } from '@/components/ui/field'
-import { Input } from '@/components/ui/input'
 import { auth as authApi } from '@/lib/api/endpoints'
 import { errorMessage } from '@/lib/api/client'
 import { isEgyptMobile, normalizeEgyptPhone } from '@/lib/api/normalize'
 import { useStore } from '@/lib/store'
 import { CodeForm, VerifiedBadge } from './code-form'
+import { PhoneField } from '@/components/ui/phone-field'
 
 // Verify the current number, or verify a new one to change it
 export function PhoneVerifyCard({ onError }) {
@@ -43,9 +43,9 @@ export function PhoneVerifyCard({ onError }) {
   }
 
   return (
-    <div className='grid content-start gap-3 rounded-xl border border-[#172B2C]/12 p-4'>
+    <div className='grid content-start gap-3 rounded-xl border border-ink/12 p-4'>
       <div className='flex items-center justify-between gap-2'>
-        <span className='font-medium text-[#172B2C]'>رقم الهاتف</span>
+        <span className='font-medium text-ink'>رقم الهاتف</span>
         {me.phone_verified && !editing
           ? <VerifiedBadge />
           : <Button type='button' size='sm' variant='outline' loading={busy === 'send'} onClick={send}>{sentTo ? 'إعادة الإرسال' : 'إرسال الرمز'}</Button>}
@@ -53,21 +53,11 @@ export function PhoneVerifyCard({ onError }) {
       {editing ? (
         <Field>
           <FieldLabel htmlFor='verify-phone'>الرقم (مصر)</FieldLabel>
-          <Input
-            id='verify-phone'
-            dir='ltr'
-            type='tel'
-            autoComplete='tel'
-            maxLength={16}
-            value={phone}
-            onChange={e => { setPhone(e.target.value.replace(/[^\d+٠-٩ ]/g, '')); setSentTo('') }}
-            placeholder='01xxxxxxxxx'
-            className='text-end'
-          />
+          <PhoneField id='verify-phone' value={phone} onChange={next => { setPhone(next); setSentTo('') }} />
         </Field>
       ) : (
         <div className='flex items-center justify-between gap-2'>
-          <bdi dir='ltr' className='text-[14px] text-[#595959]'>{me.phone}</bdi>
+          <bdi dir='ltr' className='text-[14px] text-ink-muted'>{me.phone}</bdi>
           <Button type='button' size='sm' variant='ghost' onClick={() => setEditing(true)}>تغيير الرقم</Button>
         </div>
       )}

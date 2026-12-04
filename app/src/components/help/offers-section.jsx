@@ -12,12 +12,12 @@ export function OffersSection({ requestId, titleId, awaitingOfferId, offersCount
   const openCount = list.filter(m => !CLOSED_OFFER.has(m.offer.status)).length
 
   return (
-    <section className='border-t border-[#172B2C]/10 pt-5' aria-labelledby={`${titleId}-vols`}>
+    <section className='border-t border-ink/10 pt-5' aria-labelledby={`${titleId}-vols`}>
       <div className='flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1'>
-        <h3 id={`${titleId}-vols`} className='text-[17px] font-semibold text-[#172B2C]'>المتطوعون الأنسب لطلبك</h3>
-        <p className='text-[14px] text-[#595959]'>العروض المستلمة: <bdi className='font-semibold tabular-nums text-[#172B2C]'>{state.data ? openCount : offersCount}</bdi></p>
+        <h3 id={`${titleId}-vols`} className='text-[17px] font-semibold text-ink'>المتطوعون الأنسب لطلبك</h3>
+        <p className='text-[14px] text-ink-muted'>العروض المستلمة: <bdi className='font-semibold tabular-nums text-ink'>{state.data ? openCount : offersCount}</bdi></p>
       </div>
-      <p className='mt-1 text-[14px] leading-[1.6] text-[#595959]'>
+      <p className='mt-1 text-[14px] leading-[1.6] text-ink-muted'>
         {awaitingOfferId ? 'اخترت عرضاً، وستُفتح المحادثة فور تأكيد المتطوع' : 'اختر عرضاً لترسل للمتطوع طلب تأكيد'}
       </p>
       <div className='mt-4'>

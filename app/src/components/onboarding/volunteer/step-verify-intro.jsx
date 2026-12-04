@@ -7,12 +7,12 @@ import { stepTitle } from './utils'
 export function StepVerifyIntro({ onStart }) {
   return (
     <div className='grid justify-items-center gap-5 py-6 text-center'>
-      <div className='flex size-16 items-center justify-center rounded-2xl bg-[#E3EFEF] text-[#174B4E]' aria-hidden='true'>
+      <div className='flex size-16 items-center justify-center rounded-2xl bg-mint text-brand' aria-hidden='true'>
         <ShieldCheck className='size-9' strokeWidth={1.75} />
       </div>
       <div>
         <h1 className={stepTitle}>التحقق من الهوية</h1>
-        <p className='mx-auto mt-2 max-w-md text-[15px] leading-relaxed text-[#595959]'>
+        <p className='mx-auto mt-2 max-w-md text-[15px] leading-relaxed text-ink-muted'>
           لضمان أمان وسلامة المجتمع، نحتاج إلى التحقق من هويتك قبل تفعيل الحساب.
         </p>
       </div>

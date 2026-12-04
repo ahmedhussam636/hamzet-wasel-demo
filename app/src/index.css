@@ -5,33 +5,149 @@
 @import "@fontsource/ibm-plex-sans-arabic/500.css";
 @import "@fontsource/ibm-plex-sans-arabic/600.css";
 
+/* Dark mode follows a class on <html>, set by ThemeProvider (src/lib/theme.jsx) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ───────────────────────── Palette ─────────────────────────
+   Every color in the app reads one of these variables, so a theme
+   only has to redefine them. Fills that carry white text have a
+   separate "-solid" value that stays deep enough in dark mode. */
 :root {
-  --color-primary: #174B4E;
-  --color-primary-hover: #237272;
-  --color-secondary: #C8401A;
-  --color-accent-warm: #E14A22;
-  --color-bg-page: #FFFFFF;
-  --color-bg-card: #F5E8DF4D;
-  --color-bg-warm: #F5E8DF4D;
-  --color-border: #172B2C24;
-  --color-text-main: #172B2C;
-  --color-text-muted: #595959;
-  --color-error: #D93E39;
-  --color-mint-soft: #E3EFEF;
-  --color-peach-soft: #FDEDE7;
-  --color-sky-soft: #E5F2F2;
+  color-scheme: light;
+  --hw-page: #FFFFFF;
+  --hw-surface: #FFFFFF;
+  --hw-surface-raised: #FFFFFF;
+  --hw-ink: #172B2C;
+  --hw-ink-muted: #595959;
+  --hw-brand: #174B4E;
+  --hw-brand-solid: #174B4E;
+  --hw-brand-2: #237272;
+  --hw-brand-2-solid: #237272;
+  --hw-brand-deep: #103537;
+  --hw-danger: #D93E39;
+  --hw-danger-solid: #D93E39;
+  --hw-clay: #C8401A;
+  --hw-clay-solid: #C8401A;
+  --hw-clay-deep: #A93514;
+  --hw-copper: #E14A22;
+  --hw-copper-solid: #E14A22;
+  --hw-amber: #D97706;
+  --hw-mint: #E3EFEF;
+  --hw-mint-strong: #D4E6E6;
+  --hw-sand: #FAF6F2;
+  --hw-warm: #F5E8DF4D;
+  --hw-peach: #FDEDE7;
+  --hw-peach-strong: #F9DDD2;
+  --hw-peach-faint: #FFF8F7;
+  --hw-sky: #E5F2F2;
+  --hw-sky-faint: #F4F9F9;
+}
+
+html.dark {
+  color-scheme: dark;
+  --hw-page: #0D1516;
+  --hw-surface: #131D1E;
+  --hw-surface-raised: #1A2627;
+  --hw-ink: #E4ECEC;
+  --hw-ink-muted: #9EADAD;
+  --hw-brand: #72C4BE;
+  --hw-brand-solid: #1D6366;
+  --hw-brand-2: #8ED3CD;
+  --hw-brand-2-solid: #24797A;
+  --hw-brand-deep: #164F51;
+  --hw-danger: #F27C76;
+  --hw-danger-solid: #C8403B;
+  --hw-clay: #F08A63;
+  --hw-clay-solid: #C24A26;
+  --hw-clay-deep: #A23F1F;
+  --hw-copper: #F39A78;
+  --hw-copper-solid: #BC4725;
+  --hw-amber: #F3AE4B;
+  --hw-mint: #163234;
+  --hw-mint-strong: #1E4244;
+  --hw-sand: #182223;
+  --hw-warm: #F5E8DF0D;
+  --hw-peach: #3A231B;
+  --hw-peach-strong: #4A2C21;
+  --hw-peach-faint: #241A19;
+  --hw-sky: #142A2B;
+  --hw-sky-faint: #121F20;
+}
+
+/* uiarc tokens (src/components/arc). Derived from the palette above, so the
+   arc components follow the theme. Their "--accent" is renamed --arc-accent
+   because shadcn already uses --accent for a soft background. */
+:root {
+  --surface: var(--hw-surface);
+  --surface-raised: var(--hw-surface-raised);
+  --surface-muted: color-mix(in oklab, var(--hw-ink) 5%, var(--hw-surface));
+  --text-muted: var(--hw-ink-muted);
+  --text-secondary: color-mix(in oklab, var(--hw-ink) 82%, var(--hw-surface));
+  --border-strong: color-mix(in oklab, var(--hw-ink) 26%, transparent);
+  --border-subtle: color-mix(in oklab, var(--hw-ink) 8%, transparent);
+  --arc-accent: var(--hw-brand-solid);
+  --arc-accent-foreground: #FFFFFF;
+  --accent-strong: var(--hw-brand);
+  --accent-subtle: var(--hw-mint);
+  --danger: var(--hw-danger);
+  --warning: var(--hw-amber);
+  --success: var(--hw-success);
+  --focus-ring: color-mix(in oklab, var(--hw-brand) 28%, transparent);
+  --shadow-floating: 0 12px 32px -10px rgb(23 43 44 / 0.22), 0 0 0 1px color-mix(in oklab, var(--hw-ink) 10%, transparent);
+
+  --font-body: var(--font-sans);
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-field: 15px;
+  --leading-body: 1.6;
+  --tracking-body: 0;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --radius-control: 0.5rem;
+  --radius-pill: 9999px;
+  --radius-panel: 14px;
+  --radius-surface: 16px;
+  --control-height-md: 44px;
+
+  --duration-instant: 100ms;
+  --duration-fast: 150ms;
+  --duration-standard: 200ms;
+  --duration-considered: 360ms;
+  --duration-spring: 300ms;
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --hw-success: #2F7D4F;
+}
+html.dark {
+  --hw-success: #6CCB93;
+  --shadow-floating: 0 16px 40px -12px rgb(0 0 0 / 0.6), 0 0 0 1px color-mix(in oklab, var(--hw-ink) 12%, transparent);
+}
+
+/* Legacy names some components still read directly */
+:root {
+  --color-primary: var(--hw-brand);
+  --color-primary-hover: var(--hw-brand-2);
+  --color-secondary: var(--hw-clay);
+  --color-accent-warm: var(--hw-copper);
+  --color-bg-page: var(--hw-page);
+  --color-bg-card: var(--hw-warm);
+  --color-bg-warm: var(--hw-warm);
+  --color-border: color-mix(in oklab, var(--hw-ink) 14%, transparent);
+  --color-text-main: var(--hw-ink);
+  --color-text-muted: var(--hw-ink-muted);
+  --color-error: var(--hw-danger);
+  --color-mint-soft: var(--hw-mint);
+  --color-peach-soft: var(--hw-peach);
+  --color-sky-soft: var(--hw-sky);
 }
 
 @theme {
-  --color-terracotta: #C8401A;
-  --color-terracotta-ink: #C8401A;
-  --color-copper: #E14A22;
-  --color-teal-mid: #237272;
-  --color-warm: #F5E8DF4D;
-  --color-mint: #E3EFEF;
-  --color-peach: #FDEDE7;
-  --color-sky: #E5F2F2;
-  --color-line: #172B2C24;
   --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
   --animate-cell-ripple: cell-ripple var(--duration, 200ms) ease-out var(--delay, 0ms) 1;
 
@@ -43,6 +159,38 @@
 }
 
 @theme inline {
+  --color-surface: var(--hw-surface);
+  --color-surface-raised: var(--hw-surface-raised);
+  --color-ink: var(--hw-ink);
+  --color-ink-muted: var(--hw-ink-muted);
+  --color-brand: var(--hw-brand);
+  --color-brand-solid: var(--hw-brand-solid);
+  --color-brand-2: var(--hw-brand-2);
+  --color-brand-2-solid: var(--hw-brand-2-solid);
+  --color-brand-deep: var(--hw-brand-deep);
+  --color-danger: var(--hw-danger);
+  --color-danger-solid: var(--hw-danger-solid);
+  --color-clay: var(--hw-clay);
+  --color-clay-solid: var(--hw-clay-solid);
+  --color-clay-deep: var(--hw-clay-deep);
+  --color-copper: var(--hw-copper);
+  --color-copper-solid: var(--hw-copper-solid);
+  --color-amber: var(--hw-amber);
+  --color-mint: var(--hw-mint);
+  --color-mint-strong: var(--hw-mint-strong);
+  --color-sand: var(--hw-sand);
+  --color-warm: var(--hw-warm);
+  --color-peach: var(--hw-peach);
+  --color-peach-strong: var(--hw-peach-strong);
+  --color-peach-faint: var(--hw-peach-faint);
+  --color-sky: var(--hw-sky);
+  --color-sky-faint: var(--hw-sky-faint);
+  /* Older aliases */
+  --color-terracotta: var(--hw-clay);
+  --color-terracotta-ink: var(--hw-clay);
+  --color-teal-mid: var(--hw-brand-2);
+  --color-line: color-mix(in oklab, var(--hw-ink) 14%, transparent);
+
   --font-heading: var(--font-sans);
   --font-sans: 'IBM Plex Sans Arabic', system-ui, sans-serif;
   --color-ring: var(--ring);
@@ -70,25 +218,26 @@
   --radius-2xl: calc(var(--radius) * 1.8);
 }
 
+/* shadcn roles, derived from the palette so they follow the theme too */
 :root {
-  --background: #FFFFFF;
-  --foreground: #172B2C;
-  --card: #F5E8DF4D;
-  --card-foreground: #172B2C;
-  --popover: #FFFFFF;
-  --popover-foreground: #172B2C;
-  --primary: #174B4E;
+  --background: var(--hw-page);
+  --foreground: var(--hw-ink);
+  --card: var(--hw-warm);
+  --card-foreground: var(--hw-ink);
+  --popover: var(--hw-surface-raised);
+  --popover-foreground: var(--hw-ink);
+  --primary: var(--hw-brand-solid);
   --primary-foreground: #FFFFFF;
-  --secondary: #C8401A;
+  --secondary: var(--hw-clay-solid);
   --secondary-foreground: #FFFFFF;
-  --muted: #F5E8DF4D;
-  --muted-foreground: #595959;
-  --accent: #F5E8DF4D;
-  --accent-foreground: #172B2C;
-  --destructive: #D93E39;
-  --border: #172B2C24;
-  --input: #172B2C2E;
-  --ring: #174B4E;
+  --muted: var(--hw-warm);
+  --muted-foreground: var(--hw-ink-muted);
+  --accent: var(--hw-warm);
+  --accent-foreground: var(--hw-ink);
+  --destructive: var(--hw-danger);
+  --border: color-mix(in oklab, var(--hw-ink) 14%, transparent);
+  --input: color-mix(in oklab, var(--hw-ink) 18%, transparent);
+  --ring: var(--hw-brand);
   --radius: 0.625rem;
 }
 
@@ -103,36 +252,36 @@
   body {
     @apply bg-background text-foreground antialiased;
     line-height: 1.65;
-    caret-color: #174B4E;
+    caret-color: var(--hw-brand);
   }
   ::selection {
-    background-color: #E3EFEF;
-    color: #174B4E;
+    background-color: var(--hw-mint);
+    color: var(--hw-brand);
   }
   ::-webkit-scrollbar {
     width: 8px;
     height: 8px;
   }
   ::-webkit-scrollbar-track {
-    background: #FFFFFF;
+    background: var(--hw-page);
   }
   ::-webkit-scrollbar-thumb {
-    background: #172B2C40;
+    background: color-mix(in oklab, var(--hw-ink) 25%, transparent);
     border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #174B4E;
+    background: var(--hw-brand);
   }
   h1, h2, h3 {
     line-height: 1.35;
-    color: #172B2C;
+    color: var(--hw-ink);
   }
   button:not(:disabled),
   [role="button"]:not([aria-disabled="true"]) {
     cursor: pointer;
   }
   :focus-visible {
-    outline: 2px solid #174B4E;
+    outline: 2px solid var(--hw-brand);
     outline-offset: 2px;
   }
   @media (prefers-reduced-motion: reduce) {
@@ -140,8 +289,20 @@
   }
 }
 
+/* Colors cross-fade when the theme changes; ThemeProvider adds .theme-switching for one frame window */
+html.theme-switching,
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease, fill 200ms ease, stroke 200ms ease !important;
+}
+
+/* Leaflet map tiles are light imagery: dim them so the map does not glare in dark mode */
+html.dark .leaflet-tile-pane { filter: brightness(0.78) contrast(1.08) saturate(0.85); }
+html.dark .leaflet-popup-content-wrapper,
+html.dark .leaflet-popup-tip { background: var(--hw-surface-raised); color: var(--hw-ink); }
+
 html.rm * { animation: none !important; transition: none !important; }
-html.hc { --background: #FFFFFF; --foreground: #000000; --border: #172B2C; --line: #172B2C; --muted-foreground: #172B2C; --warm: #F5F5F5; }
 html.lt button:not([role="switch"]), html.lt a, html.lt input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), html.lt select { min-height: 44px; }
 
 .enter {
@@ -154,31 +315,44 @@ html.lt button:not([role="switch"]), html.lt a, html.lt input:not([type="checkbo
 /* One icon stroke across the app; explicit check-mark weights stay */
 svg.lucide[stroke-width="2"] { stroke-width: 1.75; }
 
-/* High contrast: colors are written as literal classes, so override them by pattern.
-   Text goes to black or ink, soft fills to white, hairlines to solid ink, focus gets thicker. */
-html.hc body { background: #FFFFFF; color: #000000; }
-html.hc [class*="text-[#172B2C]"],
-html.hc [class*="text-foreground"] { color: #000000 !important; }
-html.hc [class*="text-[#595959]"],
-html.hc [class*="text-muted-foreground"],
-html.hc [class*="text-[#237272]"] { color: #172B2C !important; }
-html.hc [class*="text-[#174B4E]"] { color: #0B2F31 !important; }
-html.hc [class*="bg-[#FAF6F2]"],
-html.hc [class*="bg-[#F5E8DF"],
-html.hc [class*="bg-[#F4F9F9]"],
-html.hc [class*="bg-warm"],
-html.hc [class*="bg-[#E5F2F2]"] { background-color: #FFFFFF !important; }
-html.hc [class*="border-[#172B2C]/"],
+/* High contrast: push the palette to its extremes (in either theme),
+   turn hairlines solid, and thicken focus. */
+html.hc {
+  --hw-ink: #000000;
+  --hw-ink-muted: #172B2C;
+  --hw-brand: #0B2F31;
+  --hw-brand-2: #0B2F31;
+  --hw-sand: #FFFFFF;
+  --hw-warm: #FFFFFF;
+  --hw-sky: #FFFFFF;
+  --hw-sky-faint: #FFFFFF;
+  --hw-page: #FFFFFF;
+  --hw-surface: #FFFFFF;
+}
+html.hc.dark {
+  --hw-ink: #FFFFFF;
+  --hw-ink-muted: #E4ECEC;
+  --hw-brand: #A6E6E1;
+  --hw-brand-2: #A6E6E1;
+  --hw-sand: #000000;
+  --hw-warm: #000000;
+  --hw-sky: #000000;
+  --hw-sky-faint: #000000;
+  --hw-page: #000000;
+  --hw-surface: #000000;
+  --hw-surface-raised: #0A0A0A;
+}
+html.hc [class*="border-ink/"],
 html.hc [class*="border-line"],
 html.hc [class*="border-border"],
-html.hc [class*="border-[#174B4E]/"] { border-color: #172B2C !important; }
-html.hc [class*="bg-[#FAF6F2]"],
-html.hc [class*="rounded-2xl"][class*="bg-white"] { box-shadow: 0 0 0 1px #172B2C; }
-html.hc ::placeholder { color: #3D3D3D !important; opacity: 1; }
-html.hc input, html.hc select, html.hc textarea { border-color: #172B2C !important; }
+html.hc [class*="border-brand/"] { border-color: var(--hw-ink) !important; }
+html.hc [class*="bg-sand"],
+html.hc [class*="rounded-2xl"][class*="bg-surface"] { box-shadow: 0 0 0 1px var(--hw-ink); }
+html.hc ::placeholder { color: color-mix(in oklab, var(--hw-ink) 78%, transparent) !important; opacity: 1; }
+html.hc input, html.hc select, html.hc textarea { border-color: var(--hw-ink) !important; }
 html.hc a { text-decoration-line: underline; }
 html.hc nav a { text-decoration-line: none; }
-html.hc :focus-visible { outline: 3px solid #000000 !important; outline-offset: 2px; }
+html.hc :focus-visible { outline: 3px solid var(--hw-ink) !important; outline-offset: 2px; }
 html.hc img[src*="Placeholder"] { filter: contrast(1.2); }
 
 /* Larger touch targets also spread out tightly packed rows of controls */

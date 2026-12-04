@@ -11,7 +11,7 @@ const RESEND_SECONDS = 30
 
 function ResendCountdown({ seconds, onResend }) {
   return (
-    <div className='flex flex-wrap items-center gap-x-2 border-t border-[#172B2C]/10 pt-5 text-[14px] text-[#595959]'>
+    <div className='flex flex-wrap items-center gap-x-2 border-t border-ink/10 pt-5 text-[14px] text-ink-muted'>
       <span>لم يصلك الرمز؟</span>
       {seconds > 0 ? (
         <span className='inline-flex min-h-10 items-center tabular-nums'>يمكنك طلب رمز جديد بعد {seconds} ثانية</span>
@@ -19,7 +19,7 @@ function ResendCountdown({ seconds, onResend }) {
         <button
           type='button'
           onClick={onResend}
-          className='inline-flex min-h-10 items-center font-medium text-[#174B4E] underline decoration-[#174B4E]/40 underline-offset-4 hover:text-[#237272]'
+          className='inline-flex min-h-10 items-center font-medium text-brand underline decoration-brand/40 underline-offset-4 hover:text-brand-2'
         >
           إعادة إرسال الرمز
         </button>
@@ -71,7 +71,7 @@ const TwoFactorAuthenticationForm = ({ pendingToken, remember = false }) => {
   return (
     <form onSubmit={submit} className='grid gap-6'>
       <div className='grid gap-3'>
-        <label htmlFor='otp' className='text-[15px] font-medium text-[#172B2C]'>رمز التحقق</label>
+        <label htmlFor='otp' className='text-[15px] font-medium text-ink'>رمز التحقق</label>
 
         {/* Digits read left to right, as they arrive in the message */}
         <div dir='ltr'>
@@ -94,7 +94,7 @@ const TwoFactorAuthenticationForm = ({ pendingToken, remember = false }) => {
                   key={i}
                   index={i}
                   aria-invalid={!!error}
-                  className='h-14 w-auto flex-1 rounded-xl border border-[#172B2C]/22 bg-white text-[24px] font-semibold tabular-nums text-[#172B2C] first:rounded-xl last:rounded-xl data-[active=true]:border-[#174B4E] data-[active=true]:ring-[#174B4E]/20 sm:h-16'
+                  className='h-14 w-auto flex-1 rounded-xl border border-ink/22 bg-surface text-[24px] font-semibold tabular-nums text-ink first:rounded-xl last:rounded-xl data-[active=true]:border-brand data-[active=true]:ring-brand/20 sm:h-16'
                 />
               ))}
             </InputOTPGroup>

@@ -56,7 +56,7 @@ export default function Conversation() {
     <div className='mx-auto grid max-w-3xl gap-4'>
       <Link
         to={back}
-        className='inline-flex min-h-10 w-fit items-center gap-2 rounded-lg text-[14px] font-medium text-[#174B4E] hover:text-[#237272] focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#174B4E]/30'
+        className='inline-flex min-h-10 w-fit items-center gap-2 rounded-lg text-[14px] font-medium text-brand hover:text-brand-2 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand/30'
       >
         <ArrowRight className='size-4' strokeWidth={1.75} aria-hidden='true' />العودة إلى طلبات المساعدة
       </Link>
@@ -74,7 +74,7 @@ export default function Conversation() {
             <MessageList state={messagesState} myId={me?.user_id} otherName={otherName} />
             {live
               ? <MessageComposer sending={isPending('send')} onSend={send} />
-              : <p className='border-t border-[#172B2C]/10 p-4 text-[14px] text-[#595959] sm:px-6'>انتهت هذه المساعدة، ولا يمكن إرسال رسائل جديدة</p>}
+              : <p className='border-t border-ink/10 p-4 text-[14px] text-ink-muted sm:px-6'>انتهت هذه المساعدة، ولا يمكن إرسال رسائل جديدة</p>}
           </section>
           <ChatActions requestId={requestId} completed={req?.status === 'completed'} />
         </>

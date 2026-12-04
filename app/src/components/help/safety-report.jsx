@@ -40,7 +40,7 @@ export function SafetyReport({ requestId }) {
       <button
         type='button'
         onClick={() => setOpen(true)}
-        className='inline-flex min-h-10 items-center rounded-lg text-[14px] font-medium text-[#C8401A] underline underline-offset-4 hover:text-[#D93E39] focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#174B4E]/30'
+        className='inline-flex min-h-10 items-center rounded-lg text-[14px] font-medium text-clay underline underline-offset-4 hover:text-danger focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand/30'
       >
         الإبلاغ عن مشكلة سلامة
       </button>

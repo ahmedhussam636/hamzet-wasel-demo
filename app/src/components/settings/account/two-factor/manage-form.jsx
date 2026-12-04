@@ -33,10 +33,10 @@ export function TwoFactorManage({ codesLeft, onDisabled, onCodes, onError }) {
   })
 
   return (
-    <form onSubmit={disable} className='grid gap-4 rounded-xl border border-[#172B2C]/12 bg-[#FAF6F2] p-4'>
-      <p className='text-[14px] text-[#595959]'>
+    <form onSubmit={disable} className='grid gap-4 rounded-xl border border-ink/12 bg-sand p-4'>
+      <p className='text-[14px] text-ink-muted'>
         لإيقاف المصادقة الثنائية أو إصدار رموز استرداد جديدة، أدخل كلمة المرور ورمز التحقق الحالي.
-        {typeof codesLeft === 'number' && <> المتبقي من رموز الاسترداد: <span className='font-semibold tabular-nums text-[#172B2C]'>{codesLeft}</span>.</>}
+        {typeof codesLeft === 'number' && <> المتبقي من رموز الاسترداد: <span className='font-semibold tabular-nums text-ink'>{codesLeft}</span>.</>}
       </p>
       <div className='grid gap-3 sm:grid-cols-2'>
         <Field className='gap-1.5'>
