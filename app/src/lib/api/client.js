@@ -8,11 +8,13 @@
 import axios from 'axios'
 
 // In development the Vite proxy forwards /api to VITE_API_PROXY_TARGET, so CORS never blocks local work.
-// Production builds read VITE_API_BASE_URL from .env.local (or fall back to same-origin /api/v1).
+// On Vercel, vercel.json rewrites /api/* same-origin to the backend so CORS never blocks production either.
 export const API_BASE = String(
   import.meta.env.DEV
     ? (import.meta.env.VITE_DEV_API_BASE_URL || '/api/v1')
-    : (import.meta.env.VITE_API_BASE_URL || '/api/v1'),
+    : (import.meta.env.VITE_VERCEL_PROXY === '1'
+      ? '/api/v1'
+      : (import.meta.env.VITE_API_BASE_URL || '/api/v1')),
 ).replace(/\/+$/, '')
 
 // Tokens are only ever sent over HTTPS (or to the same origin / localhost while developing)

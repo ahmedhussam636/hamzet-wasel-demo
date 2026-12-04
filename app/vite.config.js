@@ -55,6 +55,9 @@ export default defineConfig(({ mode }) => {
   }
   return {
     base,
+    define: {
+      'import.meta.env.VITE_VERCEL_PROXY': JSON.stringify(process.env.VERCEL ? '1' : ''),
+    },
     plugins: [react(), tailwindcss(), securityHeaders(env)],
     resolve: { alias: { '@': path.resolve(import.meta.dirname, './src') } },
     // Development calls go to /api/v1 on the dev server and are forwarded to the backend,
